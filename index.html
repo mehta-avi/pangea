@@ -15,9 +15,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      // .m = Motion will choreograph entrances. If it fails to load, show everything.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('m');
+        setTimeout(function () { if (!window.__motion) d.classList.remove('m'); }, 2500);
+      }
+    })();
+  </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -38,7 +48,7 @@
       <li><a href="#stones">Stones &amp; Metals</a></li>
       <li><a href="#clients">Who We Serve</a></li>
       <li><a href="#about">About</a></li>
-      <li><a class="btn btn-outline-accent" href="#contact">Contact us</a></li>
+      <li><a class="btn btn-outline btn-sm" href="#contact">Contact us</a></li>
     </ul>
   </nav>
 </header>
@@ -46,96 +56,115 @@
 <main id="main">
 
 <!-- ============================== HERO ============================== -->
-<section id="top" class="hero container">
-  <div class="hero-copy">
-    <p class="eyebrow">Consulting · Design · Manufacturing · Stones</p>
-    <h1>Every part of fine jewelry, <em>brought together.</em></h1>
-    <p class="hero-intro">Pangea is an end-to-end partner for jewelry and stone businesses across the United States — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="#contact">Start a project</a>
-      <a class="btn btn-ghost" href="#services">Explore services</a>
+<section id="top" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Jewelry partner · United States</p>
+      <h1>Every part of fine jewelry, <em>brought together.</em></h1>
+      <p class="hero-intro">Pangea is an end-to-end partner for jewelry and stone businesses across the United States — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#services">Explore services</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="pgc-tilt">
+      <svg class="pgc" viewBox="0 0 560 520" fill="none" role="img" aria-label="A solitaire ring drawn as a CAD wireframe, dimensioned, then rendered in gold with a diamond">
+            <defs>
+              <radialGradient id="pgc-fade" cx="0.5" cy="0.5" r="0.5"><stop offset="0.35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <mask id="pgc-mask"><rect width="560" height="520" fill="url(#pgc-fade)"/></mask>
+            </defs>
+            <g class="pgc-layer" data-depth="-0.6"><g class="pgc-grid" mask="url(#pgc-mask)" stroke="#EDE8DF" stroke-width="0.5" stroke-opacity="0.1">
+              <path d="M40 0V520M80 0V520M120 0V520M160 0V520M200 0V520M240 0V520M280 0V520M320 0V520M360 0V520M400 0V520M440 0V520M480 0V520M520 0V520"/>
+              <path d="M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560M0 360H560M0 400H560M0 440H560M0 480H560"/>
+            </g></g>
+            <g class="pgc-chrome" stroke="#C9A86A" stroke-opacity="0.55" stroke-width="1">
+              <path d="M16 32V16H32M528 16H544V32M544 488V504H528M32 504H16V488"/>
+            </g>
+            <g class="pgc-chrome" fill="#8F897F" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1">
+              <text x="28" y="38">FRONT ELEVATION</text>
+              <text x="532" y="38" text-anchor="end">RING-0417 · REV C</text>
+              <text x="532" y="490" text-anchor="end">SCALE 1:1 · MM</text>
+            </g>
+            <g class="pgc-layer" data-depth="0.35"><g class="pgc-con" stroke="#C9A86A" stroke-width="0.6" stroke-opacity="0.4" stroke-dasharray="4 4">
+              <path d="M280 56V470"/>
+              <path d="M120 300H440"/>
+              <circle cx="280" cy="300" r="110"/>
+              <circle cx="280" cy="128" r="64"/>
+            </g></g>
+            <g class="pgc-layer" data-depth="1.5"><g class="pgc-glow"><circle cx="280" cy="140" r="60" fill="#C9A86A"/></g></g>
+            <g class="pgc-layer" data-depth="1">
+            <g class="pgc-float">
+              <g class="pgc-fill">
+                <path d="M160 300a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM180 300a100 100 0 1 1 200 0a100 100 0 1 1 -200 0Z" fill="#B48F55" fill-rule="evenodd"/>
+                <circle cx="280" cy="300" r="100" stroke="#7A5D33" stroke-width="2" stroke-opacity="0.8"/>
+                <circle cx="280" cy="300" r="119.5" stroke="#E3C88F" stroke-width="1" stroke-opacity="0.5"/>
+                <path d="M183 252A108 108 0 0 1 256 194" stroke="#F4E2B6" stroke-width="3" stroke-linecap="round" stroke-opacity="0.85"/>
+                <path d="M175 330A110 110 0 0 0 214 388" stroke="#F4E2B6" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
+                <path d="M386 320A107 107 0 0 1 310 405" stroke="#6B5130" stroke-width="6" stroke-linecap="round" stroke-opacity="0.7"/>
+                <path d="M188 223C200 196 214 178 232 161L246 176C230 184 216 196 206 210Z" fill="#C9A86A"/>
+                <path d="M372 223C360 196 346 178 328 161L314 176C330 184 344 196 354 210Z" fill="#A9864E"/>
+                <path d="M232 160Q280 172 328 160L314 176Q280 184 246 176Z" fill="#9C7B47"/>
+                <path d="M220 128H340L280 180Z" fill="#8FA6B8" fill-opacity="0.55"/>
+                <path d="M250 128H280L280 180Z" fill="#F4F1EA" fill-opacity="0.7"/>
+                <path d="M310 128H340L280 180Z" fill="#DCE5EC" fill-opacity="0.45"/>
+                <path d="M220 128L246 104H314L340 128Z" fill="#EDE8DF" fill-opacity="0.88"/>
+                <path d="M246 104L250 128L268 104ZM292 104L310 128L314 104Z" fill="#FFFFFF" fill-opacity="0.9"/>
+                <path d="M268 104L280 128L292 104Z" fill="#B9C8D4" fill-opacity="0.6"/>
+                <path d="M252 190C236 170 216 150 213 128C212 121 216 116 223 117" stroke="#D8B878" stroke-width="5" stroke-linecap="round"/>
+                <path d="M308 190C324 170 344 150 347 128C348 121 344 116 337 117" stroke="#C9A86A" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <g class="pgc-wire" stroke="#C9A86A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+                <circle class="pgc-d" cx="280" cy="300" r="120"/>
+                <circle class="pgc-d pgc-d2" cx="280" cy="300" r="100"/>
+                <path class="pgc-d pgc-d3" d="M188 223C200 196 214 178 232 161M206 210C216 196 230 184 246 176"/>
+                <path class="pgc-d pgc-d3" d="M372 223C360 196 346 178 328 161M354 210C344 196 330 184 314 176"/>
+                <path class="pgc-d pgc-d4" d="M232 160Q280 172 328 160M246 176Q280 184 314 176"/>
+                <path class="pgc-d pgc-d4" d="M252 190C236 170 216 150 213 128C212 121 216 116 223 117M308 190C324 170 344 150 347 128C348 121 344 116 337 117"/>
+                <path class="pgc-d pgc-d5" d="M220 128L246 104H314L340 128ZM220 128H340L280 180Z"/>
+                <path class="pgc-d pgc-d6 pgc-facet" d="M246 104L250 128L268 104L280 128L292 104L310 128L314 104M250 128L280 180L310 128M280 128V180M235 128L262 154M325 128L298 154"/>
+              </g>
+              <g class="pgc-glint" fill="#FFFFFF">
+                <path class="pgc-g1" d="M300 92L302.5 106.5L317 109L302.5 111.5L300 126L297.5 111.5L283 109L297.5 106.5Z"/>
+                <path class="pgc-g2" d="M262 140L263.5 148.5L272 150L263.5 151.5L262 160L260.5 151.5L252 150L260.5 148.5Z"/>
+                <path class="pgc-g3" d="M196 246L197.5 254.5L206 256L197.5 257.5L196 266L194.5 257.5L186 256L194.5 254.5Z"/>
+              </g>
+            </g>
+            </g>
+            <g class="pgc-layer" data-depth="1.8">
+            <g class="pgc-dim" stroke="#EDE8DF" stroke-opacity="0.55" stroke-width="0.75">
+              <path d="M220 122V70M340 122V70M220 78H340M220 78l7 -3v6zM340 78l-7 -3v6z"/>
+              <path d="M160 306V462M400 306V462M160 454H400M160 454l7 -3v6zM400 454l-7 -3v6z"/>
+              <path d="M340 116L414 66H532M213 132L148 106H28M384 240L414 210H532"/>
+            </g>
+            <g class="pgc-dim" fill="#EDE8DF" fill-opacity="0.8" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="0.6">
+              <text x="280" y="64" text-anchor="middle">6.50</text>
+              <text x="280" y="476" text-anchor="middle">Ø 17.30 · US 7</text>
+              <text x="532" y="58" text-anchor="end">1.00 CT ROUND</text>
+              <text x="28" y="98">4-PRONG CATHEDRAL</text>
+              <text x="532" y="202" text-anchor="end">18K YELLOW GOLD</text>
+            </g>
+            </g>
+            <path class="pgc-scan" d="M40 0H520" stroke="#E3C88F" stroke-width="1.5"/>
+            <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1" fill="#5E5A54">
+              <text class="pgc-b1" x="28" y="490">SKETCH</text><text class="pgc-b2" x="116" y="490">CAD</text><text class="pgc-b3" x="174" y="490">RENDER</text><text class="pgc-b4" x="256" y="490">FINISHED</text>
+              <path d="M88 486H106M150 486H166M234 486H248" stroke="#5E5A54" stroke-width="1"/>
+            </g>
+            <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1" fill="#C9A86A">
+              <text class="pgc-s1" x="28" y="490">SKETCH</text><text class="pgc-s2" x="116" y="490">CAD</text><text class="pgc-s3" x="174" y="490">RENDER</text><text class="pgc-s4" x="256" y="490">FINISHED</text>
+            </g>
+          </svg>
+      <div class="pgc-stages" role="group" aria-label="Jump to a stage of the drawing">
+        <button type="button" class="pgc-stage" data-stage="1" data-t="0.9" aria-label="Show the sketch stage"></button>
+        <button type="button" class="pgc-stage" data-stage="2" data-t="4.48" aria-label="Show the CAD stage"></button>
+        <button type="button" class="pgc-stage" data-stage="3" data-t="7.36" aria-label="Show the render stage"></button>
+        <button type="button" class="pgc-stage" data-stage="4" data-t="9.76" aria-label="Show the finished piece"></button>
+      </div>
+      </div>
     </div>
   </div>
 
-  <div class="hero-visual">
-    <svg class="pgc" viewBox="0 0 560 520" fill="none" role="img" aria-label="A solitaire ring drawn as a CAD wireframe, dimensioned, then rendered in gold with a diamond">
-      <g class="pgc-grid" stroke="#EDE8DF" stroke-width="0.5" stroke-opacity="0.06">
-        <path d="M40 0V520M80 0V520M120 0V520M160 0V520M200 0V520M240 0V520M280 0V520M320 0V520M360 0V520M400 0V520M440 0V520M480 0V520M520 0V520"/>
-        <path d="M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560M0 360H560M0 400H560M0 440H560M0 480H560"/>
-      </g>
-      <g class="pgc-chrome" stroke="#C9A86A" stroke-opacity="0.55" stroke-width="1">
-        <path d="M16 32V16H32M528 16H544V32M544 488V504H528M32 504H16V488"/>
-      </g>
-      <g class="pgc-chrome" fill="#8F897F" font-family="Manrope, system-ui, sans-serif" font-size="10" letter-spacing="2">
-        <text x="28" y="38">FRONT ELEVATION</text>
-        <text x="532" y="38" text-anchor="end">RING-0417 · REV C</text>
-        <text x="532" y="490" text-anchor="end">SCALE 1:1 · MM</text>
-      </g>
-      <g class="pgc-con" stroke="#C9A86A" stroke-width="0.6" stroke-opacity="0.4" stroke-dasharray="4 4">
-        <path d="M280 56V470"/>
-        <path d="M120 300H440"/>
-        <circle cx="280" cy="300" r="110"/>
-        <circle cx="280" cy="128" r="64"/>
-      </g>
-      <g class="pgc-glow"><circle cx="280" cy="140" r="60" fill="#C9A86A"/></g>
-      <g class="pgc-float">
-        <g class="pgc-fill">
-          <path d="M160 300a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM180 300a100 100 0 1 1 200 0a100 100 0 1 1 -200 0Z" fill="#B48F55" fill-rule="evenodd"/>
-          <circle cx="280" cy="300" r="100" stroke="#7A5D33" stroke-width="2" stroke-opacity="0.8"/>
-          <circle cx="280" cy="300" r="119.5" stroke="#E3C88F" stroke-width="1" stroke-opacity="0.5"/>
-          <path d="M183 252A108 108 0 0 1 256 194" stroke="#F4E2B6" stroke-width="3" stroke-linecap="round" stroke-opacity="0.85"/>
-          <path d="M175 330A110 110 0 0 0 214 388" stroke="#F4E2B6" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
-          <path d="M386 320A107 107 0 0 1 310 405" stroke="#6B5130" stroke-width="6" stroke-linecap="round" stroke-opacity="0.7"/>
-          <path d="M188 223C200 196 214 178 232 161L246 176C230 184 216 196 206 210Z" fill="#C9A86A"/>
-          <path d="M372 223C360 196 346 178 328 161L314 176C330 184 344 196 354 210Z" fill="#A9864E"/>
-          <path d="M232 160Q280 172 328 160L314 176Q280 184 246 176Z" fill="#9C7B47"/>
-          <path d="M220 128H340L280 180Z" fill="#8FA6B8" fill-opacity="0.55"/>
-          <path d="M250 128H280L280 180Z" fill="#F4F1EA" fill-opacity="0.7"/>
-          <path d="M310 128H340L280 180Z" fill="#DCE5EC" fill-opacity="0.45"/>
-          <path d="M220 128L246 104H314L340 128Z" fill="#EDE8DF" fill-opacity="0.88"/>
-          <path d="M246 104L250 128L268 104ZM292 104L310 128L314 104Z" fill="#FFFFFF" fill-opacity="0.9"/>
-          <path d="M268 104L280 128L292 104Z" fill="#B9C8D4" fill-opacity="0.6"/>
-          <path d="M252 190C236 170 216 150 213 128C212 121 216 116 223 117" stroke="#D8B878" stroke-width="5" stroke-linecap="round"/>
-          <path d="M308 190C324 170 344 150 347 128C348 121 344 116 337 117" stroke="#C9A86A" stroke-width="5" stroke-linecap="round"/>
-        </g>
-        <g class="pgc-wire" stroke="#C9A86A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
-          <circle class="pgc-d" cx="280" cy="300" r="120"/>
-          <circle class="pgc-d pgc-d2" cx="280" cy="300" r="100"/>
-          <path class="pgc-d pgc-d3" d="M188 223C200 196 214 178 232 161M206 210C216 196 230 184 246 176"/>
-          <path class="pgc-d pgc-d3" d="M372 223C360 196 346 178 328 161M354 210C344 196 330 184 314 176"/>
-          <path class="pgc-d pgc-d4" d="M232 160Q280 172 328 160M246 176Q280 184 314 176"/>
-          <path class="pgc-d pgc-d4" d="M252 190C236 170 216 150 213 128C212 121 216 116 223 117M308 190C324 170 344 150 347 128C348 121 344 116 337 117"/>
-          <path class="pgc-d pgc-d5" d="M220 128L246 104H314L340 128ZM220 128H340L280 180Z"/>
-          <path class="pgc-d pgc-d6 pgc-facet" d="M246 104L250 128L268 104L280 128L292 104L310 128L314 104M250 128L280 180L310 128M280 128V180M235 128L262 154M325 128L298 154"/>
-        </g>
-        <g class="pgc-glint" fill="#FFFFFF">
-          <path class="pgc-g1" d="M300 92L302.5 106.5L317 109L302.5 111.5L300 126L297.5 111.5L283 109L297.5 106.5Z"/>
-          <path class="pgc-g2" d="M262 140L263.5 148.5L272 150L263.5 151.5L262 160L260.5 151.5L252 150L260.5 148.5Z"/>
-          <path class="pgc-g3" d="M196 246L197.5 254.5L206 256L197.5 257.5L196 266L194.5 257.5L186 256L194.5 254.5Z"/>
-        </g>
-      </g>
-      <g class="pgc-dim" stroke="#EDE8DF" stroke-opacity="0.55" stroke-width="0.75">
-        <path d="M220 122V70M340 122V70M220 78H340M220 78l7 -3v6zM340 78l-7 -3v6z"/>
-        <path d="M160 306V462M400 306V462M160 454H400M160 454l7 -3v6zM400 454l-7 -3v6z"/>
-        <path d="M340 116L414 66H532M213 132L148 106H28M384 240L414 210H532"/>
-      </g>
-      <g class="pgc-dim" fill="#EDE8DF" fill-opacity="0.8" font-family="Manrope, system-ui, sans-serif" font-size="10" letter-spacing="1.6">
-        <text x="280" y="64" text-anchor="middle">6.50</text>
-        <text x="280" y="476" text-anchor="middle">Ø 17.30 · US 7</text>
-        <text x="532" y="58" text-anchor="end">1.00 CT ROUND</text>
-        <text x="28" y="98">4-PRONG CATHEDRAL</text>
-        <text x="532" y="202" text-anchor="end">18K YELLOW GOLD</text>
-      </g>
-      <path class="pgc-scan" d="M40 0H520" stroke="#E3C88F" stroke-width="1.5"/>
-      <g font-family="Manrope, system-ui, sans-serif" font-size="10" letter-spacing="2" fill="#5E5A54">
-        <text x="28" y="490">SKETCH</text><text x="116" y="490">CAD</text><text x="174" y="490">RENDER</text><text x="256" y="490">FINISHED</text>
-        <path d="M88 486H106M150 486H166M234 486H248" stroke="#5E5A54" stroke-width="1"/>
-      </g>
-      <g font-family="Manrope, system-ui, sans-serif" font-size="10" letter-spacing="2" fill="#C9A86A">
-        <text class="pgc-s1" x="28" y="490">SKETCH</text><text class="pgc-s2" x="116" y="490">CAD</text><text class="pgc-s3" x="174" y="490">RENDER</text><text class="pgc-s4" x="256" y="490">FINISHED</text>
-      </g>
-    </svg>
-  </div>
 </section>
 
 <!-- ============================== ABOUT ============================== -->
@@ -167,7 +196,6 @@
   </div>
   <div class="service-grid">
     <article class="service">
-      <span class="service-num">01</span>
       <h3>Consulting</h3>
       <p>Strategy for brands launching or growing a line.</p>
       <ul class="bullets">
@@ -178,7 +206,6 @@
       </ul>
     </article>
     <article class="service">
-      <span class="service-num">02</span>
       <h3>Design &amp; CAD</h3>
       <p>From a sketch or reference to production-ready files.</p>
       <ul class="bullets">
@@ -189,7 +216,6 @@
       </ul>
     </article>
     <article class="service">
-      <span class="service-num">03</span>
       <h3>Manufacturing</h3>
       <p>Luxury-grade production, sample to scale.</p>
       <ul class="bullets">
@@ -200,7 +226,6 @@
       </ul>
     </article>
     <article class="service">
-      <span class="service-num">04</span>
       <h3>Stone Services</h3>
       <p>Sourcing, matching and grading for every setting.</p>
       <ul class="bullets">
@@ -218,7 +243,7 @@
   <div class="section container">
     <p class="eyebrow">How it works</p>
     <h2 class="h2">One point of contact, from brief to delivery.</h2>
-    <ol class="steps">
+    <ol class="steps" data-reveal>
       <li>
         <span class="step-num">01</span>
         <h3>Brief</h3>
@@ -250,7 +275,7 @@
 
 <!-- ============================== STONES & METALS ============================== -->
 <section id="stones" class="stones section container">
-  <div class="stones-visual">
+  <div class="stones-visual" data-reveal>
     <!-- Line drawing of a stone tray, in the same CAD style as the hero.
          Swap for a photo later: <img src="assets/stones.jpg" alt="..."> -->
     <svg viewBox="0 0 520 400" fill="none" role="img" aria-label="Line drawing of a tray of loose stones: calibrated round diamonds beside an oval, an emerald cut and a matched pair of pears">
@@ -272,14 +297,14 @@
       <rect x="40" y="60" width="440" height="270" rx="4" stroke="#C9A86A" stroke-opacity="0.45"/>
       <path d="M280 72V318" stroke="#C9A86A" stroke-opacity="0.25" stroke-dasharray="4 4"/>
       <!-- calibrated melee: 4 x 6 -->
-      <g stroke="#EDE8DF" stroke-opacity="0.55" stroke-width="1.2">
+      <g class="tray-melee" stroke="#EDE8DF" stroke-opacity="0.55" stroke-width="1.2">
         <use href="#rb" x="62"  y="84"  width="28" height="28"/><use href="#rb" x="98"  y="84"  width="28" height="28"/><use href="#rb" x="134" y="84"  width="28" height="28"/><use href="#rb" x="170" y="84"  width="28" height="28"/><use href="#rb" x="206" y="84"  width="28" height="28"/><use href="#rb" x="242" y="84"  width="28" height="28"/>
         <use href="#rb" x="62"  y="134" width="28" height="28"/><use href="#rb" x="98"  y="134" width="28" height="28"/><use href="#rb" x="134" y="134" width="28" height="28"/><use href="#rb" x="170" y="134" width="28" height="28"/><use href="#rb" x="206" y="134" width="28" height="28"/><use href="#rb" x="242" y="134" width="28" height="28"/>
         <use href="#rb" x="62"  y="184" width="28" height="28"/><use href="#rb" x="98"  y="184" width="28" height="28"/><use href="#rb" x="134" y="184" width="28" height="28"/><use href="#rb" x="170" y="184" width="28" height="28"/><use href="#rb" x="206" y="184" width="28" height="28"/><use href="#rb" x="242" y="184" width="28" height="28"/>
         <use href="#rb" x="62"  y="234" width="28" height="28"/><use href="#rb" x="98"  y="234" width="28" height="28"/><use href="#rb" x="134" y="234" width="28" height="28"/><use href="#rb" x="170" y="234" width="28" height="28"/><use href="#rb" x="206" y="234" width="28" height="28"/><use href="#rb" x="242" y="234" width="28" height="28"/>
       </g>
       <!-- featured stones -->
-      <g stroke="#C9A86A" stroke-width="1.2" stroke-linejoin="round">
+      <g class="tray-feature" stroke="#C9A86A" stroke-width="1.2" stroke-linejoin="round">
         <!-- oval -->
         <ellipse cx="330" cy="140" rx="26" ry="38" fill="#C9A86A" fill-opacity="0.06"/>
         <ellipse cx="330" cy="140" rx="13" ry="19"/>
@@ -337,7 +362,7 @@
     <h2 class="h2">Built for the trade. Open to private clients.</h2>
     <div class="client-grid">
       <div class="client-card">
-        <span class="client-tag">B2B · Trade</span>
+        <span class="eyebrow">B2B · Trade</span>
         <h3>Brands, retailers &amp; stone companies</h3>
         <p class="lead">Private-label collections, replenishment programs and white-label manufacturing at wholesale pricing, with low minimums for new lines.</p>
         <ul class="bullets">
@@ -346,10 +371,10 @@
           <li>Wholesalers &amp; distributors</li>
           <li>Diamond and gemstone dealers</li>
         </ul>
-        <a class="btn btn-solid btn-sm" href="mailto:hello@pangea-domain.com?subject=Trade%20pricing%20enquiry">Ask about trade pricing</a>
+        <a class="btn btn-solid" href="mailto:hello@pangea-domain.com?subject=Trade%20pricing%20enquiry">Ask about trade pricing</a>
       </div>
       <div class="client-card">
-        <span class="client-tag">B2C · Private client</span>
+        <span class="eyebrow">B2C · Private client</span>
         <h3>Bespoke pieces, made for one</h3>
         <p class="lead">Engagement rings, bridal sets and heirloom redesigns, made with the same workshop and stones our trade partners use.</p>
         <ul class="bullets">
@@ -358,7 +383,7 @@
           <li>Heirloom redesign &amp; resetting</li>
           <li>Loose stone selection</li>
         </ul>
-        <a class="btn btn-ghost btn-sm" href="mailto:hello@pangea-domain.com?subject=Private%20consultation">Book a consultation</a>
+        <a class="btn btn-ghost" href="mailto:hello@pangea-domain.com?subject=Private%20consultation">Book a consultation</a>
       </div>
     </div>
   </div>
@@ -396,11 +421,11 @@
 <section id="contact" class="contact">
   <div class="contact-inner container">
     <div class="contact-copy">
-      <h2>Have a collection in mind? Let’s cost it together.</h2>
+      <h2>Have a collection in mind? <em>Let’s cost it together.</em></h2>
       <p>Tell us what you’re making, your price points and your timeline. We’ll come back with next steps and a first estimate.</p>
     </div>
     <div class="contact-actions">
-      <a class="btn btn-dark" href="mailto:hello@pangea-domain.com?subject=New%20project">Email us</a>
+      <a class="btn btn-solid" href="mailto:hello@pangea-domain.com?subject=New%20project">Email us <span class="arrow" aria-hidden="true">→</span></a>
       <p class="contact-details">[hello@pangea-domain.com] · [(000) 000-0000]</p>
     </div>
   </div>
@@ -455,9 +480,29 @@
   links.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
+  // Reveal-once: process rules and stone tray draw in when first seen
+  const tray = document.querySelectorAll('.tray-feature > *');
+  tray.forEach((el) => el.setAttribute('pathLength', '1'));
+  const hero = document.querySelector('.hero-visual');
+  if ('IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); reveal.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
+
+    // Pause the hero loop while it is off screen
+    new IntersectionObserver(([e]) => hero.classList.toggle('is-paused', !e.isIntersecting)).observe(hero);
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+  }
+
   // Keep the copyright year current
   document.getElementById('year').textContent = new Date().getFullYear();
 }
 </script>
+<script src="assets/js/motion.min.js" defer></script>
+<script src="assets/js/site-motion.js" defer></script>
 </body>
 </html>
