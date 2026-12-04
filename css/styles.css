@@ -343,27 +343,22 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 .section-head .lead { max-width: 420px; }
 .section > .h2, .section > .eyebrow + .h2 { max-width: 760px; margin-bottom: var(--head-gap); }
 
-/* ---------- Lists ----------
-   One marker style everywhere: a short hairline dash in the accent. */
-.bullets {
-  list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px;
-  font-size: 15px; line-height: 1.5; color: var(--soft);
-}
-.bullets li { position: relative; padding-left: 20px; }
-.bullets li::before {
-  content: ""; position: absolute; left: 0; top: 0.75em;
-  width: 8px; height: 1px; background: var(--accent); opacity: 0.8;
-}
+/* Capability line: a short inline list separated by middots. Reads as one
+   line of what's included rather than a bulleted spec sheet. */
+.caps { list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 1.7; color: var(--soft); }
+.caps li { display: inline; }
+.caps li:not(:last-child)::after { content: "\00a0\00a0·"; color: var(--accent); margin-right: 0.45em; }
 
 /* ---------- Services ---------- */
 .service-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px;
   background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
 }
-.service { background: var(--bg); padding: 36px 32px 40px; display: flex; flex-direction: column; gap: 12px; }
+.service { background: var(--bg); padding: 36px 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.service > p { margin-bottom: 8px; }
 .service h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.15; }
 .service > p { font-size: 15px; line-height: 1.6; color: var(--muted); }
-.service .bullets { margin-top: 16px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; }
+.service .caps { margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
 
 /* ---------- Process (bone band) ---------- */
 .process { background: var(--light); color: var(--ink-dark); }
@@ -401,10 +396,12 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 }
 .stones-visual svg { width: 100%; height: auto; max-width: 520px; }
 .stones-copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 40px; }
-.materials { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
-.materials h3 { margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
-.rule-list { list-style: none; padding: 0; font-size: 15px; color: var(--soft); }
-.rule-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.materials { margin: 0; display: flex; flex-direction: column; }
+.materials > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 24px; padding: 20px 0; border-top: 1px solid var(--line-strong); }
+.materials > div:last-child { border-bottom: 1px solid var(--line-strong); }
+.materials dd { margin: 0; }
+.materials .caps { font-size: 15px; }
+@media (max-width: 600px) { .materials > div { grid-template-columns: 1fr; } }
 
 /* Stone tray: melee settles in row by row, then the featured stones are
    drawn in outline — a quieter echo of the hero ring. Plays once. */
@@ -429,7 +426,7 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 .client-card .eyebrow { margin-bottom: 4px; }
 .client-card h3 { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.15; }
 .client-card .lead { font-size: 16px; }
-.client-card .bullets { margin-top: 8px; }
+.client-card .for { font-size: 15px; line-height: 1.6; color: var(--soft); }
 .client-card .btn { align-self: flex-start; margin-top: auto; }
 
 @media (max-width: 600px) {
