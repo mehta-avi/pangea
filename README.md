@@ -16,7 +16,7 @@ assets/js/site-motion.js  entrances, scroll reveals, parallax, ring tilt + stage
 ```
 
 - **Accent color:** change `--accent` (and `--accent-hover`) at the top of `css/styles.css`. Alternates from the original design: `#B8BCC4` platinum, `#C99A86` rose, `#9DB5A8` sage.
-- **Fonts:** Cormorant Garamond (headings) and Manrope (body) from Google Fonts.
+- **Fonts** (Google Fonts, loaded in the `<head>` of `index.html`): Cormorant Garamond for headings, Manrope for body text and buttons, and IBM Plex Mono for the hero eyebrow and the technical labels on the ring and stone-tray drawings.
 - **Motion layer:** `assets/js/site-motion.js` adds the choreography on top of a page that is complete without it. Visitors with reduced motion, no JavaScript, or a failed script load see everything immediately.
 - **Hero animation:** the inline SVG in the hero section, animated with the `pgc-*` rules in the stylesheet. It shows a still, finished ring for visitors who have reduced motion turned on.
 
