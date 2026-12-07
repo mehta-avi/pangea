@@ -346,6 +346,11 @@ a { color: var(--accent); text-decoration: none; }
 .ticks li { display: flex; gap: 14px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--line); }
 .ticks li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
 .tile-tall .ticks { margin-bottom: 40px; }
+/* Capability line (from master): a short inline list separated by middots, read as one line, not a spec sheet. */
+.caps { list-style: none; padding: 20px 0 0; margin: 28px 0 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.7; color: var(--soft); }
+.caps li { display: inline; }
+.caps li:not(:last-child)::after { content: "\00a0\00a0·"; color: var(--accent); margin-right: 0.45em; }
+.for { margin: 28px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--soft); }
 .tile-note { margin-top: 20px; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .tile-note span { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; color: var(--soft); }
 .tile-actions { margin-top: auto; }

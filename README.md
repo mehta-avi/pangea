@@ -16,7 +16,7 @@ assets/js/site-motion.js  hero entrance, scroll-scrubbed ring story, word-by-wor
 ```
 
 - **Accent color:** change `--accent` (and `--accent-hover`) at the top of `css/styles.css`. Alternates from the original design: `#B8BCC4` platinum, `#C99A86` rose, `#9DB5A8` sage.
-- **Fonts:** Cormorant Garamond (headings) and Manrope (body) from Google Fonts.
+- **Fonts** (Google Fonts, loaded in the `<head>` of `index.html`): Cormorant Garamond for headings, Manrope for body text and buttons, and IBM Plex Mono for the technical labels on the ring drawing.
 - **Motion layer:** `assets/js/site-motion.js` adds the choreography on top of a page that is complete without it. Visitors with reduced motion, no JavaScript, or a failed script load see everything immediately.
 - **Ring animation:** the inline SVG in the story section, animated with the `pgc-*` rules in the stylesheet. With motion allowed, scrolling drives its timeline (Sketch → CAD → Render → Finished). It shows a still, finished ring for visitors who have reduced motion turned on.
 
