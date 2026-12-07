@@ -7,18 +7,18 @@ Plain HTML and CSS, no build step. Open `index.html` in a browser to preview.
 ## Structure
 
 ```
-index.html          the whole page (header, hero, about, services, process, stones, clients, why, contact, footer)
+index.html          the whole page (glass nav, hero + film, proof, scroll story, recent work, bench films, about, services, process, testimonials, clients, why, contact form, footer)
 css/styles.css      all styles; brand colors are CSS variables at the top
 assets/favicon.svg  site icon
 assets/js/motion.min.js   Motion 14.14 (motion.dev), tree-shaken: animate, scroll, inView, stagger, hover, press
-assets/js/site-motion.js  entrances, scroll reveals, parallax, ring tilt + stage buttons, nav indicator
+assets/js/site-motion.js  hero entrance, scroll-scrubbed ring story, word-by-word statement, reveals, nav state
 .nojekyll           tells GitHub Pages to serve files as-is
 ```
 
 - **Accent color:** change `--accent` (and `--accent-hover`) at the top of `css/styles.css`. Alternates from the original design: `#B8BCC4` platinum, `#C99A86` rose, `#9DB5A8` sage.
 - **Fonts:** Cormorant Garamond (headings) and Manrope (body) from Google Fonts.
 - **Motion layer:** `assets/js/site-motion.js` adds the choreography on top of a page that is complete without it. Visitors with reduced motion, no JavaScript, or a failed script load see everything immediately.
-- **Hero animation:** the inline SVG in the hero section, animated with the `pgc-*` rules in the stylesheet. It shows a still, finished ring for visitors who have reduced motion turned on.
+- **Ring animation:** the inline SVG in the story section, animated with the `pgc-*` rules in the stylesheet. With motion allowed, scrolling drives its timeline (Sketch → CAD → Render → Finished). It shows a still, finished ring for visitors who have reduced motion turned on.
 
 ## Deploy (GitHub Pages)
 
@@ -39,5 +39,23 @@ Search the code for `[` to find them all.
 | Contact band + footer | `[hello@pangea-domain.com]`, `[(000) 000-0000]`, `[Studio address, City, State]` |
 | All `mailto:` links | `hello@pangea-domain.com` (no brackets; replace with the real address) |
 | Footer | `Pangea [LLC legal name]` |
+| Proof strip | five `[Client logo]` slots |
+| Testimonials | `[Featured client quote…]`, `[Name]`, `[Role, Company]` (real quotes only, with permission) |
+| From the bench | `[@handle]` Instagram link (`href="#"`) |
+| Contact form | `data-mailto="hello@pangea-domain.com"`; see the HTML comment to switch to Formspree |
 
-The stones section uses a line drawing in place of a photo. To swap in a photo, replace the `<svg>` inside `.stones-visual` with an `<img>`; the HTML comment there shows how.
+## Media slots (placeholder stock, replace with your own)
+
+All media lives in `assets/media/`. Everything there is **free stock used as a placeholder** (Unsplash and Pexels licences). Swap in real photos and footage before launch: keep the same file names, or update the `src`/`poster` attributes. Each slot has an HTML comment above it with the spec.
+
+| Slot | Files | Spec |
+|---|---|---|
+| Hero background film | `film-hero.mp4` (desktop) + `reel-setting.mp4` (phones) + `film-hero.webp` poster | 10–15s silent, dark, slow loop. Desktop 16:9 ~1280px, phones 9:16 ~600px. H.264, under 1.5MB. It sits under a dark overlay, so moody footage works best |
+| Recent work | `piece-*.webp` | 4–8 finished pieces, roughly square or 4:5, ~1100px, dark surface preferred |
+| From the bench | `reel-*.mp4` + `reel-*.webp` posters | 3 vertical 9:16 clips, 6–12s, silent, ~600px wide, under 600KB each (phone footage is fine) |
+| Service + client tiles | `studio-review`, `bench-*`, `stone-pink`, `piece-worn` `.webp` | 16:10 crop, ~1200px |
+
+Videos only play while on screen, never autoplay for visitors with reduced motion (they get the poster plus a play control), and load lazily (`preload="none"` below the fold).
+
+Placeholder credits: Sabrianna, Cornelia Ng, Shoham Avisrur, Tahlia Doyle, Mario Gogh, GN Group, sameer Ali (Unsplash); Tima Miroshnichenko, Antoni Shkraba (Pexels).
+

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pangea — Jewelry consulting, design, manufacturing &amp; stones</title>
   <meta name="description" content="Pangea is an end-to-end partner for jewelry and stone businesses across the United States — consulting, design &amp; CAD, manufacturing and stone services, at wholesale pricing.">
-  <meta name="theme-color" content="#0F1115">
+  <meta name="theme-color" content="#0A0B0D">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pangea — Every part of fine jewelry, brought together">
@@ -15,13 +15,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
-      // .m = Motion will choreograph entrances. If it fails to load, show everything.
+      // .m = Motion choreographs entrances and the scroll story. If it fails to load, show everything.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         d.classList.add('m');
         setTimeout(function () { if (!window.__motion) d.classList.remove('m'); }, 2500);
@@ -32,473 +32,579 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============================== HEADER ============================== -->
-<header class="site-header">
-  <nav class="nav container" aria-label="Primary">
+<!-- ============================== NAV (glass) ============================== -->
+<header class="nav-bar">
+  <nav class="nav" aria-label="Primary">
     <a class="brand" href="#top" aria-label="Pangea — home">
-      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 2 L27 11 L15 28 L3 11 Z"/><path d="M3 11 H27"/><path d="M10 11 L15 2 L20 11 L15 28 Z"/></svg>
+      <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 2 L27 11 L15 28 L3 11 Z"/><path d="M3 11 H27"/><path d="M10 11 L15 2 L20 11 L15 28 Z"/></svg>
       <span class="wordmark">PANGEA</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
-    </button>
     <ul class="nav-links" id="nav-links">
+      <li><a href="#craft">Craft</a></li>
+      <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#process">Process</a></li>
-      <li><a href="#stones">Stones &amp; Metals</a></li>
-      <li><a href="#clients">Who We Serve</a></li>
+      <li><a href="#clients">Clients</a></li>
       <li><a href="#about">About</a></li>
-      <li><a class="btn btn-outline btn-sm" href="#contact">Contact us</a></li>
     </ul>
+    <a class="pill pill-sm nav-cta" href="#contact">Contact</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
   </nav>
 </header>
 
 <main id="main">
 
 <!-- ============================== HERO ============================== -->
-<section id="top" class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Jewelry partner · United States</p>
-      <h1>Every part of fine jewelry, <em>brought together.</em></h1>
-      <p class="hero-intro">Pangea is an end-to-end partner for jewelry and stone businesses across the United States — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#services">Explore services</a>
-      </div>
+<section id="top" class="hero" data-film>
+  <!-- MEDIA SLOT · hero background film. 10–15s seamless silent loop: dark, warm, slow (lamp light on a finished piece).
+       Desktop: 16:9, ~1280px (hero-amber.mp4). Phones: 9:16, ~540px (hero-amber-m.mp4). H.264, under 1MB each.
+       Placeholder: stock footage (Pexels, Tima Miroshnichenko), slowed and looped. -->
+  <div class="hero-bg" aria-hidden="true">
+    <video muted loop playsinline preload="auto" poster="assets/media/hero-amber.webp">
+      <source src="assets/media/hero-amber-m.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">
+      <source src="assets/media/hero-amber.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="container hero-inner">
+    <p class="kicker rv">Consulting · Design · Manufacturing · Stones</p>
+    <h1 class="hero-title">Every part of fine jewelry, <em>brought together.</em></h1>
+    <p class="hero-intro rv">An end-to-end partner for jewelry and stone businesses across the United States — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
+    <div class="hero-actions rv">
+      <a class="pill" href="#contact">Start a project</a>
+      <a class="link-more" href="#craft">See how a piece is made <span aria-hidden="true">›</span></a>
     </div>
+  </div>
 
-    <div class="hero-visual">
-      <div class="pgc-tilt">
-      <svg class="pgc" viewBox="0 0 560 520" fill="none" role="img" aria-label="A solitaire ring drawn as a CAD wireframe, dimensioned, then rendered in gold with a diamond">
+  <div class="container hero-film-ui">
+    <p class="film-chip"><span class="live-dot" aria-hidden="true"></span>The atelier · After hours</p>
+  </div>
+</section>
+
+<!-- ============================== PROOF: client logos ============================== -->
+<!-- SLOT · client logos. Swap each <li> for <img src="assets/logos/name.svg" alt="Name">, monochrome, ~28px tall. -->
+<section class="proof" aria-label="Clients">
+  <div class="container">
+    <p class="proof-label rv">Trusted by jewelers, brands and stone houses across the US</p>
+    <ul class="logos rv">
+      <li>[Client logo]</li><li>[Client logo]</li><li>[Client logo]</li><li>[Client logo]</li><li>[Client logo]</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== STORY: the ring, scrubbed by scroll ============================== -->
+<section id="craft" class="story" aria-label="From sketch to finished piece">
+  <div class="story-track">
+    <div class="story-sticky">
+      <div class="container story-grid">
+        <div class="story-visual">
+          <div class="ring-stage">
+            <svg class="pgc" viewBox="0 0 560 520" fill="none" role="img" aria-label="A solitaire ring drawn as a CAD wireframe, dimensioned, then rendered in gold with a diamond">
             <defs>
-              <radialGradient id="pgc-fade" cx="0.5" cy="0.5" r="0.5"><stop offset="0.35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-              <mask id="pgc-mask"><rect width="560" height="520" fill="url(#pgc-fade)"/></mask>
+            <radialGradient id="pgc-fade" cx="0.5" cy="0.5" r="0.5"><stop offset="0.35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <mask id="pgc-mask"><rect width="560" height="520" fill="url(#pgc-fade)"/></mask>
             </defs>
             <g class="pgc-layer" data-depth="-0.6"><g class="pgc-grid" mask="url(#pgc-mask)" stroke="#EDE8DF" stroke-width="0.5" stroke-opacity="0.1">
-              <path d="M40 0V520M80 0V520M120 0V520M160 0V520M200 0V520M240 0V520M280 0V520M320 0V520M360 0V520M400 0V520M440 0V520M480 0V520M520 0V520"/>
-              <path d="M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560M0 360H560M0 400H560M0 440H560M0 480H560"/>
+            <path d="M40 0V520M80 0V520M120 0V520M160 0V520M200 0V520M240 0V520M280 0V520M320 0V520M360 0V520M400 0V520M440 0V520M480 0V520M520 0V520"/>
+            <path d="M0 40H560M0 80H560M0 120H560M0 160H560M0 200H560M0 240H560M0 280H560M0 320H560M0 360H560M0 400H560M0 440H560M0 480H560"/>
             </g></g>
             <g class="pgc-chrome" stroke="#C9A86A" stroke-opacity="0.55" stroke-width="1">
-              <path d="M16 32V16H32M528 16H544V32M544 488V504H528M32 504H16V488"/>
+            <path d="M16 32V16H32M528 16H544V32M544 488V504H528M32 504H16V488"/>
             </g>
             <g class="pgc-chrome" fill="#8F897F" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1">
-              <text x="28" y="38">FRONT ELEVATION</text>
-              <text x="532" y="38" text-anchor="end">RING-0417 · REV C</text>
-              <text x="532" y="490" text-anchor="end">SCALE 1:1 · MM</text>
+            <text x="28" y="38">FRONT ELEVATION</text>
+            <text x="532" y="38" text-anchor="end">RING-0417 · REV C</text>
+            <text x="532" y="490" text-anchor="end">SCALE 1:1 · MM</text>
             </g>
             <g class="pgc-layer" data-depth="0.35"><g class="pgc-con" stroke="#C9A86A" stroke-width="0.6" stroke-opacity="0.4" stroke-dasharray="4 4">
-              <path d="M280 56V470"/>
-              <path d="M120 300H440"/>
-              <circle cx="280" cy="300" r="110"/>
-              <circle cx="280" cy="128" r="64"/>
+            <path d="M280 56V470"/>
+            <path d="M120 300H440"/>
+            <circle cx="280" cy="300" r="110"/>
+            <circle cx="280" cy="128" r="64"/>
             </g></g>
             <g class="pgc-layer" data-depth="1.5"><g class="pgc-glow"><circle cx="280" cy="140" r="60" fill="#C9A86A"/></g></g>
             <g class="pgc-layer" data-depth="1">
             <g class="pgc-float">
-              <g class="pgc-fill">
-                <path d="M160 300a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM180 300a100 100 0 1 1 200 0a100 100 0 1 1 -200 0Z" fill="#B48F55" fill-rule="evenodd"/>
-                <circle cx="280" cy="300" r="100" stroke="#7A5D33" stroke-width="2" stroke-opacity="0.8"/>
-                <circle cx="280" cy="300" r="119.5" stroke="#E3C88F" stroke-width="1" stroke-opacity="0.5"/>
-                <path d="M183 252A108 108 0 0 1 256 194" stroke="#F4E2B6" stroke-width="3" stroke-linecap="round" stroke-opacity="0.85"/>
-                <path d="M175 330A110 110 0 0 0 214 388" stroke="#F4E2B6" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
-                <path d="M386 320A107 107 0 0 1 310 405" stroke="#6B5130" stroke-width="6" stroke-linecap="round" stroke-opacity="0.7"/>
-                <path d="M188 223C200 196 214 178 232 161L246 176C230 184 216 196 206 210Z" fill="#C9A86A"/>
-                <path d="M372 223C360 196 346 178 328 161L314 176C330 184 344 196 354 210Z" fill="#A9864E"/>
-                <path d="M232 160Q280 172 328 160L314 176Q280 184 246 176Z" fill="#9C7B47"/>
-                <path d="M220 128H340L280 180Z" fill="#8FA6B8" fill-opacity="0.55"/>
-                <path d="M250 128H280L280 180Z" fill="#F4F1EA" fill-opacity="0.7"/>
-                <path d="M310 128H340L280 180Z" fill="#DCE5EC" fill-opacity="0.45"/>
-                <path d="M220 128L246 104H314L340 128Z" fill="#EDE8DF" fill-opacity="0.88"/>
-                <path d="M246 104L250 128L268 104ZM292 104L310 128L314 104Z" fill="#FFFFFF" fill-opacity="0.9"/>
-                <path d="M268 104L280 128L292 104Z" fill="#B9C8D4" fill-opacity="0.6"/>
-                <path d="M252 190C236 170 216 150 213 128C212 121 216 116 223 117" stroke="#D8B878" stroke-width="5" stroke-linecap="round"/>
-                <path d="M308 190C324 170 344 150 347 128C348 121 344 116 337 117" stroke="#C9A86A" stroke-width="5" stroke-linecap="round"/>
-              </g>
-              <g class="pgc-wire" stroke="#C9A86A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
-                <circle class="pgc-d" cx="280" cy="300" r="120"/>
-                <circle class="pgc-d pgc-d2" cx="280" cy="300" r="100"/>
-                <path class="pgc-d pgc-d3" d="M188 223C200 196 214 178 232 161M206 210C216 196 230 184 246 176"/>
-                <path class="pgc-d pgc-d3" d="M372 223C360 196 346 178 328 161M354 210C344 196 330 184 314 176"/>
-                <path class="pgc-d pgc-d4" d="M232 160Q280 172 328 160M246 176Q280 184 314 176"/>
-                <path class="pgc-d pgc-d4" d="M252 190C236 170 216 150 213 128C212 121 216 116 223 117M308 190C324 170 344 150 347 128C348 121 344 116 337 117"/>
-                <path class="pgc-d pgc-d5" d="M220 128L246 104H314L340 128ZM220 128H340L280 180Z"/>
-                <path class="pgc-d pgc-d6 pgc-facet" d="M246 104L250 128L268 104L280 128L292 104L310 128L314 104M250 128L280 180L310 128M280 128V180M235 128L262 154M325 128L298 154"/>
-              </g>
-              <g class="pgc-glint" fill="#FFFFFF">
-                <path class="pgc-g1" d="M300 92L302.5 106.5L317 109L302.5 111.5L300 126L297.5 111.5L283 109L297.5 106.5Z"/>
-                <path class="pgc-g2" d="M262 140L263.5 148.5L272 150L263.5 151.5L262 160L260.5 151.5L252 150L260.5 148.5Z"/>
-                <path class="pgc-g3" d="M196 246L197.5 254.5L206 256L197.5 257.5L196 266L194.5 257.5L186 256L194.5 254.5Z"/>
-              </g>
+            <g class="pgc-fill">
+            <path d="M160 300a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM180 300a100 100 0 1 1 200 0a100 100 0 1 1 -200 0Z" fill="#B48F55" fill-rule="evenodd"/>
+            <circle cx="280" cy="300" r="100" stroke="#7A5D33" stroke-width="2" stroke-opacity="0.8"/>
+            <circle cx="280" cy="300" r="119.5" stroke="#E3C88F" stroke-width="1" stroke-opacity="0.5"/>
+            <path d="M183 252A108 108 0 0 1 256 194" stroke="#F4E2B6" stroke-width="3" stroke-linecap="round" stroke-opacity="0.85"/>
+            <path d="M175 330A110 110 0 0 0 214 388" stroke="#F4E2B6" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
+            <path d="M386 320A107 107 0 0 1 310 405" stroke="#6B5130" stroke-width="6" stroke-linecap="round" stroke-opacity="0.7"/>
+            <path d="M188 223C200 196 214 178 232 161L246 176C230 184 216 196 206 210Z" fill="#C9A86A"/>
+            <path d="M372 223C360 196 346 178 328 161L314 176C330 184 344 196 354 210Z" fill="#A9864E"/>
+            <path d="M232 160Q280 172 328 160L314 176Q280 184 246 176Z" fill="#9C7B47"/>
+            <path d="M220 128H340L280 180Z" fill="#8FA6B8" fill-opacity="0.55"/>
+            <path d="M250 128H280L280 180Z" fill="#F4F1EA" fill-opacity="0.7"/>
+            <path d="M310 128H340L280 180Z" fill="#DCE5EC" fill-opacity="0.45"/>
+            <path d="M220 128L246 104H314L340 128Z" fill="#EDE8DF" fill-opacity="0.88"/>
+            <path d="M246 104L250 128L268 104ZM292 104L310 128L314 104Z" fill="#FFFFFF" fill-opacity="0.9"/>
+            <path d="M268 104L280 128L292 104Z" fill="#B9C8D4" fill-opacity="0.6"/>
+            <path d="M252 190C236 170 216 150 213 128C212 121 216 116 223 117" stroke="#D8B878" stroke-width="5" stroke-linecap="round"/>
+            <path d="M308 190C324 170 344 150 347 128C348 121 344 116 337 117" stroke="#C9A86A" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g class="pgc-wire" stroke="#C9A86A" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+            <circle class="pgc-d" cx="280" cy="300" r="120"/>
+            <circle class="pgc-d pgc-d2" cx="280" cy="300" r="100"/>
+            <path class="pgc-d pgc-d3" d="M188 223C200 196 214 178 232 161M206 210C216 196 230 184 246 176"/>
+            <path class="pgc-d pgc-d3" d="M372 223C360 196 346 178 328 161M354 210C344 196 330 184 314 176"/>
+            <path class="pgc-d pgc-d4" d="M232 160Q280 172 328 160M246 176Q280 184 314 176"/>
+            <path class="pgc-d pgc-d4" d="M252 190C236 170 216 150 213 128C212 121 216 116 223 117M308 190C324 170 344 150 347 128C348 121 344 116 337 117"/>
+            <path class="pgc-d pgc-d5" d="M220 128L246 104H314L340 128ZM220 128H340L280 180Z"/>
+            <path class="pgc-d pgc-d6 pgc-facet" d="M246 104L250 128L268 104L280 128L292 104L310 128L314 104M250 128L280 180L310 128M280 128V180M235 128L262 154M325 128L298 154"/>
+            </g>
+            <g class="pgc-glint" fill="#FFFFFF">
+            <path class="pgc-g1" d="M300 92L302.5 106.5L317 109L302.5 111.5L300 126L297.5 111.5L283 109L297.5 106.5Z"/>
+            <path class="pgc-g2" d="M262 140L263.5 148.5L272 150L263.5 151.5L262 160L260.5 151.5L252 150L260.5 148.5Z"/>
+            <path class="pgc-g3" d="M196 246L197.5 254.5L206 256L197.5 257.5L196 266L194.5 257.5L186 256L194.5 254.5Z"/>
+            </g>
             </g>
             </g>
             <g class="pgc-layer" data-depth="1.8">
             <g class="pgc-dim" stroke="#EDE8DF" stroke-opacity="0.55" stroke-width="0.75">
-              <path d="M220 122V70M340 122V70M220 78H340M220 78l7 -3v6zM340 78l-7 -3v6z"/>
-              <path d="M160 306V462M400 306V462M160 454H400M160 454l7 -3v6zM400 454l-7 -3v6z"/>
-              <path d="M340 116L414 66H532M213 132L148 106H28M384 240L414 210H532"/>
+            <path d="M220 122V70M340 122V70M220 78H340M220 78l7 -3v6zM340 78l-7 -3v6z"/>
+            <path d="M160 306V462M400 306V462M160 454H400M160 454l7 -3v6zM400 454l-7 -3v6z"/>
+            <path d="M340 116L414 66H532M213 132L148 106H28M384 240L414 210H532"/>
             </g>
             <g class="pgc-dim" fill="#EDE8DF" fill-opacity="0.8" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="0.6">
-              <text x="280" y="64" text-anchor="middle">6.50</text>
-              <text x="280" y="476" text-anchor="middle">Ø 17.30 · US 7</text>
-              <text x="532" y="58" text-anchor="end">1.00 CT ROUND</text>
-              <text x="28" y="98">4-PRONG CATHEDRAL</text>
-              <text x="532" y="202" text-anchor="end">18K YELLOW GOLD</text>
+            <text x="280" y="64" text-anchor="middle">6.50</text>
+            <text x="280" y="476" text-anchor="middle">Ø 17.30 · US 7</text>
+            <text x="532" y="58" text-anchor="end">1.00 CT ROUND</text>
+            <text x="28" y="98">4-PRONG CATHEDRAL</text>
+            <text x="532" y="202" text-anchor="end">18K YELLOW GOLD</text>
             </g>
             </g>
             <path class="pgc-scan" d="M40 0H520" stroke="#E3C88F" stroke-width="1.5"/>
             <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1" fill="#5E5A54">
-              <text class="pgc-b1" x="28" y="490">SKETCH</text><text class="pgc-b2" x="116" y="490">CAD</text><text class="pgc-b3" x="174" y="490">RENDER</text><text class="pgc-b4" x="256" y="490">FINISHED</text>
-              <path d="M88 486H106M150 486H166M234 486H248" stroke="#5E5A54" stroke-width="1"/>
+            <text class="pgc-b1" x="28" y="490">SKETCH</text><text class="pgc-b2" x="116" y="490">CAD</text><text class="pgc-b3" x="174" y="490">RENDER</text><text class="pgc-b4" x="256" y="490">FINISHED</text>
+            <path d="M88 486H106M150 486H166M234 486H248" stroke="#5E5A54" stroke-width="1"/>
             </g>
             <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1" fill="#C9A86A">
-              <text class="pgc-s1" x="28" y="490">SKETCH</text><text class="pgc-s2" x="116" y="490">CAD</text><text class="pgc-s3" x="174" y="490">RENDER</text><text class="pgc-s4" x="256" y="490">FINISHED</text>
+            <text class="pgc-s1" x="28" y="490">SKETCH</text><text class="pgc-s2" x="116" y="490">CAD</text><text class="pgc-s3" x="174" y="490">RENDER</text><text class="pgc-s4" x="256" y="490">FINISHED</text>
             </g>
-          </svg>
-      <div class="pgc-stages" role="group" aria-label="Jump to a stage of the drawing">
-        <button type="button" class="pgc-stage" data-stage="1" data-t="0.9" aria-label="Show the sketch stage"></button>
-        <button type="button" class="pgc-stage" data-stage="2" data-t="4.48" aria-label="Show the CAD stage"></button>
-        <button type="button" class="pgc-stage" data-stage="3" data-t="7.36" aria-label="Show the render stage"></button>
-        <button type="button" class="pgc-stage" data-stage="4" data-t="9.76" aria-label="Show the finished piece"></button>
-      </div>
+            </svg>
+          </div>
+        </div>
+
+        <div class="story-copy">
+          <p class="eyebrow">From sketch to finished piece</p>
+          <div class="captions">
+            <article class="caption" data-stage="0">
+              <h2>It starts with a line.</h2>
+              <p>Concept sketches and mood boards settle the proportions, profile and character of a piece before anything is modelled.</p>
+            </article>
+            <article class="caption" data-stage="1">
+              <h2>Then, precision.</h2>
+              <p>Production-ready 3D CAD, with every prong, gallery and band dimensioned before any metal is cast.</p>
+            </article>
+            <article class="caption" data-stage="2">
+              <h2>See it before it’s made.</h2>
+              <p>Photoreal renders, then a resin or wax prototype you can hold, try on and turn in the light.</p>
+            </article>
+            <article class="caption" data-stage="3">
+              <h2>Made, set and checked.</h2>
+              <p>Cast, set and hand-finished at the bench, stone by stone, under the loupe.</p>
+            </article>
+          </div>
+          <ol class="stage-bar" aria-hidden="true">
+            <li><span class="stage-fill"></span>Sketch</li>
+            <li><span class="stage-fill"></span>CAD</li>
+            <li><span class="stage-fill"></span>Render</li>
+            <li><span class="stage-fill"></span>Finished</li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
-
 </section>
 
-<!-- ============================== ABOUT ============================== -->
+
+<!-- ============================== WORK: recent pieces ============================== -->
+<!-- SLOT · recent work. 4–8 finished pieces, 4:5 crop, ~1100px, on a dark surface where possible.
+     Placeholders: Unsplash (Sabrianna, Cornelia Ng). Captions describe the placeholder photos — replace with real pieces. -->
+<section id="work" class="work">
+  <div class="container">
+    <header class="section-title">
+      <p class="eyebrow rv">Recent work</p>
+      <h2 class="display rv">Pieces that left the atelier.</h2>
+      <p class="lead rv">A few pieces from the last season — private-label, bridal and one-of-one commissions.</p>
+    </header>
+  </div>
+  <div class="rail" data-rail>
+    <ul class="rail-track" tabindex="0" aria-label="Recent pieces">
+      <li class="piece">
+        <figure>
+          <div class="piece-media reveal"><img src="assets/media/piece-pear-halo.webp" alt="Pear-cut diamond ring with a halo and pavé band" loading="lazy" width="1100" height="1100"></div>
+          <figcaption><span class="piece-tag">Bridal</span><h3>Pear halo, pavé band</h3><p>White gold · Diamond</p></figcaption>
+        </figure>
+      </li>
+      <li class="piece">
+        <figure>
+          <div class="piece-media reveal"><img src="assets/media/piece-pink-sapphire.webp" alt="Rose gold ring with a cushion pink stone and diamond halo" loading="lazy" width="1100" height="1100"></div>
+          <figcaption><span class="piece-tag">Commission</span><h3>Pink cushion, diamond halo</h3><p>Rose gold · Colored stone</p></figcaption>
+        </figure>
+      </li>
+      <li class="piece">
+        <figure>
+          <div class="piece-media reveal"><img src="assets/media/piece-rose-halo.webp" alt="Round halo engagement ring with a split pavé shank" loading="lazy" width="1100" height="733"></div>
+          <figcaption><span class="piece-tag">Bridal</span><h3>Round halo, split shank</h3><p>Two-tone gold · Diamond</p></figcaption>
+        </figure>
+      </li>
+      <li class="piece">
+        <figure>
+          <div class="piece-media reveal"><img src="assets/media/piece-stack.webp" alt="Three textured gold rings with pavé motifs, stacked" loading="lazy" width="1100" height="733"></div>
+          <figcaption><span class="piece-tag">Private label</span><h3>Textured stacking set</h3><p>Yellow gold · Pavé</p></figcaption>
+        </figure>
+      </li>
+    </ul>
+    <div class="container rail-controls">
+      <button class="rail-btn" type="button" data-dir="-1" aria-label="Previous pieces"><span aria-hidden="true">‹</span></button>
+      <button class="rail-btn" type="button" data-dir="1" aria-label="Next pieces"><span aria-hidden="true">›</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BENCH: short films ============================== -->
+<!-- SLOT · bench films. 3 vertical 9:16 clips, 6–12s, silent, ~600px wide, under 600KB each — phone footage is fine.
+     Placeholders: Pexels (Tima Miroshnichenko, Antoni Shkraba). -->
+<section id="bench" class="bench">
+  <div class="container">
+    <header class="section-title">
+      <p class="eyebrow rv">From the bench</p>
+      <h2 class="display rv">Watch it being made.</h2>
+      <p class="lead rv">Real hands, real tools. Every piece passes through the same small team.</p>
+    </header>
+    <div class="reels">
+      <figure class="reel film rv" data-film>
+        <video src="assets/media/reel-setting.mp4" poster="assets/media/reel-setting.webp" muted loop playsinline preload="none" aria-label="Setting a stone in a block"></video>
+        <figcaption><span class="reel-step">01</span>Setting</figcaption>
+      </figure>
+      <figure class="reel film rv" data-film>
+        <video src="assets/media/reel-filing.mp4" poster="assets/media/reel-filing.webp" muted loop playsinline preload="none" aria-label="Filing a ring at the bench pin"></video>
+        <figcaption><span class="reel-step">02</span>Filing</figcaption>
+      </figure>
+      <figure class="reel film rv" data-film>
+        <video src="assets/media/reel-soldering.mp4" poster="assets/media/reel-soldering.webp" muted loop playsinline preload="none" aria-label="Soldering a ring band with a torch"></video>
+        <figcaption><span class="reel-step">03</span>Soldering</figcaption>
+      </figure>
+    </div>
+    <p class="bench-follow rv"><a class="link-more" href="#">Follow the bench on Instagram [@handle] <span aria-hidden="true">›</span></a></p>
+  </div>
+</section>
+
+<!-- ============================== ABOUT: statement ============================== -->
 <section id="about" class="about">
-  <div class="about-inner container">
-    <div class="about-title">
-      <p class="eyebrow">One company, two strengths</p>
-      <h2 class="h2">Like the supercontinent it’s named for, Pangea joins what used to be separate.</h2>
-    </div>
-    <div class="about-col">
-      <h3 class="label">Whiterock</h3>
-      <p class="lead">Manufacturing and stone expertise: CAD, casting, setting, finishing and stone sourcing, run on documented job sheets and stage-by-stage tracking.</p>
-    </div>
-    <div class="about-col">
-      <h3 class="label">Bonnie [Last name]</h3>
-      <p class="lead">US retail and market leadership: product strategy, merchandising and the relationships that put collections in front of American buyers.</p>
+  <div class="container narrow">
+    <p class="eyebrow rv">One company, two strengths</p>
+    <p class="statement">Like the supercontinent it’s named for, Pangea joins what used to be separate — the workshop and the market, under one roof.</p>
+    <div class="partners">
+      <div class="partner rv">
+        <h3>Whiterock</h3>
+        <p>Manufacturing and stone expertise: CAD, casting, setting, finishing and stone sourcing, run on documented job sheets and stage-by-stage tracking.</p>
+      </div>
+      <div class="partner rv">
+        <h3>Bonnie [Last name]</h3>
+        <p>US retail and market leadership: product strategy, merchandising and the relationships that put collections in front of American buyers.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============================== SERVICES ============================== -->
-<section id="services" class="section container">
-  <div class="section-head">
-    <div>
-      <p class="eyebrow">Services</p>
-      <h2 class="h2">Use one service, or all four.</h2>
+<!-- ============================== SERVICES: tiles ============================== -->
+<section id="services" class="services">
+  <div class="container">
+    <header class="section-title">
+      <p class="eyebrow rv">Services</p>
+      <h2 class="display rv">Use one service, or all four.</h2>
+      <p class="lead rv">Bring us a single step — a CAD file, a stone parcel, a production run — or hand us the whole collection, start to finish.</p>
+    </header>
+
+    <div class="tiles">
+      <article class="tile tile-media-top rv">
+        <div class="tile-media reveal"><img src="assets/media/studio-review.webp" alt="A designer reviewing a piece at a jeweller's bench" loading="lazy"></div>
+        <p class="tile-label">Consulting</p>
+        <h3>Strategy for brands launching or growing a line.</h3>
+        <ul class="ticks">
+          <li>Collection planning &amp; assortment</li>
+          <li>Costing, margins &amp; price architecture</li>
+          <li>Sourcing &amp; supply-chain setup</li>
+          <li>US market &amp; retail positioning</li>
+        </ul>
+      </article>
+      <article class="tile tile-media-top rv">
+        <div class="tile-media reveal"><img src="assets/media/bench-pendant.webp" alt="Hands working on a pendant at the bench" loading="lazy"></div>
+        <p class="tile-label">Design &amp; CAD</p>
+        <h3>From a sketch or reference to production-ready files.</h3>
+        <ul class="ticks">
+          <li>Concept sketches &amp; mood boards</li>
+          <li>3D CAD modeling &amp; photoreal renders</li>
+          <li>Resin / wax prototypes</li>
+          <li>Silver-to-gold sample conversion</li>
+        </ul>
+      </article>
+      <article class="tile tile-media-top rv">
+        <div class="tile-media reveal"><img src="assets/media/bench-torch.webp" alt="A ring being soldered under a torch flame" loading="lazy"></div>
+        <p class="tile-label">Manufacturing</p>
+        <h3>Luxury-grade production, sample to scale.</h3>
+        <ul class="ticks">
+          <li>Casting, assembly &amp; hand finishing</li>
+          <li>Stone setting: pavé, prong, bezel, micro</li>
+          <li>Plating, engraving &amp; custom finishes</li>
+          <li>Per-piece job tracking &amp; QC</li>
+        </ul>
+        <p class="tile-note"><span>Metals</span>18K yellow, white &amp; rose gold · 14K &amp; 10K gold · platinum · sterling silver &amp; vermeil</p>
+      </article>
+      <article class="tile tile-media-top rv">
+        <div class="tile-media reveal"><img src="assets/media/stone-pink.webp" alt="A cushion-cut pink stone on wood" loading="lazy"></div>
+        <p class="tile-label">Stone services</p>
+        <h3>Sourcing, matching and grading for every setting.</h3>
+        <ul class="ticks">
+          <li>Natural &amp; lab-grown diamonds</li>
+          <li>Sapphire, ruby, emerald &amp; semi-precious color, including custom cuts</li>
+          <li>Calibrated cutting &amp; pair matching</li>
+          <li>Certification coordination</li>
+        </ul>
+      </article>
     </div>
-    <p class="lead">Bring us a single step — a CAD file, a stone parcel, a production run — or hand us the whole collection, start to finish.</p>
-  </div>
-  <div class="service-grid">
-    <article class="service">
-      <h3>Consulting</h3>
-      <p>Strategy for brands launching or growing a line.</p>
-      <ul class="bullets">
-        <li>Collection planning &amp; assortment</li>
-        <li>Costing, margins &amp; price architecture</li>
-        <li>Sourcing &amp; supply-chain setup</li>
-        <li>US market &amp; retail positioning</li>
-      </ul>
-    </article>
-    <article class="service">
-      <h3>Design &amp; CAD</h3>
-      <p>From a sketch or reference to production-ready files.</p>
-      <ul class="bullets">
-        <li>Concept sketches &amp; mood boards</li>
-        <li>3D CAD modeling &amp; photoreal renders</li>
-        <li>Resin / wax prototypes</li>
-        <li>Silver-to-gold sample conversion</li>
-      </ul>
-    </article>
-    <article class="service">
-      <h3>Manufacturing</h3>
-      <p>Luxury-grade production, sample to scale.</p>
-      <ul class="bullets">
-        <li>Casting, assembly &amp; hand finishing</li>
-        <li>Stone setting: pavé, prong, bezel, micro</li>
-        <li>Plating, engraving &amp; custom finishes</li>
-        <li>Per-piece job tracking &amp; QC</li>
-      </ul>
-    </article>
-    <article class="service">
-      <h3>Stone Services</h3>
-      <p>Sourcing, matching and grading for every setting.</p>
-      <ul class="bullets">
-        <li>Natural &amp; lab-grown diamonds</li>
-        <li>Precious &amp; semi-precious color</li>
-        <li>Calibrated cutting &amp; pair matching</li>
-        <li>Certification coordination</li>
-      </ul>
-    </article>
   </div>
 </section>
 
-<!-- ============================== PROCESS ============================== -->
+<!-- ============================== PROCESS (light) ============================== -->
 <section id="process" class="process">
-  <div class="section container">
-    <p class="eyebrow">How it works</p>
-    <h2 class="h2">One point of contact, from brief to delivery.</h2>
+  <div class="container">
+    <header class="section-title">
+      <p class="eyebrow rv">How it works</p>
+      <h2 class="display rv">From brief to delivery, in five steps.</h2>
+    </header>
     <ol class="steps" data-reveal>
-      <li>
-        <span class="step-num">01</span>
-        <h3>Brief</h3>
-        <p>We learn your customer, price points, timeline and volume.</p>
-      </li>
-      <li>
-        <span class="step-num">02</span>
-        <h3>Design &amp; costing</h3>
-        <p>CAD, renders and a transparent cost sheet: metal, stones, labor.</p>
-      </li>
-      <li>
-        <span class="step-num">03</span>
-        <h3>Sample</h3>
-        <p>A physical sample for fit, finish and sign-off before any run.</p>
-      </li>
-      <li>
-        <span class="step-num">04</span>
-        <h3>Production</h3>
-        <p>Each piece gets its own job sheet, tracked stage by stage.</p>
-      </li>
-      <li>
-        <span class="step-num">05</span>
-        <h3>QC &amp; delivery</h3>
-        <p>Weight, stone and finish checks, then delivered to your door in the US.</p>
-      </li>
+      <li class="rv"><span class="step-num">1</span><h3>Brief</h3><p>A conversation about your customer, price points, timeline and volume.</p></li>
+      <li class="rv"><span class="step-num">2</span><h3>Design &amp; costing</h3><p>Designs plus a line-by-line cost sheet (metal, stones, labor) before you commit.</p></li>
+      <li class="rv"><span class="step-num">3</span><h3>Sample</h3><p>A physical sample for your sign-off. Nothing goes into production until you approve it.</p></li>
+      <li class="rv"><span class="step-num">4</span><h3>Production</h3><p>Each piece gets its own job sheet, tracked stage by stage, with updates along the way.</p></li>
+      <li class="rv"><span class="step-num">5</span><h3>QC &amp; delivery</h3><p>Weight, stone and finish checks, then delivered to your door in the US.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- ============================== STONES & METALS ============================== -->
-<section id="stones" class="stones section container">
-  <div class="stones-visual" data-reveal>
-    <!-- Line drawing of a stone tray, in the same CAD style as the hero.
-         Swap for a photo later: <img src="assets/stones.jpg" alt="..."> -->
-    <svg viewBox="0 0 520 400" fill="none" role="img" aria-label="Line drawing of a tray of loose stones: calibrated round diamonds beside an oval, an emerald cut and a matched pair of pears">
-      <defs>
-        <symbol id="rb" viewBox="-20 -20 40 40">
-          <circle r="19"/>
-          <path d="M8.8 3.6L3.6 8.8L-3.6 8.8L-8.8 3.6L-8.8 -3.6L-3.6 -8.8L3.6 -8.8L8.8 -3.6Z"/>
-          <path d="M19 0L8.8 3.6L13.4 13.4L3.6 8.8L0 19L-3.6 8.8L-13.4 13.4L-8.8 3.6L-19 0L-8.8 -3.6L-13.4 -13.4L-3.6 -8.8L0 -19L3.6 -8.8L13.4 -13.4L8.8 -3.6Z"/>
-        </symbol>
-      </defs>
-      <g stroke="#EDE8DF" stroke-width="0.5" stroke-opacity="0.06">
-        <path d="M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M440 0V400M480 0V400"/>
-        <path d="M0 40H520M0 80H520M0 120H520M0 160H520M0 200H520M0 240H520M0 280H520M0 320H520M0 360H520"/>
-      </g>
-      <g fill="#8F897F" font-family="Manrope, system-ui, sans-serif" font-size="10" letter-spacing="2">
-        <text x="40" y="40">STONE PARCEL · TRAY 03</text>
-        <text x="480" y="40" text-anchor="end">MATCHED &amp; CALIBRATED</text>
-      </g>
-      <rect x="40" y="60" width="440" height="270" rx="4" stroke="#C9A86A" stroke-opacity="0.45"/>
-      <path d="M280 72V318" stroke="#C9A86A" stroke-opacity="0.25" stroke-dasharray="4 4"/>
-      <!-- calibrated melee: 4 x 6 -->
-      <g class="tray-melee" stroke="#EDE8DF" stroke-opacity="0.55" stroke-width="1.2">
-        <use href="#rb" x="62"  y="84"  width="28" height="28"/><use href="#rb" x="98"  y="84"  width="28" height="28"/><use href="#rb" x="134" y="84"  width="28" height="28"/><use href="#rb" x="170" y="84"  width="28" height="28"/><use href="#rb" x="206" y="84"  width="28" height="28"/><use href="#rb" x="242" y="84"  width="28" height="28"/>
-        <use href="#rb" x="62"  y="134" width="28" height="28"/><use href="#rb" x="98"  y="134" width="28" height="28"/><use href="#rb" x="134" y="134" width="28" height="28"/><use href="#rb" x="170" y="134" width="28" height="28"/><use href="#rb" x="206" y="134" width="28" height="28"/><use href="#rb" x="242" y="134" width="28" height="28"/>
-        <use href="#rb" x="62"  y="184" width="28" height="28"/><use href="#rb" x="98"  y="184" width="28" height="28"/><use href="#rb" x="134" y="184" width="28" height="28"/><use href="#rb" x="170" y="184" width="28" height="28"/><use href="#rb" x="206" y="184" width="28" height="28"/><use href="#rb" x="242" y="184" width="28" height="28"/>
-        <use href="#rb" x="62"  y="234" width="28" height="28"/><use href="#rb" x="98"  y="234" width="28" height="28"/><use href="#rb" x="134" y="234" width="28" height="28"/><use href="#rb" x="170" y="234" width="28" height="28"/><use href="#rb" x="206" y="234" width="28" height="28"/><use href="#rb" x="242" y="234" width="28" height="28"/>
-      </g>
-      <!-- featured stones -->
-      <g class="tray-feature" stroke="#C9A86A" stroke-width="1.2" stroke-linejoin="round">
-        <!-- oval -->
-        <ellipse cx="330" cy="140" rx="26" ry="38" fill="#C9A86A" fill-opacity="0.06"/>
-        <ellipse cx="330" cy="140" rx="13" ry="19"/>
-        <path d="M330 102L330 121M330 159L330 178M304 140L317 140M343 140L356 140M312 113L321 125M348 113L339 125M312 167L321 155M348 167L339 155"/>
-        <!-- emerald cut -->
-        <path d="M304 222H356L364 230V276L356 284H304L296 276V230Z" fill="#9DB5A8" fill-opacity="0.08"/>
-        <path d="M312 232H348L352 236V270L348 274H312L308 270V236Z"/>
-        <path d="M320 242H340V264H320Z"/>
-        <path d="M304 222L312 232M356 222L348 232M364 230L352 236M364 276L352 270M356 284L348 274M304 284L312 274M296 276L308 270M296 230L308 236"/>
-        <!-- matched pair of pears -->
-        <path d="M410 94C426 116 438 134 438 152C438 168 426 178 410 178C394 178 382 168 382 152C382 134 394 116 410 94Z" fill="#C9A86A" fill-opacity="0.06"/>
-        <path d="M410 120L424 152L410 166L396 152Z M410 94V120M438 152H424M382 152H396M410 178V166"/>
-        <path d="M410 214C426 236 438 254 438 272C438 288 426 298 410 298C394 298 382 288 382 272C382 254 394 236 410 214Z" fill="#C9A86A" fill-opacity="0.06"/>
-        <path d="M410 240L424 272L410 286L396 272Z M410 214V240M438 272H424M382 272H396M410 298V286"/>
-        <path d="M452 104V288M447 104H457M447 288H457" stroke-opacity="0.5" stroke-width="0.75"/>
-      </g>
-      <g fill="#EDE8DF" fill-opacity="0.75" font-family="Manrope, system-ui, sans-serif" font-size="10" letter-spacing="1.6">
-        <text x="40" y="358">ROUND · CALIBRATED MELEE</text>
-        <text x="480" y="358" text-anchor="end">OVAL · EMERALD · PEAR PAIR</text>
-      </g>
-    </svg>
-  </div>
-  <div class="stones-copy">
-    <div>
-      <p class="eyebrow">Stones &amp; metals</p>
-      <h2 class="h2">Materials worthy of the finished piece.</h2>
-    </div>
-    <div class="materials">
-      <div>
-        <h3 class="label">Metals</h3>
-        <ul class="rule-list">
-          <li>18K yellow, white &amp; rose gold</li>
-          <li>14K &amp; 10K gold</li>
-          <li>Platinum</li>
-          <li>Sterling silver &amp; vermeil</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="label">Stones</h3>
-        <ul class="rule-list">
-          <li>Natural diamonds</li>
-          <li>Lab-grown diamonds</li>
-          <li>Sapphire, ruby &amp; emerald</li>
-          <li>Semi-precious &amp; custom cuts</li>
-        </ul>
-      </div>
+<!-- ============================== VOICES: testimonials ============================== -->
+<!-- SLOT · testimonials. Real quotes only, with permission: name, role, company. Optional 1:1 headshot (assets/people/*.webp). -->
+<section id="voices" class="voices">
+  <div class="container">
+    <header class="section-title">
+      <p class="eyebrow rv">In their words</p>
+      <h2 class="display rv">Trusted at the bench <em>and the counter.</em></h2>
+    </header>
+    <figure class="quote-feature rv">
+      <blockquote>“[Featured client quote — one or two sentences on quality, turnaround or what changed after working with Pangea.]”</blockquote>
+      <figcaption><span class="avatar" aria-hidden="true">[A]</span><span><strong>[Name]</strong>[Role, Company · Trade client]</span></figcaption>
+    </figure>
+    <div class="quotes">
+      <figure class="quote rv">
+        <blockquote>“[Short quote from a trade client — a specific detail lands better than praise.]”</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">[B]</span><span><strong>[Name]</strong>[Role, Company]</span></figcaption>
+      </figure>
+      <figure class="quote rv">
+        <blockquote>“[Short quote from a private client — the piece, the moment, the experience.]”</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">[C]</span><span><strong>[Name]</strong>[Private client, City]</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ============================== WHO WE SERVE ============================== -->
-<section id="clients" class="clients band-panel">
-  <div class="section container">
-    <p class="eyebrow">Who we serve</p>
-    <h2 class="h2">Built for the trade. Open to private clients.</h2>
-    <div class="client-grid">
-      <div class="client-card">
-        <span class="eyebrow">B2B · Trade</span>
+<!-- ============================== CLIENTS ============================== -->
+<section id="clients" class="clients">
+  <div class="container">
+    <header class="section-title">
+      <p class="eyebrow rv">Who we serve</p>
+      <h2 class="display rv">Built for the trade. <em>Open to private clients.</em></h2>
+    </header>
+    <div class="tiles tiles-2">
+      <article class="tile tile-tall tile-media-top rv">
+        <div class="tile-media reveal"><img src="assets/media/bench-setting.webp" alt="Hands setting a stone with a graver" loading="lazy"></div>
+        <p class="tile-label">Trade</p>
         <h3>Brands, retailers &amp; stone companies</h3>
-        <p class="lead">Private-label collections, replenishment programs and white-label manufacturing at wholesale pricing, with low minimums for new lines.</p>
-        <ul class="bullets">
+        <p class="tile-copy">Private-label collections, replenishment programs and white-label manufacturing at wholesale pricing, with low minimums for new lines.</p>
+        <ul class="ticks">
           <li>Independent jewelers &amp; boutiques</li>
           <li>DTC and e-commerce jewelry brands</li>
           <li>Wholesalers &amp; distributors</li>
           <li>Diamond and gemstone dealers</li>
         </ul>
-        <a class="btn btn-solid" href="mailto:hello@pangea-domain.com?subject=Trade%20pricing%20enquiry">Ask about trade pricing</a>
-      </div>
-      <div class="client-card">
-        <span class="eyebrow">B2C · Private client</span>
+        <div class="tile-actions">
+          <a class="pill" href="mailto:hello@pangea-domain.com?subject=Trade%20pricing%20enquiry">Ask about trade pricing</a>
+        </div>
+      </article>
+      <article class="tile tile-tall tile-media-top rv">
+        <div class="tile-media reveal"><img src="assets/media/piece-worn.webp" alt="A hand wearing two fine diamond rings" loading="lazy"></div>
+        <p class="tile-label">Private client</p>
         <h3>Bespoke pieces, made for one</h3>
-        <p class="lead">Engagement rings, bridal sets and heirloom redesigns, made with the same workshop and stones our trade partners use.</p>
-        <ul class="bullets">
+        <p class="tile-copy">Engagement rings, bridal sets and heirloom redesigns, made with the same workshop and stones our trade partners use.</p>
+        <ul class="ticks">
           <li>Engagement &amp; bridal</li>
           <li>Custom fine jewelry &amp; gifts</li>
           <li>Heirloom redesign &amp; resetting</li>
           <li>Loose stone selection</li>
         </ul>
-        <a class="btn btn-ghost" href="mailto:hello@pangea-domain.com?subject=Private%20consultation">Book a consultation</a>
-      </div>
+        <div class="tile-actions">
+          <a class="pill pill-quiet" href="mailto:hello@pangea-domain.com?subject=Private%20consultation">Book a consultation</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ============================== WHY PANGEA ============================== -->
-<section class="why section container">
-  <p class="eyebrow">Why Pangea</p>
-  <h2 class="h2">Luxury quality without the luxury markup.</h2>
-  <div class="stats">
-    <div class="stat">
-      <span class="stat-value">[XX]%</span>
-      <h3>Below typical retail-tier cost</h3>
-      <p>Wholesale pricing because design, stones and production sit under one roof.</p>
-    </div>
-    <div class="stat">
-      <span class="stat-value">[X] wks</span>
-      <h3>Typical sample turnaround</h3>
-      <p>From approved CAD to a sample in your hands.</p>
-    </div>
-    <div class="stat">
-      <span class="stat-value">[MOQ]</span>
-      <h3>Low minimums</h3>
-      <p>Room for new brands to test a line before scaling it.</p>
-    </div>
-    <div class="stat">
-      <span class="stat-value">1</span>
-      <h3>US-based point of contact</h3>
-      <p>One team handles your brief, updates and delivery.</p>
-    </div>
+<!-- ============================== WHY ============================== -->
+<section id="why" class="why">
+  <div class="container">
+    <header class="section-title">
+      <p class="eyebrow rv">Why Pangea</p>
+      <h2 class="display rv">Luxury quality without the luxury markup.</h2>
+    </header>
+    <dl class="stats">
+      <div class="stat rv"><dd class="stat-value">[XX]%</dd><dt>below typical retail-tier cost</dt><dd class="stat-note">Design, stones and production handled by one partner.</dd></div>
+      <div class="stat rv"><dd class="stat-value">[X] wks</dd><dt>typical sample turnaround</dt><dd class="stat-note">From approved CAD to a sample in your hands.</dd></div>
+      <div class="stat rv"><dd class="stat-value">[MOQ]</dd><dt>low minimums</dt><dd class="stat-note">Room to test a line before scaling it.</dd></div>
+      <div class="stat rv"><dd class="stat-value">1</dd><dt>US-based point of contact</dt><dd class="stat-note">One team for your brief, updates and delivery.</dd></div>
+    </dl>
   </div>
 </section>
 
 <!-- ============================== CONTACT ============================== -->
 <section id="contact" class="contact">
-  <div class="contact-inner container">
-    <div class="contact-copy">
-      <h2>Have a collection in mind? <em>Let’s cost it together.</em></h2>
-      <p>Tell us what you’re making, your price points and your timeline. We’ll come back with next steps and a first estimate.</p>
-    </div>
-    <div class="contact-actions">
-      <a class="btn btn-solid" href="mailto:hello@pangea-domain.com?subject=New%20project">Email us <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="contact-details">[hello@pangea-domain.com] · [(000) 000-0000]</p>
-    </div>
+  <div class="container narrow contact-inner">
+    <p class="eyebrow rv">Contact</p>
+    <h2 class="display contact-title rv">Have a collection in mind? <em>Let’s cost it together.</em></h2>
+    <p class="lead rv">Tell us what you’re making, your price points and your timeline. We’ll come back with next steps and a first estimate.</p>
+    <!-- Enquiry form. Today it opens the visitor's email app with the fields filled in (no third party).
+         To receive submissions directly, set action="https://formspree.io/f/XXXX" method="POST" and remove data-mailto. -->
+    <form class="enquiry rv" data-mailto="hello@pangea-domain.com">
+      <fieldset class="seg">
+        <legend class="sr-only">I am</legend>
+        <label><input type="radio" name="type" value="Trade" checked><span>Trade</span></label>
+        <label><input type="radio" name="type" value="Private client"><span>Private client</span></label>
+      </fieldset>
+      <div class="field-row">
+        <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label class="field"><span>What are you making?</span><textarea name="brief" rows="4" placeholder="Pieces, price points, quantities, timeline"></textarea></label>
+      <div class="enquiry-foot">
+        <button class="pill" type="submit">Send enquiry</button>
+        <span class="contact-details">or email [hello@pangea-domain.com] · [(000) 000-0000]</span>
+      </div>
+    </form>
   </div>
 </section>
 
 </main>
 
 <!-- ============================== FOOTER ============================== -->
-<footer class="footer container">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <span class="wordmark">PANGEA</span>
-      <p>End-to-end consulting, design, manufacturing and stone services for jewelry businesses in the United States.</p>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="wordmark">PANGEA</span>
+        <p>End-to-end consulting, design, manufacturing and stone services for jewelry businesses in the United States.</p>
+      </div>
+      <nav class="footer-col" aria-label="Services">
+        <h3>Services</h3>
+        <a href="#services">Consulting</a>
+        <a href="#services">Design &amp; CAD</a>
+        <a href="#services">Manufacturing</a>
+        <a href="#services">Stone services</a>
+      </nav>
+      <nav class="footer-col" aria-label="Company">
+        <h3>Company</h3>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <span>[Studio address, City, State]</span>
+        <a href="mailto:hello@pangea-domain.com">[hello@pangea-domain.com]</a>
+        <span>[(000) 000-0000]</span>
+      </div>
     </div>
-    <nav class="footer-col" aria-label="Services">
-      <h3>Services</h3>
-      <a href="#services">Consulting</a>
-      <a href="#services">Design &amp; CAD</a>
-      <a href="#services">Manufacturing</a>
-      <a href="#services">Stone services</a>
-    </nav>
-    <nav class="footer-col" aria-label="Company">
-      <h3>Company</h3>
-      <a href="#about">About</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="footer-col wide">
-      <h3>Contact</h3>
-      <span>[Studio address, City, State]</span>
-      <a href="mailto:hello@pangea-domain.com">[hello@pangea-domain.com]</a>
-      <span>[(000) 000-0000]</span>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Pangea [LLC legal name]. All rights reserved.</span>
+      <span>A Whiterock partnership · Placeholder imagery via Unsplash &amp; Pexels</span>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© <span id="year">2026</span> Pangea [LLC legal name]. All rights reserved.</span>
-    <span>A Whiterock partnership</span>
   </div>
 </footer>
 
 <script>
 {
   // Mobile menu
+  const bar = document.querySelector('.nav-bar');
   const toggle = document.querySelector('.nav-toggle');
   const links = document.getElementById('nav-links');
   const setOpen = (open) => {
-    links.classList.toggle('is-open', open);
+    bar.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
-  toggle.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
+  toggle.addEventListener('click', () => setOpen(!bar.classList.contains('is-open')));
   links.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
-  // Reveal-once: process rules and stone tray draw in when first seen
-  const tray = document.querySelectorAll('.tray-feature > *');
-  tray.forEach((el) => el.setAttribute('pathLength', '1'));
-  const hero = document.querySelector('.hero-visual');
+  // Reveal-once hook for CSS-driven drawings ([data-reveal] → .is-in)
   if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); reveal.unobserve(e.target); }
-      });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -15% 0px' });
-    document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
-
-    // Pause the hero loop while it is off screen
-    new IntersectionObserver(([e]) => hero.classList.toggle('is-paused', !e.isIntersecting)).observe(hero);
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
   } else {
     document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
   }
 
-  // Keep the copyright year current
+  // Films: play only while on screen; never autoplay with reduced motion (poster + play button instead)
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-film]').forEach((fig) => {
+    const v = fig.querySelector('video');
+    const btn = fig.querySelector('.film-toggle');
+    let wanted = !still;
+    const sync = () => {
+      fig.classList.toggle('is-paused', v.paused);
+      if (btn) btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+    };
+    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+    if (btn) btn.addEventListener('click', () => { wanted = v.paused; wanted ? v.play() : v.pause(); });
+    if (!btn && fig.classList.contains('reel')) fig.addEventListener('click', () => { wanted = v.paused; wanted ? v.play() : v.pause(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && wanted) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause();
+      }, { threshold: 0.35 }).observe(fig);
+    }
+  });
+
+  // Work rail: arrow buttons page through; native scroll/swipe does the rest
+  document.querySelectorAll('[data-rail]').forEach((rail) => {
+    const track = rail.querySelector('.rail-track');
+    const btns = rail.querySelectorAll('.rail-btn');
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      btns[0].disabled = track.scrollLeft <= 2; btns[1].disabled = track.scrollLeft >= max;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const card = track.querySelector('.piece');
+      track.scrollBy({ left: Number(b.dataset.dir) * (card.offsetWidth + 20), behavior: still ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+  });
+
+  // Enquiry: compose an email from the form (until a form service is connected)
+  const form = document.querySelector('form[data-mailto]');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const subject = `${f.get('type')} enquiry — ${f.get('name')}`;
+    const body = `${f.get('brief') || ''}\n\n${f.get('name')} · ${f.get('email')}`;
+    location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
   document.getElementById('year').textContent = new Date().getFullYear();
 }
 </script>
