@@ -309,7 +309,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 
 /* ---------- About: one statement, read as you scroll ---------- */
-.about { padding: var(--section-y) 0; border-top: 1px solid var(--line); }
+.about { padding: var(--section-y) 0 clamp(16px, 2vw, 32px); border-top: 1px solid var(--line); }
 .about .narrow { text-align: center; }
 .statement {
   margin-top: 28px;
@@ -319,13 +319,6 @@ a { color: var(--accent); text-decoration: none; }
 }
 .statement .w { transition: color 0s; }
 .m .statement .w { color: rgba(244, 240, 232, 0.18); }
-.partners {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(64px, 8vw, 112px); text-align: left;
-}
-.partner { padding: 36px; border-radius: var(--r-tile); background: var(--tile); }
-.partner h3 { font-family: var(--serif); font-size: 30px; font-weight: 500; letter-spacing: -0.01em; }
-.partner p { margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--muted); }
-@media (max-width: 760px) { .partners { grid-template-columns: 1fr; } }
 
 /* ---------- Tiles (services, clients) ---------- */
 .services, .clients { padding: var(--section-y) 0; }
@@ -356,6 +349,25 @@ a { color: var(--accent); text-decoration: none; }
 .tile-actions { margin-top: auto; }
 @media (max-width: 860px) { .tiles { grid-template-columns: 1fr; } }
 
+/* Services: four image-free cards, set like a jeweller's catalogue —
+   a quiet serif index, a gold hairline that draws on hover, details pinned to the foot. */
+.services-grid { gap: 20px; }
+.services-grid .tile { min-height: clamp(380px, 34vw, 460px); padding: clamp(36px, 4.4vw, 60px); overflow: hidden;
+  background: radial-gradient(120% 90% at 0% 0%, var(--tile-hi), var(--bg) 75%);
+  box-shadow: inset 0 0 0 1px rgba(201, 168, 106, 0.16), inset 0 1px 0 rgba(244, 240, 232, 0.06);
+  transition: box-shadow 500ms var(--ease-out); }
+.services-grid .tile:hover { box-shadow: inset 0 0 0 1px rgba(201, 168, 106, 0.4), inset 0 1px 0 rgba(244, 240, 232, 0.08); }
+.service::before { content: ""; position: absolute; top: 0; left: clamp(36px, 4.4vw, 60px); right: clamp(36px, 4.4vw, 60px); height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent); transform: scaleX(0); transition: transform 700ms var(--ease-out); }
+.service:hover::before { transform: scaleX(1); }
+.service-num { position: absolute; top: clamp(30px, 3.6vw, 48px); right: clamp(36px, 4.4vw, 60px);
+  font-family: var(--serif); font-size: clamp(44px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.03em;
+  color: transparent; -webkit-text-stroke: 1px rgba(201, 168, 106, 0.45); font-variant-numeric: lining-nums; }
+.service .tile-label { letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; }
+.service h3 { margin-top: clamp(48px, 5vw, 72px); max-width: 420px; }
+.service h3 + .caps { margin-top: auto; }
+@media (max-width: 860px) { .services-grid .tile { min-height: 0; } .service .caps { margin-top: 36px; } }
+
 /* ---------- Process (light) ---------- */
 .process { padding: var(--section-y) 0; background: var(--light); color: var(--ink-dark); }
 .process .eyebrow { color: var(--accent-ink); }
@@ -381,7 +393,7 @@ a { color: var(--accent); text-decoration: none; }
 
 /* ---------- Why ---------- */
 .why { padding: var(--section-y) 0; border-top: 1px solid var(--line); }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; text-align: center; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; margin: 0 auto; gap: 40px 24px; text-align: center; }
 .stat { display: flex; flex-direction: column; align-items: center; }
 .stat-value {
   font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 6.4vw, 96px); line-height: 1;
@@ -390,7 +402,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 .stat dt { margin-top: 14px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 .stat-note { margin-top: 6px; max-width: 220px; font-size: 15px; line-height: 1.5; color: var(--muted); }
-@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 24px; } }
+@media (max-width: 760px) { .stats { grid-template-columns: 1fr; gap: 56px; } }
 
 /* ---------- Contact ---------- */
 .contact { padding: var(--section-y) 0; background: var(--tile); }
@@ -517,25 +529,6 @@ a { color: var(--accent); text-decoration: none; }
   margin: 0 calc(-1 * clamp(32px, 4vw, 52px) + clamp(12px, 1.4vw, 16px)) clamp(28px, 3vw, 40px);
 }
 
-/* ---------- Voices ---------- */
-.voices { padding: var(--section-y) 0; }   /* follows the light process band: full spacing, no rule */
-.quote-feature { margin: 0 auto; max-width: 960px; text-align: center; }
-.quote-feature blockquote {
-  margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.14; letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-.voices figcaption { display: flex; align-items: center; gap: 14px; margin-top: 28px; font-size: 14px; color: var(--muted); text-align: left; }
-.quote-feature figcaption { justify-content: center; }
-.voices figcaption strong { display: block; color: var(--ink); font-weight: 600; }
-.avatar {
-  flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--tile-hi); color: var(--faint); font-size: 12px; box-shadow: inset 0 0 0 1px var(--line);
-}
-.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: clamp(56px, 7vw, 88px); }
-.quote { margin: 0; padding: 36px; border-radius: var(--r-tile); background: var(--tile); box-shadow: inset 0 1px 0 rgba(244, 240, 232, 0.05); }
-.quote blockquote { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; color: var(--soft); }
-@media (max-width: 760px) { .quotes { grid-template-columns: 1fr; } }
-
 /* ---------- Enquiry form ---------- */
 .enquiry { width: 100%; max-width: 640px; margin-top: 18px; display: grid; gap: 14px; text-align: left; }
 .seg { display: inline-grid; grid-auto-flow: column; justify-self: center; gap: 4px; margin: 0 0 6px; padding: 4px; border: 0; border-radius: var(--r-pill); background: rgba(244, 240, 232, 0.07); }
@@ -558,6 +551,7 @@ a { color: var(--accent); text-decoration: none; }
 
 /* Dark sections that follow another dark section share one gap instead of stacking two full paddings. */
 .work, .bench, .about, .services, .clients, .why { padding-top: clamp(48px, 6vw, 88px); }
+.process + .clients { padding-top: var(--section-y); }   /* follows the light band: full spacing */
 
 /* ---------- Motion hooks (assets/js/site-motion.js) ----------
    .m is only present when motion is allowed and Motion loaded. */
