@@ -124,8 +124,8 @@
     scroll(function (p) {
       var pos = clamp01(p) * (n + 2);
       for (var i = 0; i < n; i++) {
-        var a = 0.18 + 0.82 * clamp01(pos - i);
-        sw[i].style.color = 'rgba(244, 240, 232,' + a.toFixed(3) + ')';
+        var a = 0.16 + 0.84 * clamp01(pos - i);
+        sw[i].style.color = 'rgba(56, 47, 41,' + a.toFixed(3) + ')';
       }
     }, { target: statement, offset: ['start 0.85', 'end 0.4'] });
   }
