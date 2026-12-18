@@ -400,15 +400,17 @@ a { color: var(--accent); text-decoration: none; }
 
 /* ---------- Why ---------- */
 .why { padding: var(--section-y) 0; border-top: 1px solid var(--line); }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; margin: 0 auto; gap: 40px 24px; text-align: center; }
-.stat { display: flex; flex-direction: column; align-items: center; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; max-width: 960px; margin: 0 auto; gap: 40px 32px; text-align: center; }
+.stat { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 280px; }
 .stat-value {
   font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 6.4vw, 96px); line-height: 1;
   letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums;
-  background: none; color: var(--ink);
+  background: none; color: var(--ink); white-space: nowrap;
 }
-.stat dt { margin-top: 14px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-.stat-note { margin-top: 6px; max-width: 220px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+/* One type pairing throughout: serif for the figures, a single sans size and weight for the words beneath. */
+.stat dt, .stat-note { font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: -0.005em; }
+.stat dt { order: 1; margin-top: 18px; color: var(--ink); }
+.stat-note { order: 2; margin-top: 2px; color: var(--muted); }
 @media (max-width: 760px) { .stats { grid-template-columns: 1fr; gap: 56px; } }
 
 /* ---------- Contact ---------- */
@@ -433,7 +435,7 @@ a { color: var(--accent); text-decoration: none; }
 @media (max-width: 760px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
 
 /* ==========================================================================
-   Alive layer — film, proof, work, bench, voices, enquiry.
+   Alive layer — film, work, bench, enquiry.
    Media sits in quiet frames on the same tile surface; motion is calm.
    ========================================================================== */
 
@@ -462,20 +464,6 @@ a { color: var(--accent); text-decoration: none; }
 }
 @media (prefers-reduced-transparency: reduce) { .film-chip, .film-toggle { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
-
-/* ---------- Proof: client logos ---------- */
-.proof { padding: clamp(24px, 3vw, 40px) 0 0; }
-.proof-label { text-align: center; font-size: 14px; color: var(--muted); }
-.logos {
-  list-style: none; padding: 0; margin-top: 28px;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
-}
-.logos li {
-  height: 64px; display: grid; place-items: center; border-radius: 14px;
-  font-family: var(--serif); font-size: 18px; letter-spacing: 0.08em; color: var(--faint);
-  border: 1px solid var(--line);
-}
-@media (max-width: 760px) { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .logos li { height: 48px; font-size: 15px; } .logos li:last-child { grid-column: 1 / -1; } }
 
 /* ---------- Image reveal (Motion animates clip + scale; static otherwise) ---------- */
 .reveal { overflow: hidden; }
@@ -557,7 +545,7 @@ a { color: var(--accent); text-decoration: none; }
 @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } .enquiry-foot { flex-direction: column; align-items: stretch; text-align: center; } }
 
 /* Ivory sections that follow another ivory section share one gap instead of stacking two full paddings. */
-.work, .bench, .about, .services, .clients, .why { padding-top: clamp(48px, 6vw, 88px); }
+.work, .bench, .about, .services, .clients { padding-top: clamp(48px, 6vw, 88px); }
 .process + .clients { padding-top: var(--section-y); }   /* follows the sandstone band: full spacing */
 
 /* ---------- Motion hooks (assets/js/site-motion.js) ----------
