@@ -41,12 +41,12 @@
     </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#services">Services</a></li>
-      <li><a href="#clients">Clients</a></li>
+      <li><a href="#clients">Who we serve</a></li>
       <li><a href="#craft">Craft</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#process">Process</a></li>
     </ul>
-    <a class="pill pill-sm nav-cta" href="#contact">Contact</a>
+    <a class="pill pill-sm nav-cta" href="#contact">Enquire</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
       <span></span><span></span>
     </button>
@@ -69,9 +69,12 @@
   <div class="container hero-inner">
     <p class="kicker rv">Consulting · Design · Manufacturing · Stones</p>
     <h1 class="hero-title">Every part of fine jewelry, <em>brought together.</em></h1>
-    <p class="hero-intro rv">An end-to-end partner for jewelry and stone businesses across the United States — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
+    <p class="hero-intro rv">An end-to-end partner for jewelry and stone businesses across the United States, and for private clients who want one piece made well — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
     <div class="hero-actions rv">
-      <a class="pill" href="#contact">Start a project</a>
+      <div class="hero-paths">
+        <a class="pill" href="#contact" data-enquiry="trade">Trade enquiry</a>
+        <a class="pill" href="#contact" data-enquiry="private">Private enquiry</a>
+      </div>
       <a class="link-more" href="#craft">See how a piece is made <span aria-hidden="true">›</span></a>
     </div>
   </div>
@@ -122,7 +125,7 @@
   <div class="container">
     <header class="section-title">
       <p class="eyebrow rv">Who we serve</p>
-      <h2 class="display rv">Built for the trade. <em>Open to private clients.</em></h2>
+      <h2 class="display rv">One workshop. <em>Two kinds of client.</em></h2>
     </header>
     <div class="tiles tiles-2">
       <article class="tile tile-tall tile-media-top rv">
@@ -132,17 +135,17 @@
         <p class="tile-copy">Private-label collections, replenishment and white-label manufacturing, with low minimums for new lines.</p>
         <p class="for">For jewelers, DTC brands, wholesalers and stone dealers.</p>
         <div class="tile-actions">
-          <a class="pill" href="mailto:hello@pangea-domain.com?subject=Trade%20pricing%20enquiry">Ask about trade pricing</a>
+          <a class="pill" href="#contact" data-enquiry="trade">Trade enquiry</a>
         </div>
       </article>
       <article class="tile tile-tall tile-media-top rv">
         <div class="tile-media reveal"><img src="assets/media/piece-worn.webp" alt="A hand wearing two fine diamond rings" loading="lazy" width="1100" height="825"></div>
         <p class="tile-label">Private client</p>
         <h3>Bespoke pieces, made for one</h3>
-        <p class="tile-copy">Made in the same workshop, with the same stones, our trade partners use.</p>
+        <p class="tile-copy">Made in the same workshop, with the same stones our trade partners use.</p>
         <p class="for">Engagement and bridal, custom pieces, heirloom resetting and loose stones.</p>
         <div class="tile-actions">
-          <a class="pill pill-quiet" href="mailto:hello@pangea-domain.com?subject=Private%20consultation">Book a consultation</a>
+          <a class="pill" href="#contact" data-enquiry="private">Private enquiry</a>
         </div>
       </article>
     </div>
@@ -391,21 +394,23 @@
 <section id="contact" class="contact">
   <div class="container narrow contact-inner">
     <p class="eyebrow rv">Contact</p>
-    <h2 class="display contact-title rv">Have a collection in mind? <em>Let’s cost it together.</em></h2>
-    <p class="lead rv">Tell us what you’re making, your price points and your timeline. We’ll come back with next steps and a first estimate.</p>
+    <h2 class="display contact-title rv">A collection or a single piece? <em>Let’s cost it together.</em></h2>
+    <p class="lead rv">Tell us what you’re making — a line for your brand or one piece for yourself — with your budget and timeline. We’ll come back with next steps and a first estimate.</p>
     <!-- Enquiry form. Today it opens the visitor's email app with the fields filled in (no third party).
          To receive submissions directly, set action="https://formspree.io/f/XXXX" method="POST" and remove data-mailto. -->
     <form class="enquiry rv" data-mailto="hello@pangea-domain.com">
-      <fieldset class="seg">
-        <legend class="sr-only">I am</legend>
-        <label><input type="radio" name="type" value="Trade" checked><span>Trade</span></label>
-        <label><input type="radio" name="type" value="Private client"><span>Private client</span></label>
+      <fieldset class="enquiry-as">
+        <legend>I’m enquiring as</legend>
+        <div class="seg">
+          <label><input type="radio" name="type" value="Trade" data-placeholder="Collection, price points, quantities, timeline" required><span>Trade</span></label>
+          <label><input type="radio" name="type" value="Private client" data-placeholder="The piece, stone preferences, budget range, date needed"><span>Private client</span></label>
+        </div>
       </fieldset>
       <div class="field-row">
         <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
         <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
       </div>
-      <label class="field"><span>What are you making?</span><textarea name="brief" rows="4" placeholder="Pieces, price points, quantities, timeline"></textarea></label>
+      <label class="field"><span>What are you making?</span><textarea name="brief" rows="4" placeholder="Pieces, budget or price points, timeline"></textarea></label>
       <div class="enquiry-foot">
         <button class="pill" type="submit">Send enquiry</button>
         <span class="contact-details">or email [hello@pangea-domain.com] · [(000) 000-0000]</span>
@@ -520,6 +525,27 @@
     const body = `${f.get('brief') || ''}\n\n${f.get('name')} · ${f.get('email')}`;
     location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
+
+  // Enquiry audience: entry CTAs ([data-enquiry]) and #contact-trade / #contact-private pre-select the toggle;
+  // the brief placeholder follows the selection. Without JS the links simply land at #contact.
+  {
+    const radios = document.querySelectorAll('.enquiry-as input[name="type"]');
+    const brief = document.querySelector('.enquiry textarea[name="brief"]');
+    const pick = (who) => {
+      const r = radios[who === 'private' ? 1 : 0];
+      if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    };
+    radios.forEach((r) => r.addEventListener('change', () => { if (r.checked && brief) brief.placeholder = r.dataset.placeholder; }));
+    document.querySelectorAll('[data-enquiry]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.enquiry)));
+    const fromHash = () => {
+      const m = location.hash.match(/^#contact-(trade|private)$/);
+      if (!m) return;
+      pick(m[1]);
+      const c = document.getElementById('contact');
+      if (c) c.scrollIntoView();
+    };
+    fromHash(); addEventListener('hashchange', fromHash);
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 }
