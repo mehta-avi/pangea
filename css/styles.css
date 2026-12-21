@@ -552,3 +552,34 @@ a { color: var(--accent); text-decoration: none; }
    .m is only present when motion is allowed and Motion loaded. */
 .m .rv, .m .hero-title, .m .hero-bg, .m .hero-film-ui { opacity: 0; }
 .m .reveal { clip-path: inset(7% 7% 7% 7% round 16px); }
+
+/* ===== harden pass =====
+   Enquiry form states (validation, counter, status, success) and contact details that never wrap mid-number. */
+:root { --danger: #9A3B2E; }        /* brick, from the earth palette; 7:1 on --tile */
+.field > .field-error { font-size: 13px; font-weight: 500; color: var(--danger); }
+.field > .field-count { justify-self: end; margin-top: -2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.field > .field-count.is-near { color: var(--ink); }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
+.field input[aria-invalid="true"]:focus, .field textarea[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(154, 59, 46, 0.16); }
+.enquiry .pill:disabled { cursor: progress; background: var(--soft); }
+.enquiry-status { font-size: 14px; line-height: 1.55; color: var(--soft); }
+.enquiry-status:empty { margin-top: -14px; }   /* takes no room until it has something to say */
+.enquiry-status .is-error { color: var(--danger); }
+.enquiry-address { white-space: nowrap; }
+.enquiry-address a, .contact-details a, .footer-col a.contact-item { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.enquiry-copy {
+  margin-left: 4px; padding: 2px 10px; border: 0; border-radius: var(--r-pill);
+  background: rgba(56, 47, 41, 0.07); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
+}
+.enquiry-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.enquiry-note { font-size: 14px; color: var(--soft); }
+.enquiry-done { width: 100%; max-width: 640px; margin-top: 18px; padding: 32px 28px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--tile-hi); text-align: center; }
+.enquiry-done:focus { outline: none; }   /* focused only so screen readers start here; not a control */
+.enquiry[hidden] { display: none; }
+.enquiry-done h3 { font-family: var(--serif); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.enquiry-done p { margin-top: 8px; color: var(--soft); overflow-wrap: anywhere; }
+.contact-item { white-space: nowrap; }
+@media (max-width: 600px) {
+  .contact-details .contact-item { display: block; }
+  .contact-details .contact-sep { display: none; }
+}
