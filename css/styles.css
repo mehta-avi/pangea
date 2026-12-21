@@ -17,6 +17,10 @@
   --accent: var(--bronze);
   --accent-hover: #6E5F4D;
   --accent-ink: #6E5F4D;            /* bronze, deepened for text on sandstone */
+  /* Small-text bronzes (WCAG AA 4.5:1). Display italics keep --accent. */
+  --accent-text: #716355;           /* 5.15 ivory · 4.76 tile · 5.43 tile-hi */
+  --accent-ink-text: #5E5040;       /* 4.96 on sandstone */
+  --faint-text: #756656;            /* 4.91 ivory: placeholders, inactive labels */
 
   --bg: var(--ivory);
   --tile: #EEE8DD;                  /* ivory warmed toward sandstone: cards and quiet bands */
@@ -552,3 +556,32 @@ a { color: var(--accent); text-decoration: none; }
    .m is only present when motion is allowed and Motion loaded. */
 .m .rv, .m .hero-title, .m .hero-bg, .m .hero-film-ui { opacity: 0; }
 .m .reveal { clip-path: inset(7% 7% 7% 7% round 16px); }
+
+/* ===== audit pass ===== */
+/* Contrast: small bronze text meets 4.5:1 (large display italics keep --accent). */
+a, .eyebrow, .tile-label, .piece-tag { color: var(--accent-text); }
+.process .eyebrow { color: var(--accent-ink-text); }
+.m .stage-bar { color: var(--faint-text); }
+.field textarea::placeholder { color: var(--faint-text); }
+
+/* Film pause/play buttons (hero + bench reels). Need JS to work, so hidden without it. */
+html:not(.js) .film-toggle { display: none; }
+.hero-film-ui { gap: 12px; }
+.hero-film-ui .film-toggle { position: relative; inset: auto; }
+.reel { cursor: auto; }
+.reel .film-toggle { z-index: 1; }
+.film-toggle:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; box-shadow: 0 0 0 6px var(--charcoal); }
+
+/* Touch targets: 44px hit areas without changing what is drawn. */
+.film-toggle::after, .rail-btn::after, .nav-cta::after, .seg span::after { content: ""; position: absolute; }
+.film-toggle::after { inset: -5px; border-radius: 50%; }
+.rail-btn { position: relative; }
+.rail-btn::after { inset: -2px; border-radius: 50%; }
+.nav-cta { position: relative; }
+.nav-cta::after { inset: -6px 0; }
+.seg span { position: relative; }
+.seg span::after { inset: -4px 0; }
+.nav-toggle { width: 44px; height: 44px; margin-right: -12px; }
+.nav-toggle span { left: 14px; }
+.nav-toggle span:first-child { top: 18px; }
+.nav-toggle span:last-child { top: 25px; }
