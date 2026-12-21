@@ -552,3 +552,30 @@ a { color: var(--accent); text-decoration: none; }
    .m is only present when motion is allowed and Motion loaded. */
 .m .rv, .m .hero-title, .m .hero-bg, .m .hero-film-ui { opacity: 0; }
 .m .reveal { clip-path: inset(7% 7% 7% 7% round 16px); }
+
+/* ===== typeset pass ===== */
+
+/* F23 — metric-matched fallback for Cormorant Garamond. Google Fonts serves it
+   with font-display: swap, so the hero renders at once in Georgia; size-adjust
+   (measured: Cormorant runs 88.4% of Georgia's width in roman, 77.7% in italic)
+   keeps line breaks from jumping when the web font arrives. Overrides are
+   Cormorant's own ascent/descent divided by the size-adjust. */
+@font-face {
+  font-family: 'Cormorant Fallback'; font-style: normal; font-weight: 400 500;
+  src: local('Georgia');
+  size-adjust: 88.4%; ascent-override: 104.5%; descent-override: 32.5%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cormorant Fallback'; font-style: italic; font-weight: 400;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 77.7%; ascent-override: 118.9%; descent-override: 36.9%; line-gap-override: 0%;
+}
+:root { --serif: 'Cormorant Garamond', 'Cormorant Fallback', 'Iowan Old Style', Georgia, serif; }
+
+/* F23 — the headline is legible from first paint; it no longer waits on Motion. */
+.m .hero-title { opacity: 1; }
+
+/* F34 — balanced display headings, no lone short word on the last line at
+   phone widths; body leads wrap "pretty". Both are progressive. */
+h1, h2, h3, .stat dt { text-wrap: balance; }
+.lead, .hero-intro, .tile-copy, .stat-note, .caption p { text-wrap: pretty; }

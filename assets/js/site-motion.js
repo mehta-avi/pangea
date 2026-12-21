@@ -37,24 +37,13 @@
   }
 
   /* ---------------------------------------------------------------------
-     1. Hero — words resolve out of a soft blur, then the supporting copy.
-        Waits for the web fonts (max 0.8s) so nothing swaps mid-animation.
+     1. Hero — the headline is the first thing read, so it is never held
+        back: no entrance, legible from first paint. Only the supporting
+        copy rises in beneath it, short and unblurred.
      ------------------------------------------------------------------- */
-  var title = $('.hero-title');
-  var titleWords = splitWords(title);
-  var played = false;
-  function playHero() {
-    if (played) return; played = true;
-    title.style.opacity = 1;
-    animate($('.hero .kicker'), { opacity: [0, 1], y: [8, 0] }, { duration: 0.8, ease: EASE_OUT });
-    animate(titleWords,
-      { opacity: [0, 1], y: ['0.2em', '0em'], filter: ['blur(12px)', 'blur(0px)'] },
-      { duration: 1.2, ease: EASE_OUT, delay: stagger(0.06, { startDelay: 0.12 }) });
-    animate($('.hero-intro'), { opacity: [0, 1], y: [14, 0] }, { duration: 1, ease: EASE_OUT, delay: 0.6 });
-    animate($('.hero .hero-actions'), { opacity: [0, 1], y: [14, 0] }, { duration: 1, ease: EASE_OUT, delay: 0.72 });
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(playHero);
-  setTimeout(playHero, 800);
+  animate($('.hero .kicker'), { opacity: [0, 1], y: [6, 0] }, { duration: 0.5, ease: EASE_OUT });
+  animate($('.hero-intro'), { opacity: [0, 1], y: [10, 0] }, { duration: 0.6, ease: EASE_OUT, delay: 0.1 });
+  animate($('.hero .hero-actions'), { opacity: [0, 1], y: [10, 0] }, { duration: 0.6, ease: EASE_OUT, delay: 0.18 });
 
   /* ---------------------------------------------------------------------
      2. Reveals — each .rv rises 16px and fades in once, staggered against
