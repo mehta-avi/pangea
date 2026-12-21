@@ -387,7 +387,7 @@
     <dl class="stats">
       <div class="stat rv"><dt>typical retail markup, left out</dt><dd class="stat-value">300%</dd><dd class="stat-note">No middleman markup, whether you sell the piece or wear it.</dd></div>
       <div class="stat rv"><dt>typical sample turnaround</dt><dd class="stat-value">3 weeks</dd><dd class="stat-note">From approved CAD to a sample in your hands.</dd></div>
-      <div class="stat rv"><dt>US-based point of contact</dt><dd class="stat-value">One</dd><dd class="stat-note">One team for your brief, updates and delivery.</dd></div>
+      <div class="stat rv"><dt>US-based point of contact</dt><dd class="stat-value">One</dd><dd class="stat-note">The same team for your brief, updates and delivery.</dd></div>
     </dl>
   </div>
 </section>
@@ -626,6 +626,14 @@
       attempted = true;
       const results = fields.map(check);
       const firstBad = fields[results.indexOf(false)];
+      // Trade / private is required too (noValidate switched off the browser's own check for it)
+      const typeRadios = [...form.querySelectorAll('input[name="type"]')];
+      const typeMissing = typeRadios.length && !typeRadios.some((r) => r.checked);
+      if (typeMissing) {
+        say(el('span', 'is-error', 'Please choose Trade or Private client.'));
+        typeRadios[0].focus();
+        return;
+      }
       if (firstBad) { say(); firstBad.input.focus(); return; }
 
       const data = new FormData(form);
