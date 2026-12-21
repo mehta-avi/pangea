@@ -166,13 +166,6 @@
             </g>
             </g>
             <path class="pgc-scan" d="M40 0H520" stroke="#D8CDBB" stroke-width="1.5"/>
-            <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1" fill="#A99B89">
-            <text class="pgc-b1" x="28" y="490">SKETCH</text><text class="pgc-b2" x="116" y="490">CAD</text><text class="pgc-b3" x="174" y="490">RENDER</text><text class="pgc-b4" x="256" y="490">FINISHED</text>
-            <path d="M88 486H106M150 486H166M234 486H248" stroke="#A99B89" stroke-width="1"/>
-            </g>
-            <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1" fill="#82715D">
-            <text class="pgc-s1" x="28" y="490">SKETCH</text><text class="pgc-s2" x="116" y="490">CAD</text><text class="pgc-s3" x="174" y="490">RENDER</text><text class="pgc-s4" x="256" y="490">FINISHED</text>
-            </g>
             </svg>
           </div>
         </div>
@@ -197,12 +190,13 @@
               <p>Cast, set and hand-finished at the bench, stone by stone, under the loupe.</p>
             </article>
           </div>
-          <ol class="stage-bar" aria-hidden="true">
-            <li><span class="stage-fill"></span>Sketch</li>
-            <li><span class="stage-fill"></span>CAD</li>
-            <li><span class="stage-fill"></span>Render</li>
-            <li><span class="stage-fill"></span>Finished</li>
+          <ol class="stage-bar" aria-label="Stages">
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="0">Sketch</button></li>
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="1">CAD</button></li>
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="2">Render</button></li>
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="3">Finished</button></li>
           </ol>
+          <a class="link-more story-skip" href="#work">Skip to recent work <span aria-hidden="true">›</span></a>
         </div>
       </div>
     </div>
@@ -268,15 +262,15 @@
     <div class="reels">
       <figure class="reel film rv" data-film>
         <video src="assets/media/reel-setting.mp4" poster="assets/media/reel-setting.webp" muted loop playsinline preload="none" aria-label="Setting a stone in a block"></video>
-        <figcaption><span class="reel-step">01</span>Setting</figcaption>
+        <figcaption>Setting</figcaption>
       </figure>
       <figure class="reel film rv" data-film>
         <video src="assets/media/reel-filing.mp4" poster="assets/media/reel-filing.webp" muted loop playsinline preload="none" aria-label="Filing a ring at the bench pin"></video>
-        <figcaption><span class="reel-step">02</span>Filing</figcaption>
+        <figcaption>Filing</figcaption>
       </figure>
       <figure class="reel film rv" data-film>
         <video src="assets/media/reel-soldering.mp4" poster="assets/media/reel-soldering.webp" muted loop playsinline preload="none" aria-label="Soldering a ring band with a torch"></video>
-        <figcaption><span class="reel-step">03</span>Soldering</figcaption>
+        <figcaption>Soldering</figcaption>
       </figure>
     </div>
     <p class="bench-follow rv"><a class="link-more" href="#">Follow the bench on Instagram [@handle] <span aria-hidden="true">›</span></a></p>
@@ -302,26 +296,22 @@
 
     <div class="tiles services-grid">
       <article class="tile service rv">
-        <span class="service-num" aria-hidden="true">01</span>
         <p class="tile-label">Consulting</p>
         <h3>Strategy for brands launching or growing a line.</h3>
         <ul class="caps" aria-label="Includes"><li>Collection planning</li><li>Costing &amp; margins</li><li>Sourcing</li><li>US retail positioning</li></ul>
       </article>
       <article class="tile service rv">
-        <span class="service-num" aria-hidden="true">02</span>
         <p class="tile-label">Design &amp; CAD</p>
         <h3>From a sketch or reference to production-ready files.</h3>
         <ul class="caps" aria-label="Includes"><li>Sketches</li><li>3D CAD &amp; renders</li><li>Wax &amp; resin prototypes</li><li>Silver-to-gold samples</li></ul>
       </article>
       <article class="tile service rv">
-        <span class="service-num" aria-hidden="true">03</span>
         <p class="tile-label">Manufacturing</p>
         <h3>Luxury-grade production, sample to scale.</h3>
         <ul class="caps" aria-label="Includes"><li>Casting &amp; finishing</li><li>Pavé, prong, bezel &amp; micro setting</li><li>Plating &amp; engraving</li><li>Per-piece QC</li></ul>
         <p class="tile-note"><span>Metals</span>18K, 14K &amp; 10K gold · Platinum · Sterling silver &amp; vermeil</p>
       </article>
       <article class="tile service rv">
-        <span class="service-num" aria-hidden="true">04</span>
         <p class="tile-label">Stone services</p>
         <h3>Sourcing, matching and grading for every setting.</h3>
         <ul class="caps" aria-label="Includes"><li>Natural &amp; lab-grown diamonds</li><li>Sapphire, ruby &amp; emerald</li><li>Semi-precious &amp; custom cuts</li><li>Calibration &amp; pair matching</li><li>Certification</li></ul>

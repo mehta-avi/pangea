@@ -225,7 +225,7 @@ a { color: var(--accent); text-decoration: none; }
 .caption p { margin-top: 16px; max-width: 420px; font-size: 19px; line-height: 1.5; color: var(--muted); }
 .stage-bar { display: none; }
 
-.m .story-track { height: 420vh; }
+.m .story-track { height: 220vh; }
 .m .story-sticky {
   position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h));
   padding: 0; display: flex; align-items: center;
@@ -248,7 +248,7 @@ a { color: var(--accent); text-decoration: none; }
 
 @media (max-width: 900px) {
   .story-grid { grid-template-columns: minmax(0, 1fr); }
-  .m .story-track { height: 360vh; }
+  .m .story-track { height: 200vh; }
   .m .story-grid { gap: 20px; }
   .m .ring-stage { width: min(100%, calc(50svh * 560 / 520)); height: auto; max-height: none; }
   .m .story-copy { gap: 18px; text-align: center; align-items: center; }
@@ -276,9 +276,6 @@ a { color: var(--accent); text-decoration: none; }
   opacity: 0; transform-box: view-box; transform-origin: 0 0;
   filter: drop-shadow(0 0 6px var(--accent)); animation: pgc-scan 16s linear infinite both;
 }
-.pgc-s1, .pgc-s2, .pgc-s3 { opacity: 0; }
-.pgc-s1 { animation: pgc-s1 16s linear infinite both; } .pgc-s2 { animation: pgc-s2 16s linear infinite both; }
-.pgc-s3 { animation: pgc-s3 16s linear infinite both; } .pgc-s4 { animation: pgc-s4 16s linear infinite both; }
 @keyframes pgc-grid { 0% { opacity: 0 } 4%, 92% { opacity: 1 } 98%, 100% { opacity: 0 } }
 @keyframes pgc-con { 0%, 2% { opacity: 0 } 9%, 44% { opacity: 1 } 56%, 100% { opacity: 0 } }
 @keyframes pgc-draw {
@@ -302,16 +299,12 @@ a { color: var(--accent); text-decoration: none; }
   0%, 46% { opacity: 0; transform: translateY(92px) } 47% { opacity: 1 }
   60% { opacity: 1; transform: translateY(436px) } 62%, 100% { opacity: 0; transform: translateY(436px) }
 }
-@keyframes pgc-s1 { 0% { opacity: 0 } 2%, 28% { opacity: 1 } 31%, 100% { opacity: 0 } }
-@keyframes pgc-s2 { 0%, 28% { opacity: 0 } 31%, 44% { opacity: 1 } 47%, 100% { opacity: 0 } }
-@keyframes pgc-s3 { 0%, 44% { opacity: 0 } 47%, 58% { opacity: 1 } 61%, 100% { opacity: 0 } }
-@keyframes pgc-s4 { 0%, 58% { opacity: 0 } 61%, 94% { opacity: 1 } 97%, 100% { opacity: 0 } }
 
 /* Reduced motion: show the finished, dimensioned ring instead of animating. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .pgc * { animation: none !important; }
-  .pgc-fill, .pgc-dim, .pgc-s4 { opacity: 1; }
+  .pgc-fill, .pgc-dim { opacity: 1; }
   .pgc-scan, .pgc-con, .pgc-glint { opacity: 0; }
 }
 
@@ -367,9 +360,6 @@ a { color: var(--accent); text-decoration: none; }
 .service::before { content: ""; position: absolute; top: 0; left: clamp(36px, 4.4vw, 60px); right: clamp(36px, 4.4vw, 60px); height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent); transform: scaleX(0); transition: transform 700ms var(--ease-out); }
 .service:hover::before { transform: scaleX(1); }
-.service-num { position: absolute; top: clamp(30px, 3.6vw, 48px); right: clamp(36px, 4.4vw, 60px);
-  font-family: var(--serif); font-size: clamp(44px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.03em;
-  color: transparent; -webkit-text-stroke: 1px rgba(130, 113, 93, 0.55); font-variant-numeric: lining-nums; }
 .service .tile-label { letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; }
 .service h3 { margin-top: clamp(48px, 5vw, 72px); max-width: 420px; }
 .service h3 + .caps { margin-top: auto; }
@@ -508,7 +498,6 @@ a { color: var(--accent); text-decoration: none; }
   position: absolute; left: 22px; bottom: 20px; z-index: 1; display: flex; align-items: baseline; gap: 10px;
   font-family: var(--serif); font-size: 28px; letter-spacing: -0.01em; color: var(--ivory);
 }
-.reel-step { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--sandstone); }
 .bench-follow { margin-top: 40px; text-align: center; }
 @media (max-width: 760px) {
   .reels { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -552,3 +541,33 @@ a { color: var(--accent); text-decoration: none; }
    .m is only present when motion is allowed and Motion loaded. */
 .m .rv, .m .hero-title, .m .hero-bg, .m .hero-film-ui { opacity: 0; }
 .m .reveal { clip-path: inset(7% 7% 7% 7% round 16px); }
+
+/* ===== layout pass ===== */
+/* Numerals in the process steps line up with the figures in Why Pangea. */
+.step-num { font-variant-numeric: lining-nums; }
+
+/* Story: stage labels are buttons that jump to their stage; the whole cell (bar + label) is the target. */
+.stage-jump {
+  grid-row: 1 / 3; grid-column: 1; display: block; width: 100%; min-height: 40px; margin: 0; padding: 12px 0 10px;
+  background: none; border: 0; border-radius: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font: inherit; letter-spacing: inherit; color: inherit; text-align: inherit;
+}
+.m .stage-bar li { color: var(--muted); }
+.m .stage-bar li.is-active { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .m .stage-bar li:hover { color: var(--ink); } }
+/* Skip past the pinned story; only needed while it is pinned. */
+.story-skip { display: none; }
+.m .story-skip { display: inline-flex; align-self: flex-start; font-size: 15px; color: var(--muted); }
+@media (max-width: 900px) { .m .story-skip { align-self: center; } }
+
+/* Work: four pieces fit side by side on wide screens, so the rail becomes a still grid there. */
+@media (min-width: 1100px) {
+  .rail-track { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; scroll-snap-type: none; }
+  .rail-controls { display: none; }
+}
+
+/* New order: hero → services → who we serve → story → work → bench → statement → process → why → contact.
+   The pinned story now follows the audience tiles: a hairline marks the change of register, as on the sections after it. */
+.story { border-top: 1px solid var(--line); }
+/* The statement now leads into the sandstone process band, so it needs its full closing space. */
+.about { padding-bottom: var(--section-y); }

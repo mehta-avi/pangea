@@ -83,7 +83,7 @@
   });
   anims.forEach(function (a) { a.pause(); });
 
-  var T0 = 1600, T1 = 12800;                       // ms on the 16s drawing timeline
+  var T0 = 2800, T1 = 12800;                       // ms on the 16s drawing timeline
   var BOUNDS = [T0, 4480, 7360, 9760, T1];        // stage starts (CAD, Render, Finished) from the keyframes
   var captions = $$('.caption');
   var bars = $$('.stage-bar li');
@@ -113,6 +113,16 @@
     if (!raf) raf = requestAnimationFrame(render);
   }, { target: track, offset: ['start start', 'end end'] });
   render();
+
+  // Stage labels jump to their stage: scroll to the point in the track whose progress maps to that stage's start.
+  $$('.stage-jump').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var i = Number(btn.getAttribute('data-stage'));
+      var frac = i === 0 ? 0 : clamp01((BOUNDS[i] - T0) / (T1 - T0) + 0.03);
+      var top = track.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + frac * (track.offsetHeight - window.innerHeight), behavior: 'smooth' });
+    });
+  });
 
   /* ---------------------------------------------------------------------
      4. Statement — words brighten in reading order as it scrolls through.
