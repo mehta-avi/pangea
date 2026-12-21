@@ -346,7 +346,9 @@
         <button type="button" class="film-toggle" aria-label="Pause video"><span aria-hidden="true"></span></button>
       </figure>
     </div>
-    <p class="bench-follow rv"><a class="link-more" href="#">Follow the bench on Instagram [@handle] <span aria-hidden="true">›</span></a></p>
+    <!-- Instagram link: hidden until the handle exists. To show it, remove `hidden`, set
+         href="https://www.instagram.com/yourhandle/" and replace [@handle] with @yourhandle. -->
+    <p class="bench-follow rv" hidden><a class="link-more" href="#">Follow the bench on Instagram [@handle] <span aria-hidden="true">›</span></a></p>
   </div>
 </section>
 
@@ -396,9 +398,15 @@
     <p class="eyebrow rv">Contact</p>
     <h2 class="display contact-title rv">A collection or a single piece? <em>Let’s cost it together.</em></h2>
     <p class="lead rv">Tell us what you’re making — a line for your brand or one piece for yourself — with your budget and timeline. We’ll come back with next steps and a first estimate.</p>
-    <!-- Enquiry form. Today it opens the visitor's email app with the fields filled in (no third party).
-         To receive submissions directly, set action="https://formspree.io/f/XXXX" method="POST" and remove data-mailto. -->
-    <form class="enquiry rv" data-mailto="hello@pangea-domain.com">
+    <!-- Enquiry form: how it sends. Fill in ONE of these two setups, then delete the <noscript> line below.
+         A) Form service (recommended; visitors get an on-page confirmation):
+            data-endpoint="https://formspree.io/f/XXXX"   and   action="https://formspree.io/f/XXXX"
+         B) Email only (opens the visitor's mail app with the enquiry filled in):
+            data-mailto="you@yourdomain.com"   and   action="mailto:you@yourdomain.com" enctype="text/plain"
+         Until then (no endpoint, placeholder address) the form never navigates: it shows a notice that
+         online enquiries open at launch. Leave action off while the address is a placeholder, so a
+         no-JavaScript submit can't send anything to a made-up address. -->
+    <form class="enquiry rv" method="post" data-endpoint="" data-mailto="hello@pangea-domain.com">
       <fieldset class="enquiry-as">
         <legend>I’m enquiring as</legend>
         <div class="seg">
@@ -410,11 +418,15 @@
         <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
         <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
       </div>
-      <label class="field"><span>What are you making?</span><textarea name="brief" rows="4" placeholder="Pieces, budget or price points, timeline"></textarea></label>
+      <label class="field"><span>What are you making?</span><textarea name="brief" rows="4" placeholder="Pieces, budget or price points, timeline" required minlength="20" maxlength="1500"></textarea></label>
       <div class="enquiry-foot">
         <button class="pill" type="submit">Send enquiry</button>
-        <span class="contact-details">or email [hello@pangea-domain.com] · [(000) 000-0000]</span>
+        <!-- Contact details are plain text while they are placeholders. When real, make each a link:
+             <a class="contact-item" href="mailto:you@yourdomain.com">you@yourdomain.com</a>
+             <a class="contact-item" href="tel:+15555550123">(555) 555-0123</a> -->
+        <span class="contact-details">or email <span class="contact-item">[hello@pangea-domain.com]</span><span class="contact-sep" aria-hidden="true"> · </span><span class="contact-item">[(000) 000-0000]</span></span>
       </div>
+      <noscript><p class="enquiry-note">Online enquiries open at launch.</p></noscript>
     </form>
   </div>
 </section>
@@ -444,9 +456,12 @@
       </nav>
       <div class="footer-col">
         <h3>Contact</h3>
+        <!-- Placeholders render as plain text. When real, swap the two spans for links:
+             <a class="contact-item" href="mailto:you@yourdomain.com">you@yourdomain.com</a>
+             <a class="contact-item" href="tel:+15555550123">(555) 555-0123</a> -->
         <span>[Studio address, City, State]</span>
-        <a href="mailto:hello@pangea-domain.com">[hello@pangea-domain.com]</a>
-        <span>[(000) 000-0000]</span>
+        <span class="contact-item">[hello@pangea-domain.com]</span>
+        <span class="contact-item">[(000) 000-0000]</span>
       </div>
     </div>
     <div class="footer-bottom">
@@ -516,15 +531,142 @@
     track.addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
   });
 
-  // Enquiry: compose an email from the form (until a form service is connected)
-  const form = document.querySelector('form[data-mailto]');
-  if (form) form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = new FormData(form);
-    const subject = `${f.get('type')} enquiry — ${f.get('name')}`;
-    const body = `${f.get('brief') || ''}\n\n${f.get('name')} · ${f.get('email')}`;
-    location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
+  // Enquiry form (harden pass). Three modes, chosen from the form's data attributes:
+  //   endpoint: data-endpoint is an https URL → POST via fetch, inline success or error
+  //   mailto:   no endpoint, data-mailto is a real address → open the mail app, explain, offer the address
+  //   launch:   neither is real yet → never navigate; say online enquiries open at launch
+  // Validation is ours (noValidate is set only here, so without JS the browser's own checks still run).
+  const form = document.querySelector('form.enquiry');
+  if (form) {
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const endpoint = (form.dataset.endpoint || '').trim();
+    const address = (form.dataset.mailto || '').trim();
+    const realAddress = /^[^\s@[\]]+@[^\s@[\]]+\.[^\s@[\]]+$/.test(address) && !/pangea-domain|example\.|xxxx/i.test(address);
+    const mode = /^https:\/\/\S+$/.test(endpoint) ? 'endpoint' : realAddress ? 'mailto' : 'launch';
+    const btn = form.querySelector('[type="submit"]');
+    const btnLabel = mode === 'mailto' ? 'Open email to send' : btn.textContent;
+    btn.textContent = btnLabel;
+    form.noValidate = true;
+
+    // One polite live region for submit results, rendered before anything is announced into it
+    const status = el('div', 'enquiry-status');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    form.querySelector('.enquiry-foot').after(status);
+
+    // Per-field error text, tied to each control with aria-describedby. The control is named by its
+    // label's own text (aria-labelledby), so an error shown inside the label doesn't join its name.
+    const messages = {
+      name: { valueMissing: 'Please enter your name.' },
+      email: { valueMissing: 'Please enter your email address.', typeMismatch: 'Please check your email address. It should look like name@company.com.' },
+      brief: { valueMissing: 'Please tell us a little about what you’re making.', tooShort: 'A little more detail, please: at least 20 characters.' },
+    };
+    const fields = [...form.querySelectorAll('input[name="name"], input[name="email"], textarea[name="brief"]')].map((input) => {
+      const label = input.closest('label');
+      const name = label.querySelector('span');
+      name.id = `enq-${input.name}-label`;
+      input.setAttribute('aria-labelledby', name.id);
+      const error = el('span', 'field-error');
+      error.id = `enq-${input.name}-error`;
+      error.hidden = true;
+      label.append(error);
+      const describedBy = [error.id];
+      if (input.maxLength > 0) {
+        // Character counter: quiet (no live region), updates as you type
+        const count = el('span', 'field-count');
+        count.id = `enq-${input.name}-count`;
+        const update = () => { count.textContent = `${input.value.length} / ${input.maxLength}`; count.classList.toggle('is-near', input.value.length >= input.maxLength * 0.9); };
+        input.addEventListener('input', update); update();
+        label.append(count);
+        describedBy.push(count.id);
+      }
+      input.setAttribute('aria-describedby', describedBy.join(' '));
+      return { input, error };
+    });
+    const problem = (input) => {
+      const v = input.value.trim();
+      if (input.required && !v) return 'valueMissing';
+      if (input.type === 'email' && v && (!input.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))) return 'typeMismatch';
+      if (input.minLength > 0 && v && v.length < input.minLength) return 'tooShort';
+      return '';
+    };
+    const check = ({ input, error }) => {
+      const key = problem(input);
+      error.textContent = key ? messages[input.name][key] : '';
+      error.hidden = !key;
+      if (key) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      return !key;
+    };
+    let attempted = false;
+    fields.forEach((f) => {
+      f.input.addEventListener('blur', () => { if (attempted) check(f); });
+      f.input.addEventListener('input', () => { if (attempted && !f.error.hidden) check(f); });
+    });
+
+    const say = (...parts) => { status.replaceChildren(...parts); };
+    const copyable = () => {
+      const wrap = el('span', 'enquiry-address');
+      const link = el('a', '', address); link.href = `mailto:${address}`;
+      const copy = el('button', 'enquiry-copy', 'Copy address'); copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(address); copy.textContent = 'Copied'; }
+        catch { getSelection().selectAllChildren(link); copy.textContent = 'Selected: press Ctrl+C or ⌘C'; }
+      });
+      wrap.append(link, ' ', copy);
+      return wrap;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.getAttribute('aria-busy') === 'true') return;
+      if (mode === 'launch') {
+        say(el('span', '', 'Thanks for your interest. Online enquiries open at launch, so this form can’t send just yet. Anything you’ve typed is still here.'));
+        return;
+      }
+      attempted = true;
+      const results = fields.map(check);
+      const firstBad = fields[results.indexOf(false)];
+      if (firstBad) { say(); firstBad.input.focus(); return; }
+
+      const data = new FormData(form);
+      const who = String(data.get('name')).trim();
+      const email = String(data.get('email')).trim();
+
+      if (mode === 'mailto') {
+        const subject = `${data.get('type')} enquiry — ${who}`;
+        const body = `${String(data.get('brief')).trim()}\n\n${who} · ${email}`;
+        say(el('span', '', 'Your email app should open with your enquiry filled in. Press send there to reach us. If nothing opens, email us at '), copyable());
+        location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+
+      // endpoint
+      form.setAttribute('aria-busy', 'true');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      say(el('span', '', 'Sending your enquiry…'));
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: ctrl.signal });
+        if (!res.ok) throw new Error(String(res.status));
+        say();
+        const done = el('div', 'enquiry-done');
+        done.tabIndex = -1;
+        done.setAttribute('aria-live', 'polite');
+        done.append(el('h3', '', 'Enquiry sent'), el('p', '', `Thanks, ${who}. We’ll reply to ${email} with next steps.`));
+        form.hidden = true;
+        form.after(done);
+        done.focus();
+      } catch (err) {
+        const msg = err.name === 'AbortError' ? 'Sending took too long, so we stopped.' : 'We couldn’t send your enquiry just now.';
+        say(el('span', 'is-error', `${msg} Your details are still here, so you can try again${realAddress ? ', or email us at ' : ' in a moment.'}`), ...(realAddress ? [copyable()] : []));
+      } finally {
+        clearTimeout(timer);
+        form.removeAttribute('aria-busy');
+        btn.disabled = false; btn.textContent = btnLabel;
+      }
+    });
+  }
 
   // Enquiry audience: entry CTAs ([data-enquiry]) and #contact-trade / #contact-private pre-select the toggle;
   // the brief placeholder follows the selection. Without JS the links simply land at #contact.
