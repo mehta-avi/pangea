@@ -127,7 +127,7 @@
 
   /* ---------------------------------------------------------------------
      5. Hero film — the bench fades up behind the headline, then drifts
-        (slow push-in, copy lifts away) as the hero scrolls off.
+        (the copy lifts away; the film itself never zooms) as the hero scrolls off.
         Scroll-linked, so it is always reversible.
      ------------------------------------------------------------------- */
   var hero = $('.hero');
@@ -135,21 +135,17 @@
   if (heroBg) {
     animate(heroBg, { opacity: [0, 1] }, { duration: 1.8, ease: EASE_OUT, delay: 0.2 });
     var offs = { target: hero, offset: ['start start', 'end start'] };
-    scroll(animate(heroBg.querySelector('video'), { scale: [1, 1.12] }, { ease: 'linear' }), offs);
     scroll(animate($('.hero-inner'), { y: [0, -80], opacity: [1, 0.15] }, { ease: 'linear' }), offs);
   }
 
   /* ---------------------------------------------------------------------
-     6. Images — open out of a soft inset while the photo settles from a
-        slight zoom. Once each, on enter.
+     6. Images — open out of a soft inset. No zoom. Once each, on enter.
      ------------------------------------------------------------------- */
   $$('.reveal').forEach(function (el) {
-    var img = el.querySelector('img');
     var r = getComputedStyle(el).borderTopLeftRadius || '0px';
     var stop = inView(el, function () {
       animate(el, { clipPath: ['inset(7% 7% 7% 7% round ' + r + ')', 'inset(0% 0% 0% 0% round ' + r + ')'] },
         { duration: 1.1, ease: [0.77, 0, 0.175, 1] });
-      if (img) animate(img, { scale: [1.12, 1] }, { duration: 1.5, ease: EASE_OUT });
       stop();
     }, { margin: '0px 0px -12% 0px' });
   });

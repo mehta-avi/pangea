@@ -396,7 +396,6 @@ html.menu-open { overflow: hidden; }
 .cl-media img {
   display: block; width: 100%; height: 100%; object-fit: cover;
   filter: saturate(0.82) contrast(0.97);
-  transition: transform 1600ms var(--ease-out);
 }
 .cl-label {
   display: flex; align-items: baseline; gap: 14px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line);
@@ -419,7 +418,6 @@ html.menu-open { overflow: hidden; }
 }
 .cl-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
-  .cl:hover .cl-media img { transform: scale(1.03); }
   .cl-link:hover { background-size: 100% 1px, 100% 1px; }
 }
 @media (max-width: 760px) {
@@ -491,8 +489,7 @@ html.menu-open { overflow: hidden; }
 .sc-media { margin: 0 0 28px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--sv-stone); }
 .sc-media img {
   display: block; width: 100%; height: 100%; object-fit: cover;
-  filter: saturate(0.82) contrast(0.97);   /* one soft, even treatment so four stock photos read as a set */
-  transition: transform 1600ms var(--ease-out);
+  filter: saturate(0.72) sepia(0.14) contrast(0.95) brightness(1.02);   /* one warm, low-key grade so four stock photos read as a set */
 }
 .sc-num {
   display: block; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--sv-border);
@@ -508,9 +505,6 @@ html.menu-open { overflow: hidden; }
 /* One enquiry for the whole section, centred beneath the four columns. */
 .sc-foot { display: flex; justify-content: center; margin-top: clamp(56px, 6vw, 96px); }
 
-@media (hover: hover) and (pointer: fine) {
-  .sc:hover .sc-media img { transform: scale(1.03); }
-}
 
 /* Tablet: two by two. */
 @media (max-width: 1023px) {
@@ -680,7 +674,7 @@ html.menu-open { overflow: hidden; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 
-/* ---------- Image reveal (Motion animates clip + scale; static otherwise) ---------- */
+/* ---------- Image reveal (Motion opens the clip; images never zoom) ---------- */
 .reveal { overflow: hidden; }
 .reveal img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -697,12 +691,10 @@ html.menu-open { overflow: hidden; }
 .piece { scroll-snap-align: start; }
 .piece figure { margin: 0; }
 .piece-media { aspect-ratio: 4 / 5; border-radius: var(--r-tile); background: var(--tile); }
-.piece-media img { transition: scale 700ms var(--ease-out); }
 .piece figcaption { padding: 18px 4px 0; }
 .piece-tag { font-size: 13px; font-weight: 600; color: var(--accent); }
 .piece h3 { margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; }
 .piece p { margin-top: 4px; font-size: 14px; color: var(--muted); }
-@media (hover: hover) and (pointer: fine) { .piece:hover .piece-media img { scale: 1.03; } }
 .rail-controls { display: flex; justify-content: flex-end; gap: 10px; margin-top: 28px; }
 .rail-btn {
   width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
