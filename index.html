@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     (function () {
@@ -85,38 +85,68 @@
   </div>
 </section>
 
-<!-- ============================== SERVICES: tiles ============================== -->
-<section id="services" class="services">
-  <div class="container">
-    <header class="section-title">
-      <p class="eyebrow rv">Services</p>
-      <h2 class="display rv">Use one service, or all four.</h2>
-      <p class="lead rv">Bring us a single step — a CAD file, a stone parcel, a production run — or hand us the whole collection, start to finish.</p>
+<!-- ============================== SERVICES: four calm columns ==============================
+     Scandinavian restraint: four equal portrait photographs in soft daylight, each with its number, name,
+     one line and what it includes. Everything is visible at once; nothing to click open.
+     Photos: Unsplash License (free, no attribution required), placeholders until the real shoot.
+       Consulting: photo-1631982690223 · Design: photo-1780241623929 · Manufacturing: photo-1772442125267 · Stones: photo-1613843351058 -->
+<section id="services" class="services" aria-labelledby="services-title">
+  <div class="sc-wrap">
+    <header class="sc-intro">
+      <h2 class="sc-heading rv" id="services-title">Use one service, <em>or all four.</em></h2>
+      <p class="sc-lede rv">Bring us a single step — a CAD file, a stone parcel, a production run — or hand us the whole collection, start to finish.</p>
     </header>
 
-    <div class="tiles services-grid">
-      <article class="tile service rv">
-        <p class="tile-label">Consulting</p>
-        <h3>Strategy for brands launching or growing a line.</h3>
-        <ul class="caps" aria-label="Includes"><li>Collection planning</li><li>Costing &amp; margins</li><li>Sourcing</li><li>US retail positioning</li></ul>
-      </article>
-      <article class="tile service rv">
-        <p class="tile-label">Design &amp; CAD</p>
-        <h3>From a sketch or reference to production-ready files.</h3>
-        <ul class="caps" aria-label="Includes"><li>Sketches</li><li>3D CAD &amp; renders</li><li>Wax &amp; resin prototypes</li><li>Silver-to-gold samples</li></ul>
-      </article>
-      <article class="tile service rv">
-        <p class="tile-label">Manufacturing</p>
-        <h3>Luxury-grade production, sample to scale.</h3>
-        <ul class="caps" aria-label="Includes"><li>Casting &amp; finishing</li><li>Pavé, prong, bezel &amp; micro setting</li><li>Plating &amp; engraving</li><li>Per-piece QC</li></ul>
-        <p class="tile-note"><span>Metals</span>18K, 14K &amp; 10K gold · Platinum · Sterling silver &amp; vermeil</p>
-      </article>
-      <article class="tile service rv">
-        <p class="tile-label">Stone services</p>
-        <h3>Sourcing, matching and grading for every setting.</h3>
-        <ul class="caps" aria-label="Includes"><li>Natural &amp; lab-grown diamonds</li><li>Sapphire, ruby &amp; emerald</li><li>Semi-precious &amp; custom cuts</li><li>Calibration &amp; pair matching</li><li>Certification</li></ul>
-      </article>
-    </div>
+    <ol class="sc-list" role="list" aria-label="Our four services">
+      <li class="sc rv" id="svc-consulting">
+        <figure class="sc-media">
+          <!-- MEDIA SLOT · Consulting: a curated collection laid out on pale stone or linen, soft daylight, 4:5. -->
+          <img src="assets/media/svc-consulting.webp" alt="Three gold rings set out in a pale jewellery tray" width="900" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <span class="sc-num" aria-hidden="true">01</span>
+        <h3 class="sc-name">Consulting</h3>
+        <p class="sc-line">Strategy for brands launching or growing a line.</p>
+        <p class="sc-caps"><span class="sr-only">Includes: </span>Collection planning · Costing &amp; margins · Sourcing · US retail positioning</p>
+        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about consulting</span></a>
+      </li>
+
+      <li class="sc rv" id="svc-design">
+        <figure class="sc-media">
+          <!-- MEDIA SLOT · Design & CAD: the CAD render beside its physical prototype on a pale desk, 4:5. -->
+          <img src="assets/media/svc-design.webp" alt="Ring sizes sketched in pencil on white paper" width="900" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <span class="sc-num" aria-hidden="true">02</span>
+        <h3 class="sc-name">Design &amp; CAD</h3>
+        <p class="sc-line">From a sketch or reference to production-ready files.</p>
+        <p class="sc-caps"><span class="sr-only">Includes: </span>Sketches · 3D CAD &amp; renders · Wax &amp; resin prototypes · Silver-to-gold samples</p>
+        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about design and CAD</span></a>
+      </li>
+
+      <li class="sc rv" id="svc-manufacturing">
+        <figure class="sc-media">
+          <!-- MEDIA SLOT · Manufacturing: an artisan working gold at the bench in daylight, 4:5. -->
+          <img src="assets/media/svc-manufacturing.webp" alt="A jeweller working on a ring at a daylit bench" width="900" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <span class="sc-num" aria-hidden="true">03</span>
+        <h3 class="sc-name">Manufacturing</h3>
+        <p class="sc-line">Luxury-grade production, sample to scale.</p>
+        <p class="sc-caps"><span class="sr-only">Includes: </span>Casting &amp; finishing · Pavé, prong, bezel &amp; micro setting · Plating &amp; engraving · Per-piece QC</p>
+        <p class="sc-metals">18K, 14K &amp; 10K gold · Platinum · Sterling silver &amp; vermeil</p>
+        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about manufacturing</span></a>
+      </li>
+
+      <li class="sc rv" id="svc-stones">
+        <figure class="sc-media">
+          <!-- MEDIA SLOT · Stone services: a macro of loose stones on pale stone or linen, 4:5. -->
+          <img src="assets/media/svc-stones.webp" alt="Four faceted blue stones on a white surface" width="900" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <span class="sc-num" aria-hidden="true">04</span>
+        <h3 class="sc-name">Stone services</h3>
+        <p class="sc-line">Sourcing, matching and grading for every setting.</p>
+        <p class="sc-caps"><span class="sr-only">Includes: </span>Natural &amp; lab-grown diamonds · Sapphire, ruby &amp; emerald · Semi-precious &amp; custom cuts · Calibration &amp; pair matching · Certification</p>
+        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about stone services</span></a>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -319,39 +349,6 @@
   </div>
 </section>
 
-<!-- ============================== BENCH: short films ============================== -->
-<!-- SLOT · bench films. 3 vertical 9:16 clips, 6–12s, silent, ~600px wide, under 600KB each — phone footage is fine.
-     Placeholders: Pexels (Tima Miroshnichenko, Antoni Shkraba). -->
-<section id="bench" class="bench">
-  <div class="container">
-    <header class="section-title">
-      <p class="eyebrow rv">From the bench</p>
-      <h2 class="display rv">Watch it being made.</h2>
-      <p class="lead rv">Real hands, real tools. Every piece passes through the same small team.</p>
-    </header>
-    <div class="reels">
-      <figure class="reel film rv" data-film>
-        <video src="assets/media/reel-setting.mp4" poster="assets/media/reel-setting.webp" muted loop playsinline preload="none" aria-label="Setting a stone in a block"></video>
-        <figcaption>Setting</figcaption>
-        <button type="button" class="film-toggle" aria-label="Pause video"><span aria-hidden="true"></span></button>
-      </figure>
-      <figure class="reel film rv" data-film>
-        <video src="assets/media/reel-filing.mp4" poster="assets/media/reel-filing.webp" muted loop playsinline preload="none" aria-label="Filing a ring at the bench pin"></video>
-        <figcaption>Filing</figcaption>
-        <button type="button" class="film-toggle" aria-label="Pause video"><span aria-hidden="true"></span></button>
-      </figure>
-      <figure class="reel film rv" data-film>
-        <video src="assets/media/reel-soldering.mp4" poster="assets/media/reel-soldering.webp" muted loop playsinline preload="none" aria-label="Soldering a ring band with a torch"></video>
-        <figcaption>Soldering</figcaption>
-        <button type="button" class="film-toggle" aria-label="Pause video"><span aria-hidden="true"></span></button>
-      </figure>
-    </div>
-    <!-- Instagram link: hidden until the handle exists. To show it, remove `hidden`, set
-         href="https://www.instagram.com/yourhandle/" and replace [@handle] with @yourhandle. -->
-    <p class="bench-follow rv" hidden><a class="link-more" href="#">Follow the bench on Instagram [@handle] <span aria-hidden="true">›</span></a></p>
-  </div>
-</section>
-
 <!-- ============================== ABOUT: statement ============================== -->
 <section id="about" class="about">
   <div class="container narrow">
@@ -443,10 +440,10 @@
       </div>
       <nav class="footer-col" aria-label="Services">
         <h3>Services</h3>
-        <a href="#services">Consulting</a>
-        <a href="#services">Design &amp; CAD</a>
-        <a href="#services">Manufacturing</a>
-        <a href="#services">Stone services</a>
+        <a href="#svc-consulting">Consulting</a>
+        <a href="#svc-design">Design &amp; CAD</a>
+        <a href="#svc-manufacturing">Manufacturing</a>
+        <a href="#svc-stones">Stone services</a>
       </nav>
       <nav class="footer-col" aria-label="Company">
         <h3>Company</h3>
@@ -508,7 +505,6 @@
     };
     v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
     if (btn) btn.addEventListener('click', () => { wanted = v.paused; wanted ? v.play() : v.pause(); });
-    if (!btn && fig.classList.contains('reel')) fig.addEventListener('click', () => { wanted = v.paused; wanted ? v.play() : v.pause(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         if (e.isIntersecting && wanted) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause();

@@ -325,7 +325,7 @@ a { color: var(--accent); text-decoration: none; }
 .m .statement .w { color: rgba(56, 47, 41, 0.16); }
 
 /* ---------- Tiles (services, clients) ---------- */
-.services, .clients { padding: var(--section-y) 0; }
+.clients { padding: var(--section-y) 0; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .tile {
   position: relative; display: flex; flex-direction: column;
@@ -353,21 +353,87 @@ a { color: var(--accent); text-decoration: none; }
 .tile-actions { margin-top: auto; }
 @media (max-width: 860px) { .tiles { grid-template-columns: 1fr; } }
 
-/* Services: four image-free cards, set like a jeweller's catalogue —
-   a quiet serif index, a bronze hairline that draws on hover, details pinned to the foot. */
-.services-grid { gap: 20px; }
-.services-grid .tile { min-height: clamp(380px, 34vw, 460px); padding: clamp(36px, 4.4vw, 60px); overflow: hidden;
-  background: linear-gradient(160deg, var(--tile-hi) 0%, var(--ivory) 45%, var(--tile) 100%);
-  box-shadow: inset 0 0 0 1px rgba(130, 113, 93, 0.22);
-  transition: box-shadow 500ms var(--ease-out); }
-.services-grid .tile:hover { box-shadow: inset 0 0 0 1px rgba(130, 113, 93, 0.5), 0 24px 48px -32px rgba(56, 47, 41, 0.28); }
-.service::before { content: ""; position: absolute; top: 0; left: clamp(36px, 4.4vw, 60px); right: clamp(36px, 4.4vw, 60px); height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent); transform: scaleX(0); transition: transform 700ms var(--ease-out); }
-.service:hover::before { transform: scaleX(1); }
-.service .tile-label { letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; }
-.service h3 { margin-top: clamp(48px, 5vw, 72px); max-width: 420px; }
-.service h3 + .caps { margin-top: auto; }
-@media (max-width: 860px) { .services-grid .tile { min-height: 0; } .service .caps { margin-top: 36px; } }
+/* Services: four calm columns. Scandinavian restraint: soft daylight photographs, equal columns, quiet
+   type and plenty of air; everything is visible at once. The palette (linen, charcoal, taupe, muted
+   bronze) is scoped to the section. Brief taupe (#8B7D6B) is kept for large type only; small text uses
+   a deepened taupe (5.1:1 on linen). */
+.services {
+  --sv-linen: #F3EEE7;
+  --sv-stone: #EAE3D9;
+  --sv-ink: #313131;
+  --sv-taupe: #8B7D6B;
+  --sv-taupe-text: #6F6354;
+  --sv-bronze: #A58C70;
+  --sv-border: #DDD5CA;
+  padding: clamp(96px, 11vw, 168px) 0;
+  background: var(--sv-linen);
+  color: var(--sv-ink);
+}
+.sc-wrap { width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto; }
+
+.sc-intro {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(40px, 6vw, 112px); align-items: end;
+  margin-bottom: clamp(56px, 7vw, 112px);
+}
+.sc-heading {
+  font-family: var(--serif); font-weight: 300; font-size: clamp(46px, 5.6vw, 92px); line-height: 0.96; letter-spacing: -0.03em;
+  color: var(--sv-ink); text-wrap: balance;
+}
+.sc-heading em { font-style: italic; color: var(--sv-taupe); }
+.sc-lede { max-width: 36ch; font-size: 17px; line-height: 1.65; color: var(--sv-taupe-text); text-wrap: pretty; }
+
+.sc-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 2.6vw, 48px); row-gap: 64px;
+}
+.sc { position: relative; display: flex; flex-direction: column; }   /* keeps its hidden labels inside the phone scroller */
+.sc-media { margin: 0 0 28px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--sv-stone); }
+.sc-media img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(0.82) contrast(0.97);   /* one soft, even treatment so four stock photos read as a set */
+  transition: transform 1600ms var(--ease-out);
+}
+.sc-num {
+  display: block; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--sv-border);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.2em; color: var(--sv-taupe-text); font-variant-numeric: lining-nums tabular-nums;
+}
+.sc-name {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.1vw, 34px); line-height: 1.1; letter-spacing: -0.015em;
+  color: var(--sv-ink);
+}
+.sc-line { margin-top: 10px; max-width: 30ch; font-size: 15px; line-height: 1.55; color: var(--sv-ink); text-wrap: pretty; }
+.sc-caps { margin-top: 14px; max-width: 34ch; font-size: 13px; line-height: 1.7; color: var(--sv-taupe-text); text-wrap: pretty; }
+.sc-metals { margin-top: 8px; max-width: 34ch; font-size: 13px; line-height: 1.7; color: var(--sv-taupe-text); font-style: italic; }
+.sc-link {
+  align-self: flex-start; margin-top: auto; padding: 22px 0 6px; /* margin-top:auto lines the four links up */
+  font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sv-ink); text-decoration: none;
+  background:
+    linear-gradient(var(--sv-ink), var(--sv-ink)) 0 100% / 0 1px no-repeat,
+    linear-gradient(var(--sv-border), var(--sv-border)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 700ms var(--ease-out);
+}
+.sc-link:focus-visible { outline: 2px solid var(--sv-ink); outline-offset: 4px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .sc:hover .sc-media img { transform: scale(1.03); }
+  .sc-link:hover { background-size: 100% 1px, 100% 1px; }
+}
+
+/* Tablet: two by two. */
+@media (max-width: 1023px) {
+  .sc-intro { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .sc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Phone: a gentle sideways row, one and a bit columns in view, so the section stays one screen tall. */
+@media (max-width: 640px) {
+  .sc-list {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; column-gap: 16px;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .sc-list::-webkit-scrollbar { display: none; }
+  .sc { scroll-snap-align: start; }
+}
 
 /* ---------- Process (light) ---------- */
 .process { padding: var(--section-y) 0; background: var(--light); color: var(--ink-dark); }
@@ -429,7 +495,7 @@ a { color: var(--accent); text-decoration: none; }
 @media (max-width: 760px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
 
 /* ==========================================================================
-   Alive layer — film, work, bench, enquiry.
+   Alive layer — film, work, enquiry.
    Media sits in quiet frames on the same tile surface; motion is calm.
    ========================================================================== */
 
@@ -493,23 +559,6 @@ a { color: var(--accent); text-decoration: none; }
 .rail-btn:disabled { opacity: 0.3; cursor: default; }
 @media (hover: hover) and (pointer: fine) { .rail-btn:not(:disabled):hover { background: rgba(56, 47, 41, 0.06); } }
 
-/* ---------- Bench films ---------- */
-.bench { padding: var(--section-y) 0; background: linear-gradient(var(--bg), var(--tile) 30%, var(--bg)); }
-.reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.reel { aspect-ratio: 9 / 16; border-radius: var(--r-tile); cursor: pointer; }
-.reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(41, 39, 37, 0.62), transparent 34%); pointer-events: none; }
-.reel figcaption {
-  position: absolute; left: 22px; bottom: 20px; z-index: 1; display: flex; align-items: baseline; gap: 10px;
-  font-family: var(--serif); font-size: 28px; letter-spacing: -0.01em; color: var(--ivory);
-}
-.bench-follow { margin-top: 40px; text-align: center; }
-@media (max-width: 760px) {
-  .reels { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scrollbar-width: none; }
-  .reels::-webkit-scrollbar { display: none; }
-  .reel { scroll-snap-align: center; }
-}
-
 /* ---------- Tiles with media ---------- */
 .tile-media-top { padding-top: clamp(12px, 1.4vw, 16px); }
 .tile-media {
@@ -538,7 +587,7 @@ a { color: var(--accent); text-decoration: none; }
 @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } .enquiry-foot { flex-direction: column; align-items: stretch; text-align: center; } }
 
 /* Ivory sections that follow another ivory section share one gap instead of stacking two full paddings. */
-.work, .bench, .about, .services, .clients { padding-top: clamp(48px, 6vw, 88px); }
+.work, .about, .clients { padding-top: clamp(48px, 6vw, 88px); }
 
 /* ---------- Motion hooks (assets/js/site-motion.js) ----------
    .m is only present when motion is allowed and Motion loaded. */
@@ -569,7 +618,7 @@ a { color: var(--accent); text-decoration: none; }
   .rail-controls { display: none; }
 }
 
-/* New order: hero → services → who we serve → story → work → bench → statement → process → why → contact.
+/* New order: hero → services → who we serve → story → work → statement → process → why → contact.
    The pinned story now follows the audience tiles: a hairline marks the change of register, as on the sections after it. */
 .story { border-top: 1px solid var(--line); }
 /* The statement now leads into the sandstone process band, so it needs its full closing space. */
@@ -581,12 +630,10 @@ a, .eyebrow, .tile-label, .piece-tag { color: var(--accent-text); }
 .process .eyebrow { color: var(--accent-ink-text); }
 .field textarea::placeholder { color: var(--faint-text); }
 
-/* Film pause/play buttons (hero + bench reels). Need JS to work, so hidden without it. */
+/* Film pause/play button (hero). Need JS to work, so hidden without it. */
 html:not(.js) .film-toggle { display: none; }
 .hero-film-ui { gap: 12px; }
 .hero-film-ui .film-toggle { position: relative; inset: auto; }
-.reel { cursor: auto; }
-.reel .film-toggle { z-index: 1; }
 .film-toggle:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; box-shadow: 0 0 0 6px var(--charcoal); }
 
 /* Touch targets: 44px hit areas without changing what is drawn. */
@@ -617,12 +664,12 @@ html:not(.js) .film-toggle { display: none; }
    keeps line breaks from jumping when the web font arrives. Overrides are
    Cormorant's own ascent/descent divided by the size-adjust. */
 @font-face {
-  font-family: 'Cormorant Fallback'; font-style: normal; font-weight: 400 500;
+  font-family: 'Cormorant Fallback'; font-style: normal; font-weight: 300 500;
   src: local('Georgia');
   size-adjust: 88.4%; ascent-override: 104.5%; descent-override: 32.5%; line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Cormorant Fallback'; font-style: italic; font-weight: 400;
+  font-family: 'Cormorant Fallback'; font-style: italic; font-weight: 300 400;
   src: local('Georgia Italic'), local('Georgia-Italic');
   size-adjust: 77.7%; ascent-override: 118.9%; descent-override: 36.9%; line-gap-override: 0%;
 }
