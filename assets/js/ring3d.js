@@ -43,8 +43,10 @@ function start() {
   scene.environmentIntensity = 0;
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  const CAM_FAR = 7.4, CAM_NEAR = 6.5;
-  camera.position.set(0, 0, CAM_FAR);
+  // One camera distance for every stage: the ring keeps its size and its centre as the story scrolls.
+  // (Pulled back far enough to leave margins for the Sketch & CAD notes.)
+  let CAM = 8.6;
+  camera.position.set(0, 0, CAM);
   camera.lookAt(0, 0, 0);
 
   const key = new THREE.DirectionalLight(0xfff4e6, 0);
@@ -147,9 +149,9 @@ function start() {
   /* ---------- stage targets ---------- */
   const TARGETS = [
     // Sketch & CAD: pencil lines draw first, then the clean CAD wire draws over them and the pencil settles to an underlay.
-    { sketch: 0.15, cad: 0.85, grid: 0.12, clip: -1.7, env: 0, key: 0, cam: CAM_FAR + 1.2, notes: 1 },   // pulled back: room for the notes
-    { sketch: 0,   cad: 0.85, grid: 0.08, clip: 2.0,  env: 0.75, key: 1.2, cam: CAM_FAR - 0.4, notes: 0 },
-    { sketch: 0,   cad: 0,   grid: 0,    clip: 2.0,  env: 1.25, key: 2.0, cam: CAM_NEAR, notes: 0 },
+    { sketch: 0.15, cad: 0.85, grid: 0.12, clip: -1.7, env: 0, key: 0, cam: CAM, notes: 1 },
+    { sketch: 0,   cad: 0.85, grid: 0.08, clip: 2.0,  env: 0.75, key: 1.2, cam: CAM, notes: 0 },
+    { sketch: 0,   cad: 0,   grid: 0,    clip: 2.0,  env: 1.25, key: 2.0, cam: CAM, notes: 0 },
   ];
   const now = { ...TARGETS[0], draw: 0 };
   let stage = 0, drawTarget = 1;
@@ -370,7 +372,9 @@ function start() {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     W = w; H = h; notes.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    TARGETS[0].cam = CAM_FAR + (w < 460 ? 2.4 : 1.2);   // the sketch sheet needs margins for its notes
+    CAM = w < 460 ? 9.8 : 8.6;   // narrow frames need a little more margin for the notes
+    TARGETS.forEach((t) => { t.cam = CAM; });
+    now.cam = CAM; camera.position.z = CAM;
     camera.aspect = w / h;
     camera.fov = w / h < 1 ? 36 : 30;
     camera.updateProjectionMatrix();
