@@ -32,26 +32,40 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============================== NAV (ivory glass) ============================== -->
+<!-- ============================== HEADER ==============================
+     Menu at the left, the wordmark centred, one action at the right. Clear over the hero,
+     ivory once the page scrolls. The menu opens a panel from the left: one list of the page's sections. -->
 <header class="nav-bar">
-  <nav class="nav" aria-label="Primary">
+  <div class="nav">
+    <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span></span><span class="menu-word">Menu</span>
+    </button>
     <a class="brand" href="#top" aria-label="Pangea — home">
-      <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 2 L27 11 L15 28 L3 11 Z"/><path d="M3 11 H27"/><path d="M10 11 L15 2 L20 11 L15 28 Z"/></svg>
       <span class="wordmark">PANGEA</span>
     </a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#clients">Who we serve</a></li>
-      <li><a href="#craft">Craft</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#process">Process</a></li>
-    </ul>
     <a class="pill pill-sm nav-cta" href="#contact">Enquire</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-      <span></span><span></span>
-    </button>
-  </nav>
+  </div>
 </header>
+
+<div class="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-scrim" data-menu-close></div>
+  <nav class="menu-panel" aria-label="Primary">
+    <div class="menu-top">
+      <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><span class="menu-x" aria-hidden="true"></span></button>
+    </div>
+    <div class="menu-body">
+      <ul class="menu-list" role="list">
+        <li><a class="menu-item" href="#services">Services</a></li>
+        <li><a class="menu-item" href="#clients">Who we serve</a></li>
+        <li><a class="menu-item" href="#craft">Craft</a></li>
+        <li><a class="menu-item" href="#work">Work</a></li>
+        <li><a class="menu-item" href="#about">About</a></li>
+        <li><a class="menu-item" href="#process">Process</a></li>
+        <li><a class="menu-item" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
 
 <main id="main">
 
@@ -67,21 +81,7 @@
     </video>
   </div>
   <div class="container hero-inner">
-    <p class="kicker rv">Consulting · Design · Manufacturing · Stones</p>
     <h1 class="hero-title">Every part of fine jewelry, <em>brought together.</em></h1>
-    <p class="hero-intro rv">An end-to-end partner for jewelry and stone businesses across the United States, and for private clients who want one piece made well — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
-    <div class="hero-actions rv">
-      <div class="hero-paths">
-        <a class="pill" href="#contact" data-enquiry="trade">Trade enquiry</a>
-        <a class="pill" href="#contact" data-enquiry="private">Private enquiry</a>
-      </div>
-      <a class="link-more" href="#craft">See how a piece is made <span aria-hidden="true">›</span></a>
-    </div>
-  </div>
-
-  <div class="container hero-film-ui">
-    <p class="film-chip"><span class="live-dot" aria-hidden="true"></span>The atelier · After hours</p>
-    <button type="button" class="film-toggle" aria-label="Pause video"><span aria-hidden="true"></span></button>
   </div>
 </section>
 
@@ -107,7 +107,6 @@
         <h3 class="sc-name">Consulting</h3>
         <p class="sc-line">Strategy for brands launching or growing a line.</p>
         <p class="sc-caps"><span class="sr-only">Includes: </span>Collection planning · Costing &amp; margins · Sourcing · US retail positioning</p>
-        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about consulting</span></a>
       </li>
 
       <li class="sc rv" id="svc-design">
@@ -119,7 +118,6 @@
         <h3 class="sc-name">Design &amp; CAD</h3>
         <p class="sc-line">From a sketch or reference to production-ready files.</p>
         <p class="sc-caps"><span class="sr-only">Includes: </span>Sketches · 3D CAD &amp; renders · Wax &amp; resin prototypes · Silver-to-gold samples</p>
-        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about design and CAD</span></a>
       </li>
 
       <li class="sc rv" id="svc-manufacturing">
@@ -132,7 +130,6 @@
         <p class="sc-line">Luxury-grade production, sample to scale.</p>
         <p class="sc-caps"><span class="sr-only">Includes: </span>Casting &amp; finishing · Pavé, prong, bezel &amp; micro setting · Plating &amp; engraving · Per-piece QC</p>
         <p class="sc-metals">18K, 14K &amp; 10K gold · Platinum · Sterling silver &amp; vermeil</p>
-        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about manufacturing</span></a>
       </li>
 
       <li class="sc rv" id="svc-stones">
@@ -144,9 +141,9 @@
         <h3 class="sc-name">Stone services</h3>
         <p class="sc-line">Sourcing, matching and grading for every setting.</p>
         <p class="sc-caps"><span class="sr-only">Includes: </span>Natural &amp; lab-grown diamonds · Sapphire, ruby &amp; emerald · Semi-precious &amp; custom cuts · Calibration &amp; pair matching · Certification</p>
-        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about stone services</span></a>
       </li>
     </ol>
+    <div class="sc-foot rv"><a class="pill" href="#contact">Enquire</a></div>
   </div>
 </section>
 
@@ -156,6 +153,7 @@
     <header class="section-title">
       <p class="eyebrow rv">Who we serve</p>
       <h2 class="display rv">One workshop. <em>Two kinds of client.</em></h2>
+      <p class="lead rv">An end-to-end partner for jewelry and stone businesses across the United States, and for private clients who want one piece made well — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
     </header>
     <div class="tiles tiles-2">
       <article class="tile tile-tall tile-media-top rv">
@@ -296,7 +294,6 @@
             <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="2">Render</button></li>
             <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="3">Finished</button></li>
           </ol>
-          <a class="link-more story-skip" href="#work">Skip to recent work <span aria-hidden="true">›</span></a>
         </div>
       </div>
     </div>
@@ -470,18 +467,50 @@
 
 <script>
 {
-  // Mobile menu
+  // Header: clear over the top of the hero, ivory once the page has scrolled
   const bar = document.querySelector('.nav-bar');
-  const toggle = document.querySelector('.nav-toggle');
-  const links = document.getElementById('nav-links');
-  const setOpen = (open) => {
-    bar.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  let ticking = false;
+  const setSolid = () => { bar.classList.toggle('is-solid', scrollY > 24); ticking = false; };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(setSolid); } }, { passive: true });
+  setSolid();
+
+  // Menu: a panel from the left. Modal while open (page behind is inert); Escape closes.
+  const menu = document.getElementById('site-menu');
+  const trigger = document.querySelector('.menu-trigger');
+  const behind = [document.getElementById('main'), document.querySelector('.footer'), bar].filter(Boolean);
+  const focusables = () => [...menu.querySelectorAll('.menu-close, .menu-item')];
+  let closeTimer;
+  const openMenu = () => {
+    clearTimeout(closeTimer);
+    menu.hidden = false;
+    behind.forEach((el) => (el.inert = true));
+    document.documentElement.classList.add('menu-open');
+    trigger.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+    requestAnimationFrame(() => focusables()[1].focus());
   };
-  toggle.addEventListener('click', () => setOpen(!bar.classList.contains('is-open')));
-  links.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  const closeMenu = (restoreFocus = true) => {
+    menu.classList.remove('is-open');
+    behind.forEach((el) => (el.inert = false));
+    document.documentElement.classList.remove('menu-open');
+    trigger.setAttribute('aria-expanded', 'false');
+    closeTimer = setTimeout(() => { menu.hidden = true; }, 500);
+    if (restoreFocus) trigger.focus();
+  };
+  trigger.addEventListener('click', openMenu);
+  menu.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-menu-close], a');
+    if (!t) return;
+    if (t.matches('[data-menu-close]')) closeMenu(); else closeMenu(false);
+  });
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+    else if (e.key === 'Tab') {
+      const f = focusables(); const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
   // Reveal-once hook for CSS-driven drawings ([data-reveal] → .is-in)
   if ('IntersectionObserver' in window) {
@@ -493,18 +522,11 @@
     document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
   }
 
-  // Films: play only while on screen; never autoplay with reduced motion (poster + play button instead)
+  // Films: play only while on screen; never autoplay with reduced motion (the poster stays instead)
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-film]').forEach((fig) => {
     const v = fig.querySelector('video');
-    const btn = fig.querySelector('.film-toggle');
-    let wanted = !still;
-    const sync = () => {
-      fig.classList.toggle('is-paused', v.paused);
-      if (btn) btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
-    };
-    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
-    if (btn) btn.addEventListener('click', () => { wanted = v.paused; wanted ? v.play() : v.pause(); });
+    const wanted = !still;
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         if (e.isIntersecting && wanted) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause();
