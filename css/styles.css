@@ -241,13 +241,53 @@ html.menu-open { overflow: hidden; }
   border-radius: 32px; background: radial-gradient(120% 90% at 50% 40%, var(--tile-hi) 0%, var(--tile) 75%); box-shadow: inset 0 0 0 1px var(--line);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
+/* The 3D ring (assets/js/ring3d.js) replaces the drawing once WebGL is ready; the drawing stays as the fallback. */
+.ring-stage .r3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 600ms ease; }
+.ring-stage.is-3d .r3d { opacity: 1; }
+.ring-stage.is-3d .pgc { opacity: 0; }
+.ring-stage.is-grabbing .r3d { cursor: grabbing; }
+.r3d-labels { position: absolute; inset: 18px 22px; pointer-events: none; opacity: 0; transition: opacity 300ms ease;
+  font: 500 10px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; color: var(--accent); }
+.r3d-labels span { position: absolute; }
+.r3d-labels span:nth-child(1) { top: 0; left: 0; }
+.r3d-labels span:nth-child(2) { top: 0; right: 0; }
+.r3d-labels span:nth-child(3) { bottom: 0; left: 0; }
+.r3d-labels span:nth-child(4) { bottom: 0; right: 0; }
+/* Sketch-stage notes over the 3D ring: pencil leader lines, dimensions and handwritten notes that draw in. */
+.r3d-sketch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; opacity: 0; }
+.r3d-sketch path, .r3d-sketch ellipse { fill: none; stroke: #4A3F36; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; }
+.r3d-sketch .sk-axis { stroke-dasharray: 0.03 0.012 0.004 0.012; stroke-opacity: .55; stroke-dashoffset: 0; opacity: 0; }
+.r3d-sketch .sk-ring { stroke-opacity: .6; }
+.r3d-sketch text { font-family: var(--serif); font-style: italic; font-size: var(--sk-fs, 15px); fill: #3E342C; opacity: 0;
+  paint-order: stroke; stroke: #F6F2EA; stroke-width: 4px; stroke-linejoin: round; }
+.r3d-sketch .sk-small { font-size: .8em; fill: #5E5040; }
+.r3d-sketch .sk-title { font-style: normal; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .08em; fill: #5E5040; }
+.r3d-sketch.is-on path, .r3d-sketch.is-on ellipse { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(.65, 0, .35, 1); }
+.r3d-sketch.is-on .sk-axis { opacity: 1; transition: opacity 600ms ease; }
+.r3d-sketch.is-on text { opacity: 1; transition: opacity 600ms ease; }
+.r3d-sketch.is-on .sk-dim:nth-of-type(2) { transition-delay: 150ms; }
+.r3d-sketch.is-on .sk-dim:nth-of-type(3) { transition-delay: 300ms; }
+.r3d-sketch.is-on .sk-dim:nth-of-type(4) { transition-delay: 420ms; }
+.r3d-sketch.is-on .sk-lead { transition-delay: 550ms; }
+.r3d-sketch.is-on .sk-lead + .sk-lead { transition-delay: 700ms; }
+.r3d-sketch.is-on .sk-ring { transition-delay: 900ms; }
+.r3d-sketch.is-on text { transition-delay: 800ms; }
+.r3d-sketch.is-on .sk-title { transition-delay: 200ms; }
+@media (prefers-reduced-motion: reduce) { .r3d-sketch.is-on path, .r3d-sketch.is-on ellipse, .r3d-sketch.is-on text { transition: none; } }
+.r3d-hint {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 999px;
+  background: rgba(250, 247, 241, 0.78); box-shadow: inset 0 0 0 1px rgba(130, 113, 93, 0.25);
+  font-size: 12px; letter-spacing: .02em; color: var(--ink); pointer-events: none; white-space: nowrap; transition: opacity 500ms ease;
+}
+.r3d-hint.is-gone { opacity: 0; }
 .story-copy { display: flex; flex-direction: column; gap: 28px; }
 .captions { display: flex; flex-direction: column; gap: 40px; }
 .caption h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 3.6vw, 56px); line-height: 1.02; letter-spacing: -0.02em; }
 .caption p { margin-top: 16px; max-width: 420px; font-size: 19px; line-height: 1.5; color: var(--muted); }
 .stage-bar { display: none; }
 
-.m .story-track { height: 220vh; }
+.m .story-track { height: 150vh; }
 .m .story-sticky {
   position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h));
   padding: 0; display: flex; align-items: center;
@@ -259,7 +299,7 @@ html.menu-open { overflow: hidden; }
   transition: opacity 500ms ease, transform 700ms var(--ease-out), filter 500ms ease; }
 .m .caption.is-active { opacity: 1; transform: none; filter: none; pointer-events: auto; }
 .m .stage-bar {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin-top: 8px; max-width: 420px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin-top: 8px; max-width: 420px;
   font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: var(--faint);
 }
 .m .stage-bar li { gap: 10px; transition: color 300ms ease; }
@@ -270,7 +310,7 @@ html.menu-open { overflow: hidden; }
 
 @media (max-width: 900px) {
   .story-grid { grid-template-columns: minmax(0, 1fr); }
-  .m .story-track { height: 200vh; }
+  .m .story-track { height: 140vh; }
   .m .story-grid { gap: 20px; }
   .m .ring-stage { width: min(100%, calc(50svh * 560 / 520)); height: auto; max-height: none; }
   .m .story-copy { gap: 18px; text-align: center; align-items: center; }
