@@ -37,13 +37,9 @@
   }
 
   /* ---------------------------------------------------------------------
-     1. Hero — the headline is the first thing read, so it is never held
-        back: no entrance, legible from first paint. Only the supporting
-        copy rises in beneath it, short and unblurred.
+     1. Hero — the headline stands alone and is never held back: no
+        entrance, legible from first paint. Only the film fades in (below).
      ------------------------------------------------------------------- */
-  animate($('.hero .kicker'), { opacity: [0, 1], y: [6, 0] }, { duration: 0.5, ease: EASE_OUT });
-  animate($('.hero-intro'), { opacity: [0, 1], y: [10, 0] }, { duration: 0.6, ease: EASE_OUT, delay: 0.1 });
-  animate($('.hero .hero-actions'), { opacity: [0, 1], y: [10, 0] }, { duration: 0.6, ease: EASE_OUT, delay: 0.18 });
 
   /* ---------------------------------------------------------------------
      2. Reveals — each .rv rises 16px and fades in once, staggered against
@@ -138,7 +134,6 @@
   var heroBg = $('.hero-bg');
   if (heroBg) {
     animate(heroBg, { opacity: [0, 1] }, { duration: 1.8, ease: EASE_OUT, delay: 0.2 });
-    animate($('.hero-film-ui'), { opacity: [0, 1] }, { duration: 1, ease: EASE_OUT, delay: 1.2 });
     var offs = { target: hero, offset: ['start start', 'end start'] };
     scroll(animate(heroBg.querySelector('video'), { scale: [1, 1.12] }, { ease: 'linear' }), offs);
     scroll(animate($('.hero-inner'), { y: [0, -80], opacity: [1, 0.15] }, { ease: 'linear' }), offs);
@@ -160,9 +155,9 @@
   });
 
   /* ---------------------------------------------------------------------
-     7. Navigation — the link for the section in view is lit.
+     7. Navigation — in the menu, the item for the section in view is marked.
      ------------------------------------------------------------------- */
-  var navLinks = $$('.nav-links a');
+  var navLinks = $$('.menu-item');
   navLinks.forEach(function (link) {
     var section = document.querySelector(link.getAttribute('href'));
     if (!section) return;
