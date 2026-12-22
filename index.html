@@ -28,6 +28,7 @@
       }
     })();
   </script>
+<script type="importmap">{"imports":{"three":"./assets/js/vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -180,7 +181,7 @@
   </div>
 </section>
 
-<!-- ============================== STORY: the ring, scrubbed by scroll ============================== -->
+<!-- ============================== STORY: the ring, scrubbed by scroll; a 3D ring (ring3d.js) takes over when WebGL is ready ============================== -->
 <section id="craft" class="story" aria-label="From sketch to finished piece">
   <div class="story-track">
     <div class="story-sticky">
@@ -272,27 +273,22 @@
           <p class="eyebrow">From sketch to finished piece</p>
           <div class="captions">
             <article class="caption" data-stage="0">
-              <h2>It starts with a line.</h2>
-              <p>Concept sketches and mood boards settle the proportions, profile and character of a piece before anything is modelled.</p>
+              <h2>A line, then precision.</h2>
+              <p>Sketches settle the proportions and character of a piece; production-ready 3D CAD then dimensions every prong, gallery and band before any metal is cast.</p>
             </article>
             <article class="caption" data-stage="1">
-              <h2>Then, precision.</h2>
-              <p>Production-ready 3D CAD, with every prong, gallery and band dimensioned before any metal is cast.</p>
-            </article>
-            <article class="caption" data-stage="2">
               <h2>See it before it’s made.</h2>
               <p>Photoreal renders, then a resin or wax prototype you can hold, try on and turn in the light.</p>
             </article>
-            <article class="caption" data-stage="3">
+            <article class="caption" data-stage="2">
               <h2>Made, set and checked.</h2>
               <p>Cast, set and hand-finished at the bench, stone by stone, under the loupe.</p>
             </article>
           </div>
           <ol class="stage-bar" aria-label="Stages">
-            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="0">Sketch</button></li>
-            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="1">CAD</button></li>
-            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="2">Render</button></li>
-            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="3">Finished</button></li>
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="0">Sketch &amp; CAD</button></li>
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="1">Render</button></li>
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="2">Finished</button></li>
           </ol>
         </div>
       </div>
@@ -720,5 +716,6 @@
 </script>
 <script src="assets/js/motion.min.js" defer></script>
 <script src="assets/js/site-motion.js" defer></script>
+<script type="module" src="assets/js/ring3d.js"></script>
 </body>
 </html>

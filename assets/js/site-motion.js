@@ -69,7 +69,7 @@
   anims.forEach(function (a) { a.pause(); });
 
   var T0 = 2800, T1 = 12800;                       // ms on the 16s drawing timeline
-  var BOUNDS = [T0, 4480, 7360, 9760, T1];        // stage starts (CAD, Render, Finished) from the keyframes
+  var BOUNDS = [T0, 7360, 9760, T1];              // stage starts (Sketch & CAD, Render, Finished) from the keyframes
   var captions = $$('.caption');
   var bars = $$('.stage-bar li');
   var fills = $$('.stage-fill');
@@ -82,7 +82,7 @@
     anims.forEach(function (a) { a.currentTime = playhead; });
 
     var stage = 0;
-    for (var s = 1; s < 4; s++) if (playhead >= BOUNDS[s]) stage = s;
+    for (var s = 1; s < BOUNDS.length - 1; s++) if (playhead >= BOUNDS[s]) stage = s;
     if (stage !== activeStage) {
       activeStage = stage;
       captions.forEach(function (c, i) { c.classList.toggle('is-active', i === stage); });
