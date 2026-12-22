@@ -156,26 +156,31 @@
       <h2 class="display rv">One workshop. <em>Two kinds of client.</em></h2>
       <p class="lead rv">An end-to-end partner for jewelry and stone businesses across the United States, and for private clients who want one piece made well — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
     </header>
-    <div class="tiles tiles-2">
-      <article class="tile tile-tall tile-media-top rv">
-        <div class="tile-media reveal"><img src="assets/media/bench-setting.webp" alt="Hands setting a stone with a graver" loading="lazy" width="1200" height="800"></div>
-        <p class="tile-label">Trade</p>
-        <h3>Brands, retailers &amp; stone companies</h3>
-        <p class="tile-copy">Private-label collections, replenishment and white-label manufacturing, with low minimums for new lines.</p>
-        <p class="for">For jewelers, DTC brands, wholesalers and stone dealers.</p>
-        <div class="tile-actions">
-          <a class="pill" href="#contact" data-enquiry="trade">Trade enquiry</a>
-        </div>
+    <!-- Two clients, set as an editorial pair (no cards), in the language of the services row above.
+         Photos: Unsplash License, placeholders until the real shoot.
+           Trade: photo-1775021723698 (a sunlit boutique display) · Private: photo-1702564696103 (a worn ring, bridal tulle) -->
+    <div class="cl-pair">
+      <article class="cl rv">
+        <figure class="cl-media">
+          <!-- MEDIA SLOT · Trade: a partner's finished line, displayed in a calm retail or showroom setting, daylight, 4:5. -->
+          <img src="assets/media/clients-trade.webp" alt="Jewelry set out on sunlit boutique shelves" width="1000" height="1250" loading="lazy" decoding="async">
+        </figure>
+        <p class="cl-label"><span aria-hidden="true">01</span>Trade</p>
+        <h3 class="cl-title">Brands, retailers &amp; stone companies</h3>
+        <p class="cl-copy">Private-label collections, replenishment and white-label manufacturing, with low minimums for new lines.</p>
+        <p class="cl-for">For jewelers, DTC brands, wholesalers and stone dealers.</p>
+        <a class="cl-link" href="#contact" data-enquiry="trade">Trade enquiry</a>
       </article>
-      <article class="tile tile-tall tile-media-top rv">
-        <div class="tile-media reveal"><img src="assets/media/piece-worn.webp" alt="A hand wearing two fine diamond rings" loading="lazy" width="1100" height="825"></div>
-        <p class="tile-label">Private client</p>
-        <h3>Bespoke pieces, made for one</h3>
-        <p class="tile-copy">Made in the same workshop, with the same stones our trade partners use.</p>
-        <p class="for">Engagement and bridal, custom pieces, heirloom resetting and loose stones.</p>
-        <div class="tile-actions">
-          <a class="pill" href="#contact" data-enquiry="private">Private enquiry</a>
-        </div>
+      <article class="cl rv">
+        <figure class="cl-media">
+          <!-- MEDIA SLOT · Private client: a single bespoke piece, worn, in soft natural light, 4:5. -->
+          <img src="assets/media/clients-private.webp" alt="A hand wearing a fine diamond ring against bridal tulle" width="1000" height="1250" loading="lazy" decoding="async">
+        </figure>
+        <p class="cl-label"><span aria-hidden="true">02</span>Private client</p>
+        <h3 class="cl-title">Bespoke pieces, made for one</h3>
+        <p class="cl-copy">Made in the same workshop, with the same stones our trade partners use.</p>
+        <p class="cl-for">Engagement and bridal, custom pieces, heirloom resetting and loose stones.</p>
+        <a class="cl-link" href="#contact" data-enquiry="private">Private enquiry</a>
       </article>
     </div>
   </div>
@@ -344,25 +349,35 @@
 
 <!-- ============================== ABOUT: statement ============================== -->
 <section id="about" class="about">
-  <div class="container narrow">
-    <p class="eyebrow rv">One company, two strengths</p>
-    <p class="statement">Like the supercontinent it’s named for, Pangea joins what used to be separate — the workshop and the market, under one roof.</p>
+  <div class="container ab">
+    <figure class="ab-media rv">
+      <!-- MEDIA SLOT · About: architecture or material in raking light (the workshop building, stone, plaster), 4:5.
+           Placeholder: Unsplash License, photo-1759507058804 (stone columns in shadow). -->
+      <img src="assets/media/about-columns.webp" alt="" width="1000" height="1250" loading="lazy" decoding="async">
+    </figure>
+    <div class="ab-copy">
+      <p class="eyebrow ab-label rv">One company, two strengths</p>
+      <p class="statement">Like the supercontinent it’s named for, Pangea joins what used to be separate — the workshop and the market, under one roof.</p>
+    </div>
   </div>
 </section>
 
-<!-- ============================== PROCESS (sandstone) ============================== -->
+<!-- ============================== PROCESS (espresso) ============================== -->
 <section id="process" class="process">
-  <div class="container">
-    <header class="section-title">
-      <p class="eyebrow rv">How it works</p>
-      <h2 class="display rv">From brief to delivery, in five steps.</h2>
+  <div class="container pr">
+    <header class="pr-head">
+      <h2 class="pr-title rv">From brief to delivery, <em>in five steps.</em></h2>
+      <figure class="pr-media rv">
+        <!-- MEDIA SLOT · Process: a hand at the bench (filing, setting), low warm light, 4:5. -->
+        <img src="assets/media/reel-filing.webp" alt="A ring being filed at the bench" loading="lazy" decoding="async">
+      </figure>
     </header>
-    <ol class="steps" data-reveal>
-      <li class="rv"><span class="step-num">1</span><h3>Brief</h3><p>Your customer, price points, timeline and volume.</p></li>
-      <li class="rv"><span class="step-num">2</span><h3>Design &amp; costing</h3><p>CAD, renders and an open cost sheet.</p></li>
-      <li class="rv"><span class="step-num">3</span><h3>Sample</h3><p>A physical piece to approve before any run.</p></li>
-      <li class="rv"><span class="step-num">4</span><h3>Production</h3><p>Every piece on its own tracked job sheet.</p></li>
-      <li class="rv"><span class="step-num">5</span><h3>QC &amp; delivery</h3><p>Checked for weight, stones and finish, then shipped in the US.</p></li>
+    <ol class="pr-steps" data-reveal>
+      <li class="rv"><span class="pr-num" aria-hidden="true">I</span><h3>Brief</h3><p>Your customer, price points, timeline and volume.</p></li>
+      <li class="rv"><span class="pr-num" aria-hidden="true">II</span><h3>Design &amp; costing</h3><p>CAD, renders and an open cost sheet.</p></li>
+      <li class="rv"><span class="pr-num" aria-hidden="true">III</span><h3>Sample</h3><p>A physical piece to approve before any run.</p></li>
+      <li class="rv"><span class="pr-num" aria-hidden="true">IV</span><h3>Production</h3><p>Every piece on its own tracked job sheet.</p></li>
+      <li class="rv"><span class="pr-num" aria-hidden="true">V</span><h3>QC &amp; delivery</h3><p>Checked for weight, stones and finish, then shipped in the US.</p></li>
     </ol>
   </div>
 </section>
@@ -370,14 +385,13 @@
 <!-- ============================== WHY ============================== -->
 <section id="why" class="why">
   <div class="container">
-    <header class="section-title">
-      <p class="eyebrow rv">Why Pangea</p>
-      <h2 class="display rv">Luxury quality without the luxury markup.</h2>
+    <header class="wy-head">
+      <h2 class="wy-title rv">Luxury quality <em>without the luxury markup.</em></h2>
     </header>
-    <dl class="stats">
-      <div class="stat rv"><dt>typical retail markup, left out</dt><dd class="stat-value">300%</dd><dd class="stat-note">No middleman markup, whether you sell the piece or wear it.</dd></div>
-      <div class="stat rv"><dt>typical sample turnaround</dt><dd class="stat-value">3 weeks</dd><dd class="stat-note">From approved CAD to a sample in your hands.</dd></div>
-      <div class="stat rv"><dt>US-based point of contact</dt><dd class="stat-value">One</dd><dd class="stat-note">The same team for your brief, updates and delivery.</dd></div>
+    <dl class="wy-ledger" data-reveal>
+      <div class="wy-row rv"><dt>typical retail markup, left out</dt><dd class="wy-fig">300<span>%</span></dd><dd class="wy-note">No middleman markup, whether you sell the piece or wear it.</dd></div>
+      <div class="wy-row rv"><dt>typical sample turnaround</dt><dd class="wy-fig">3 <span>weeks</span></dd><dd class="wy-note">From approved CAD to a sample in your hands.</dd></div>
+      <div class="wy-row rv"><dt>US-based point of contact</dt><dd class="wy-fig">One</dd><dd class="wy-note">The same team for your brief, updates and delivery.</dd></div>
     </dl>
   </div>
 </section>
