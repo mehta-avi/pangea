@@ -37,24 +37,13 @@
   }
 
   /* ---------------------------------------------------------------------
-     1. Hero — words resolve out of a soft blur, then the supporting copy.
-        Waits for the web fonts (max 0.8s) so nothing swaps mid-animation.
+     1. Hero — the headline is the first thing read, so it is never held
+        back: no entrance, legible from first paint. Only the supporting
+        copy rises in beneath it, short and unblurred.
      ------------------------------------------------------------------- */
-  var title = $('.hero-title');
-  var titleWords = splitWords(title);
-  var played = false;
-  function playHero() {
-    if (played) return; played = true;
-    title.style.opacity = 1;
-    animate($('.hero .kicker'), { opacity: [0, 1], y: [8, 0] }, { duration: 0.8, ease: EASE_OUT });
-    animate(titleWords,
-      { opacity: [0, 1], y: ['0.2em', '0em'], filter: ['blur(12px)', 'blur(0px)'] },
-      { duration: 1.2, ease: EASE_OUT, delay: stagger(0.06, { startDelay: 0.12 }) });
-    animate($('.hero-intro'), { opacity: [0, 1], y: [14, 0] }, { duration: 1, ease: EASE_OUT, delay: 0.6 });
-    animate($('.hero .hero-actions'), { opacity: [0, 1], y: [14, 0] }, { duration: 1, ease: EASE_OUT, delay: 0.72 });
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(playHero);
-  setTimeout(playHero, 800);
+  animate($('.hero .kicker'), { opacity: [0, 1], y: [6, 0] }, { duration: 0.5, ease: EASE_OUT });
+  animate($('.hero-intro'), { opacity: [0, 1], y: [10, 0] }, { duration: 0.6, ease: EASE_OUT, delay: 0.1 });
+  animate($('.hero .hero-actions'), { opacity: [0, 1], y: [10, 0] }, { duration: 0.6, ease: EASE_OUT, delay: 0.18 });
 
   /* ---------------------------------------------------------------------
      2. Reveals — each .rv rises 16px and fades in once, staggered against
@@ -83,7 +72,7 @@
   });
   anims.forEach(function (a) { a.pause(); });
 
-  var T0 = 1600, T1 = 12800;                       // ms on the 16s drawing timeline
+  var T0 = 2800, T1 = 12800;                       // ms on the 16s drawing timeline
   var BOUNDS = [T0, 4480, 7360, 9760, T1];        // stage starts (CAD, Render, Finished) from the keyframes
   var captions = $$('.caption');
   var bars = $$('.stage-bar li');
@@ -113,6 +102,16 @@
     if (!raf) raf = requestAnimationFrame(render);
   }, { target: track, offset: ['start start', 'end end'] });
   render();
+
+  // Stage labels jump to their stage: scroll to the point in the track whose progress maps to that stage's start.
+  $$('.stage-jump').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var i = Number(btn.getAttribute('data-stage'));
+      var frac = i === 0 ? 0 : clamp01((BOUNDS[i] - T0) / (T1 - T0) + 0.03);
+      var top = track.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + frac * (track.offsetHeight - window.innerHeight), behavior: 'smooth' });
+    });
+  });
 
   /* ---------------------------------------------------------------------
      4. Statement — words brighten in reading order as it scrolls through.

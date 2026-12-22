@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     (function () {
@@ -24,7 +24,7 @@
       // .m = Motion choreographs entrances and the scroll story. If it fails to load, show everything.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         d.classList.add('m');
-        setTimeout(function () { if (!window.__motion) d.classList.remove('m'); }, 2500);
+        setTimeout(function () { if (!window.__motion) d.classList.remove('m'); }, 1000);
       }
     })();
   </script>
@@ -40,14 +40,13 @@
       <span class="wordmark">PANGEA</span>
     </a>
     <ul class="nav-links" id="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#clients">Who we serve</a></li>
       <li><a href="#craft">Craft</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#services">Services</a></li>
       <li><a href="#process">Process</a></li>
-      <li><a href="#clients">Clients</a></li>
-      <li><a href="#about">About</a></li>
     </ul>
-    <a class="pill pill-sm nav-cta" href="#contact">Contact</a>
+    <a class="pill pill-sm nav-cta" href="#contact">Enquire</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
       <span></span><span></span>
     </button>
@@ -70,15 +69,116 @@
   <div class="container hero-inner">
     <p class="kicker rv">Consulting · Design · Manufacturing · Stones</p>
     <h1 class="hero-title">Every part of fine jewelry, <em>brought together.</em></h1>
-    <p class="hero-intro rv">An end-to-end partner for jewelry and stone businesses across the United States — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
+    <p class="hero-intro rv">An end-to-end partner for jewelry and stone businesses across the United States, and for private clients who want one piece made well — from first sketch to finished, quality-checked piece. Luxury craftsmanship, at wholesale pricing.</p>
     <div class="hero-actions rv">
-      <a class="pill" href="#contact">Start a project</a>
+      <div class="hero-paths">
+        <a class="pill" href="#contact" data-enquiry="trade">Trade enquiry</a>
+        <a class="pill" href="#contact" data-enquiry="private">Private enquiry</a>
+      </div>
       <a class="link-more" href="#craft">See how a piece is made <span aria-hidden="true">›</span></a>
     </div>
   </div>
 
   <div class="container hero-film-ui">
     <p class="film-chip"><span class="live-dot" aria-hidden="true"></span>The atelier · After hours</p>
+    <button type="button" class="film-toggle" aria-label="Pause video"><span aria-hidden="true"></span></button>
+  </div>
+</section>
+
+<!-- ============================== SERVICES: four calm columns ==============================
+     Scandinavian restraint: four equal portrait photographs in soft daylight, each with its number, name,
+     one line and what it includes. Everything is visible at once; nothing to click open.
+     Photos: Unsplash License (free, no attribution required), placeholders until the real shoot.
+       Consulting: photo-1631982690223 · Design: photo-1780241623929 · Manufacturing: photo-1772442125267 · Stones: photo-1613843351058 -->
+<section id="services" class="services" aria-labelledby="services-title">
+  <div class="sc-wrap">
+    <header class="sc-intro">
+      <h2 class="sc-heading rv" id="services-title">Use one service, <em>or all four.</em></h2>
+      <p class="sc-lede rv">Bring us a single step — a CAD file, a stone parcel, a production run — or hand us the whole collection, start to finish.</p>
+    </header>
+
+    <ol class="sc-list" role="list" aria-label="Our four services">
+      <li class="sc rv" id="svc-consulting">
+        <figure class="sc-media">
+          <!-- MEDIA SLOT · Consulting: a curated collection laid out on pale stone or linen, soft daylight, 4:5. -->
+          <img src="assets/media/svc-consulting.webp" alt="Three gold rings set out in a pale jewellery tray" width="900" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <span class="sc-num" aria-hidden="true">01</span>
+        <h3 class="sc-name">Consulting</h3>
+        <p class="sc-line">Strategy for brands launching or growing a line.</p>
+        <p class="sc-caps"><span class="sr-only">Includes: </span>Collection planning · Costing &amp; margins · Sourcing · US retail positioning</p>
+        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about consulting</span></a>
+      </li>
+
+      <li class="sc rv" id="svc-design">
+        <figure class="sc-media">
+          <!-- MEDIA SLOT · Design & CAD: the CAD render beside its physical prototype on a pale desk, 4:5. -->
+          <img src="assets/media/svc-design.webp" alt="Ring sizes sketched in pencil on white paper" width="900" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <span class="sc-num" aria-hidden="true">02</span>
+        <h3 class="sc-name">Design &amp; CAD</h3>
+        <p class="sc-line">From a sketch or reference to production-ready files.</p>
+        <p class="sc-caps"><span class="sr-only">Includes: </span>Sketches · 3D CAD &amp; renders · Wax &amp; resin prototypes · Silver-to-gold samples</p>
+        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about design and CAD</span></a>
+      </li>
+
+      <li class="sc rv" id="svc-manufacturing">
+        <figure class="sc-media">
+          <!-- MEDIA SLOT · Manufacturing: an artisan working gold at the bench in daylight, 4:5. -->
+          <img src="assets/media/svc-manufacturing.webp" alt="A jeweller working on a ring at a daylit bench" width="900" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <span class="sc-num" aria-hidden="true">03</span>
+        <h3 class="sc-name">Manufacturing</h3>
+        <p class="sc-line">Luxury-grade production, sample to scale.</p>
+        <p class="sc-caps"><span class="sr-only">Includes: </span>Casting &amp; finishing · Pavé, prong, bezel &amp; micro setting · Plating &amp; engraving · Per-piece QC</p>
+        <p class="sc-metals">18K, 14K &amp; 10K gold · Platinum · Sterling silver &amp; vermeil</p>
+        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about manufacturing</span></a>
+      </li>
+
+      <li class="sc rv" id="svc-stones">
+        <figure class="sc-media">
+          <!-- MEDIA SLOT · Stone services: a macro of loose stones on pale stone or linen, 4:5. -->
+          <img src="assets/media/svc-stones.webp" alt="Four faceted blue stones on a white surface" width="900" height="1125" loading="lazy" decoding="async">
+        </figure>
+        <span class="sc-num" aria-hidden="true">04</span>
+        <h3 class="sc-name">Stone services</h3>
+        <p class="sc-line">Sourcing, matching and grading for every setting.</p>
+        <p class="sc-caps"><span class="sr-only">Includes: </span>Natural &amp; lab-grown diamonds · Sapphire, ruby &amp; emerald · Semi-precious &amp; custom cuts · Calibration &amp; pair matching · Certification</p>
+        <a class="sc-link" href="#contact">Enquire<span class="sr-only"> about stone services</span></a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== CLIENTS ============================== -->
+<section id="clients" class="clients">
+  <div class="container">
+    <header class="section-title">
+      <p class="eyebrow rv">Who we serve</p>
+      <h2 class="display rv">One workshop. <em>Two kinds of client.</em></h2>
+    </header>
+    <div class="tiles tiles-2">
+      <article class="tile tile-tall tile-media-top rv">
+        <div class="tile-media reveal"><img src="assets/media/bench-setting.webp" alt="Hands setting a stone with a graver" loading="lazy" width="1200" height="800"></div>
+        <p class="tile-label">Trade</p>
+        <h3>Brands, retailers &amp; stone companies</h3>
+        <p class="tile-copy">Private-label collections, replenishment and white-label manufacturing, with low minimums for new lines.</p>
+        <p class="for">For jewelers, DTC brands, wholesalers and stone dealers.</p>
+        <div class="tile-actions">
+          <a class="pill" href="#contact" data-enquiry="trade">Trade enquiry</a>
+        </div>
+      </article>
+      <article class="tile tile-tall tile-media-top rv">
+        <div class="tile-media reveal"><img src="assets/media/piece-worn.webp" alt="A hand wearing two fine diamond rings" loading="lazy" width="1100" height="825"></div>
+        <p class="tile-label">Private client</p>
+        <h3>Bespoke pieces, made for one</h3>
+        <p class="tile-copy">Made in the same workshop, with the same stones our trade partners use.</p>
+        <p class="for">Engagement and bridal, custom pieces, heirloom resetting and loose stones.</p>
+        <div class="tile-actions">
+          <a class="pill" href="#contact" data-enquiry="private">Private enquiry</a>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -166,13 +266,6 @@
             </g>
             </g>
             <path class="pgc-scan" d="M40 0H520" stroke="#D8CDBB" stroke-width="1.5"/>
-            <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1" fill="#A99B89">
-            <text class="pgc-b1" x="28" y="490">SKETCH</text><text class="pgc-b2" x="116" y="490">CAD</text><text class="pgc-b3" x="174" y="490">RENDER</text><text class="pgc-b4" x="256" y="490">FINISHED</text>
-            <path d="M88 486H106M150 486H166M234 486H248" stroke="#A99B89" stroke-width="1"/>
-            </g>
-            <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5" letter-spacing="1" fill="#82715D">
-            <text class="pgc-s1" x="28" y="490">SKETCH</text><text class="pgc-s2" x="116" y="490">CAD</text><text class="pgc-s3" x="174" y="490">RENDER</text><text class="pgc-s4" x="256" y="490">FINISHED</text>
-            </g>
             </svg>
           </div>
         </div>
@@ -197,12 +290,13 @@
               <p>Cast, set and hand-finished at the bench, stone by stone, under the loupe.</p>
             </article>
           </div>
-          <ol class="stage-bar" aria-hidden="true">
-            <li><span class="stage-fill"></span>Sketch</li>
-            <li><span class="stage-fill"></span>CAD</li>
-            <li><span class="stage-fill"></span>Render</li>
-            <li><span class="stage-fill"></span>Finished</li>
+          <ol class="stage-bar" aria-label="Stages">
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="0">Sketch</button></li>
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="1">CAD</button></li>
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="2">Render</button></li>
+            <li><span class="stage-fill"></span><button class="stage-jump" type="button" data-stage="3">Finished</button></li>
           </ol>
+          <a class="link-more story-skip" href="#work">Skip to recent work <span aria-hidden="true">›</span></a>
         </div>
       </div>
     </div>
@@ -255,78 +349,11 @@
   </div>
 </section>
 
-<!-- ============================== BENCH: short films ============================== -->
-<!-- SLOT · bench films. 3 vertical 9:16 clips, 6–12s, silent, ~600px wide, under 600KB each — phone footage is fine.
-     Placeholders: Pexels (Tima Miroshnichenko, Antoni Shkraba). -->
-<section id="bench" class="bench">
-  <div class="container">
-    <header class="section-title">
-      <p class="eyebrow rv">From the bench</p>
-      <h2 class="display rv">Watch it being made.</h2>
-      <p class="lead rv">Real hands, real tools. Every piece passes through the same small team.</p>
-    </header>
-    <div class="reels">
-      <figure class="reel film rv" data-film>
-        <video src="assets/media/reel-setting.mp4" poster="assets/media/reel-setting.webp" muted loop playsinline preload="none" aria-label="Setting a stone in a block"></video>
-        <figcaption><span class="reel-step">01</span>Setting</figcaption>
-      </figure>
-      <figure class="reel film rv" data-film>
-        <video src="assets/media/reel-filing.mp4" poster="assets/media/reel-filing.webp" muted loop playsinline preload="none" aria-label="Filing a ring at the bench pin"></video>
-        <figcaption><span class="reel-step">02</span>Filing</figcaption>
-      </figure>
-      <figure class="reel film rv" data-film>
-        <video src="assets/media/reel-soldering.mp4" poster="assets/media/reel-soldering.webp" muted loop playsinline preload="none" aria-label="Soldering a ring band with a torch"></video>
-        <figcaption><span class="reel-step">03</span>Soldering</figcaption>
-      </figure>
-    </div>
-    <p class="bench-follow rv"><a class="link-more" href="#">Follow the bench on Instagram [@handle] <span aria-hidden="true">›</span></a></p>
-  </div>
-</section>
-
 <!-- ============================== ABOUT: statement ============================== -->
 <section id="about" class="about">
   <div class="container narrow">
     <p class="eyebrow rv">One company, two strengths</p>
     <p class="statement">Like the supercontinent it’s named for, Pangea joins what used to be separate — the workshop and the market, under one roof.</p>
-  </div>
-</section>
-
-<!-- ============================== SERVICES: tiles ============================== -->
-<section id="services" class="services">
-  <div class="container">
-    <header class="section-title">
-      <p class="eyebrow rv">Services</p>
-      <h2 class="display rv">Use one service, or all four.</h2>
-      <p class="lead rv">Bring us a single step — a CAD file, a stone parcel, a production run — or hand us the whole collection, start to finish.</p>
-    </header>
-
-    <div class="tiles services-grid">
-      <article class="tile service rv">
-        <span class="service-num" aria-hidden="true">01</span>
-        <p class="tile-label">Consulting</p>
-        <h3>Strategy for brands launching or growing a line.</h3>
-        <ul class="caps" aria-label="Includes"><li>Collection planning</li><li>Costing &amp; margins</li><li>Sourcing</li><li>US retail positioning</li></ul>
-      </article>
-      <article class="tile service rv">
-        <span class="service-num" aria-hidden="true">02</span>
-        <p class="tile-label">Design &amp; CAD</p>
-        <h3>From a sketch or reference to production-ready files.</h3>
-        <ul class="caps" aria-label="Includes"><li>Sketches</li><li>3D CAD &amp; renders</li><li>Wax &amp; resin prototypes</li><li>Silver-to-gold samples</li></ul>
-      </article>
-      <article class="tile service rv">
-        <span class="service-num" aria-hidden="true">03</span>
-        <p class="tile-label">Manufacturing</p>
-        <h3>Luxury-grade production, sample to scale.</h3>
-        <ul class="caps" aria-label="Includes"><li>Casting &amp; finishing</li><li>Pavé, prong, bezel &amp; micro setting</li><li>Plating &amp; engraving</li><li>Per-piece QC</li></ul>
-        <p class="tile-note"><span>Metals</span>18K, 14K &amp; 10K gold · Platinum · Sterling silver &amp; vermeil</p>
-      </article>
-      <article class="tile service rv">
-        <span class="service-num" aria-hidden="true">04</span>
-        <p class="tile-label">Stone services</p>
-        <h3>Sourcing, matching and grading for every setting.</h3>
-        <ul class="caps" aria-label="Includes"><li>Natural &amp; lab-grown diamonds</li><li>Sapphire, ruby &amp; emerald</li><li>Semi-precious &amp; custom cuts</li><li>Calibration &amp; pair matching</li><li>Certification</li></ul>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -347,38 +374,6 @@
   </div>
 </section>
 
-<!-- ============================== CLIENTS ============================== -->
-<section id="clients" class="clients">
-  <div class="container">
-    <header class="section-title">
-      <p class="eyebrow rv">Who we serve</p>
-      <h2 class="display rv">Built for the trade. <em>Open to private clients.</em></h2>
-    </header>
-    <div class="tiles tiles-2">
-      <article class="tile tile-tall tile-media-top rv">
-        <div class="tile-media reveal"><img src="assets/media/bench-setting.webp" alt="Hands setting a stone with a graver" loading="lazy"></div>
-        <p class="tile-label">Trade</p>
-        <h3>Brands, retailers &amp; stone companies</h3>
-        <p class="tile-copy">Private-label collections, replenishment and white-label manufacturing, with low minimums for new lines.</p>
-        <p class="for">For jewelers, DTC brands, wholesalers and stone dealers.</p>
-        <div class="tile-actions">
-          <a class="pill" href="mailto:hello@pangea-domain.com?subject=Trade%20pricing%20enquiry">Ask about trade pricing</a>
-        </div>
-      </article>
-      <article class="tile tile-tall tile-media-top rv">
-        <div class="tile-media reveal"><img src="assets/media/piece-worn.webp" alt="A hand wearing two fine diamond rings" loading="lazy"></div>
-        <p class="tile-label">Private client</p>
-        <h3>Bespoke pieces, made for one</h3>
-        <p class="tile-copy">Made in the same workshop, with the same stones, our trade partners use.</p>
-        <p class="for">Engagement and bridal, custom pieces, heirloom resetting and loose stones.</p>
-        <div class="tile-actions">
-          <a class="pill pill-quiet" href="mailto:hello@pangea-domain.com?subject=Private%20consultation">Book a consultation</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ============================== WHY ============================== -->
 <section id="why" class="why">
   <div class="container">
@@ -387,9 +382,9 @@
       <h2 class="display rv">Luxury quality without the luxury markup.</h2>
     </header>
     <dl class="stats">
-      <div class="stat rv"><dd class="stat-value">300%</dd><dt>retail markup you skip</dt><dd class="stat-note">Design, stones and production handled by one partner.</dd></div>
-      <div class="stat rv"><dd class="stat-value">3 weeks</dd><dt>typical sample turnaround</dt><dd class="stat-note">From approved CAD to a sample in your hands.</dd></div>
-      <div class="stat rv"><dd class="stat-value">1</dd><dt>US-based point of contact</dt><dd class="stat-note">One team for your brief, updates and delivery.</dd></div>
+      <div class="stat rv"><dt>typical retail markup, left out</dt><dd class="stat-value">300%</dd><dd class="stat-note">No middleman markup, whether you sell the piece or wear it.</dd></div>
+      <div class="stat rv"><dt>typical sample turnaround</dt><dd class="stat-value">3 weeks</dd><dd class="stat-note">From approved CAD to a sample in your hands.</dd></div>
+      <div class="stat rv"><dt>US-based point of contact</dt><dd class="stat-value">One</dd><dd class="stat-note">The same team for your brief, updates and delivery.</dd></div>
     </dl>
   </div>
 </section>
@@ -398,25 +393,37 @@
 <section id="contact" class="contact">
   <div class="container narrow contact-inner">
     <p class="eyebrow rv">Contact</p>
-    <h2 class="display contact-title rv">Have a collection in mind? <em>Let’s cost it together.</em></h2>
-    <p class="lead rv">Tell us what you’re making, your price points and your timeline. We’ll come back with next steps and a first estimate.</p>
-    <!-- Enquiry form. Today it opens the visitor's email app with the fields filled in (no third party).
-         To receive submissions directly, set action="https://formspree.io/f/XXXX" method="POST" and remove data-mailto. -->
-    <form class="enquiry rv" data-mailto="hello@pangea-domain.com">
-      <fieldset class="seg">
-        <legend class="sr-only">I am</legend>
-        <label><input type="radio" name="type" value="Trade" checked><span>Trade</span></label>
-        <label><input type="radio" name="type" value="Private client"><span>Private client</span></label>
+    <h2 class="display contact-title rv">A collection or a single piece? <em>Let’s cost it together.</em></h2>
+    <p class="lead rv">Tell us what you’re making — a line for your brand or one piece for yourself — with your budget and timeline. We’ll come back with next steps and a first estimate.</p>
+    <!-- Enquiry form: how it sends. Fill in ONE of these two setups, then delete the <noscript> line below.
+         A) Form service (recommended; visitors get an on-page confirmation):
+            data-endpoint="https://formspree.io/f/XXXX"   and   action="https://formspree.io/f/XXXX"
+         B) Email only (opens the visitor's mail app with the enquiry filled in):
+            data-mailto="you@yourdomain.com"   and   action="mailto:you@yourdomain.com" enctype="text/plain"
+         Until then (no endpoint, placeholder address) the form never navigates: it shows a notice that
+         online enquiries open at launch. Leave action off while the address is a placeholder, so a
+         no-JavaScript submit can't send anything to a made-up address. -->
+    <form class="enquiry rv" method="post" data-endpoint="" data-mailto="hello@pangea-domain.com">
+      <fieldset class="enquiry-as">
+        <legend>I’m enquiring as</legend>
+        <div class="seg">
+          <label><input type="radio" name="type" value="Trade" data-placeholder="Collection, price points, quantities, timeline" required><span>Trade</span></label>
+          <label><input type="radio" name="type" value="Private client" data-placeholder="The piece, stone preferences, budget range, date needed"><span>Private client</span></label>
+        </div>
       </fieldset>
       <div class="field-row">
         <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
         <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
       </div>
-      <label class="field"><span>What are you making?</span><textarea name="brief" rows="4" placeholder="Pieces, price points, quantities, timeline"></textarea></label>
+      <label class="field"><span>What are you making?</span><textarea name="brief" rows="4" placeholder="Pieces, budget or price points, timeline" required minlength="20" maxlength="1500"></textarea></label>
       <div class="enquiry-foot">
         <button class="pill" type="submit">Send enquiry</button>
-        <span class="contact-details">or email [hello@pangea-domain.com] · [(000) 000-0000]</span>
+        <!-- Contact details are plain text while they are placeholders. When real, make each a link:
+             <a class="contact-item" href="mailto:you@yourdomain.com">you@yourdomain.com</a>
+             <a class="contact-item" href="tel:+15555550123">(555) 555-0123</a> -->
+        <span class="contact-details">or email <span class="contact-item">[hello@pangea-domain.com]</span><span class="contact-sep" aria-hidden="true"> · </span><span class="contact-item">[(000) 000-0000]</span></span>
       </div>
+      <noscript><p class="enquiry-note">Online enquiries open at launch.</p></noscript>
     </form>
   </div>
 </section>
@@ -433,10 +440,10 @@
       </div>
       <nav class="footer-col" aria-label="Services">
         <h3>Services</h3>
-        <a href="#services">Consulting</a>
-        <a href="#services">Design &amp; CAD</a>
-        <a href="#services">Manufacturing</a>
-        <a href="#services">Stone services</a>
+        <a href="#svc-consulting">Consulting</a>
+        <a href="#svc-design">Design &amp; CAD</a>
+        <a href="#svc-manufacturing">Manufacturing</a>
+        <a href="#svc-stones">Stone services</a>
       </nav>
       <nav class="footer-col" aria-label="Company">
         <h3>Company</h3>
@@ -446,9 +453,12 @@
       </nav>
       <div class="footer-col">
         <h3>Contact</h3>
+        <!-- Placeholders render as plain text. When real, swap the two spans for links:
+             <a class="contact-item" href="mailto:you@yourdomain.com">you@yourdomain.com</a>
+             <a class="contact-item" href="tel:+15555550123">(555) 555-0123</a> -->
         <span>[Studio address, City, State]</span>
-        <a href="mailto:hello@pangea-domain.com">[hello@pangea-domain.com]</a>
-        <span>[(000) 000-0000]</span>
+        <span class="contact-item">[hello@pangea-domain.com]</span>
+        <span class="contact-item">[(000) 000-0000]</span>
       </div>
     </div>
     <div class="footer-bottom">
@@ -495,7 +505,6 @@
     };
     v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
     if (btn) btn.addEventListener('click', () => { wanted = v.paused; wanted ? v.play() : v.pause(); });
-    if (!btn && fig.classList.contains('reel')) fig.addEventListener('click', () => { wanted = v.paused; wanted ? v.play() : v.pause(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         if (e.isIntersecting && wanted) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause();
@@ -518,15 +527,171 @@
     track.addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
   });
 
-  // Enquiry: compose an email from the form (until a form service is connected)
-  const form = document.querySelector('form[data-mailto]');
-  if (form) form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = new FormData(form);
-    const subject = `${f.get('type')} enquiry — ${f.get('name')}`;
-    const body = `${f.get('brief') || ''}\n\n${f.get('name')} · ${f.get('email')}`;
-    location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
+  // Enquiry form (harden pass). Three modes, chosen from the form's data attributes:
+  //   endpoint: data-endpoint is an https URL → POST via fetch, inline success or error
+  //   mailto:   no endpoint, data-mailto is a real address → open the mail app, explain, offer the address
+  //   launch:   neither is real yet → never navigate; say online enquiries open at launch
+  // Validation is ours (noValidate is set only here, so without JS the browser's own checks still run).
+  const form = document.querySelector('form.enquiry');
+  if (form) {
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const endpoint = (form.dataset.endpoint || '').trim();
+    const address = (form.dataset.mailto || '').trim();
+    const realAddress = /^[^\s@[\]]+@[^\s@[\]]+\.[^\s@[\]]+$/.test(address) && !/pangea-domain|example\.|xxxx/i.test(address);
+    const mode = /^https:\/\/\S+$/.test(endpoint) ? 'endpoint' : realAddress ? 'mailto' : 'launch';
+    const btn = form.querySelector('[type="submit"]');
+    const btnLabel = mode === 'mailto' ? 'Open email to send' : btn.textContent;
+    btn.textContent = btnLabel;
+    form.noValidate = true;
+
+    // One polite live region for submit results, rendered before anything is announced into it
+    const status = el('div', 'enquiry-status');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    form.querySelector('.enquiry-foot').after(status);
+
+    // Per-field error text, tied to each control with aria-describedby. The control is named by its
+    // label's own text (aria-labelledby), so an error shown inside the label doesn't join its name.
+    const messages = {
+      name: { valueMissing: 'Please enter your name.' },
+      email: { valueMissing: 'Please enter your email address.', typeMismatch: 'Please check your email address. It should look like name@company.com.' },
+      brief: { valueMissing: 'Please tell us a little about what you’re making.', tooShort: 'A little more detail, please: at least 20 characters.' },
+    };
+    const fields = [...form.querySelectorAll('input[name="name"], input[name="email"], textarea[name="brief"]')].map((input) => {
+      const label = input.closest('label');
+      const name = label.querySelector('span');
+      name.id = `enq-${input.name}-label`;
+      input.setAttribute('aria-labelledby', name.id);
+      const error = el('span', 'field-error');
+      error.id = `enq-${input.name}-error`;
+      error.hidden = true;
+      label.append(error);
+      const describedBy = [error.id];
+      if (input.maxLength > 0) {
+        // Character counter: quiet (no live region), updates as you type
+        const count = el('span', 'field-count');
+        count.id = `enq-${input.name}-count`;
+        const update = () => { count.textContent = `${input.value.length} / ${input.maxLength}`; count.classList.toggle('is-near', input.value.length >= input.maxLength * 0.9); };
+        input.addEventListener('input', update); update();
+        label.append(count);
+        describedBy.push(count.id);
+      }
+      input.setAttribute('aria-describedby', describedBy.join(' '));
+      return { input, error };
+    });
+    const problem = (input) => {
+      const v = input.value.trim();
+      if (input.required && !v) return 'valueMissing';
+      if (input.type === 'email' && v && (!input.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))) return 'typeMismatch';
+      if (input.minLength > 0 && v && v.length < input.minLength) return 'tooShort';
+      return '';
+    };
+    const check = ({ input, error }) => {
+      const key = problem(input);
+      error.textContent = key ? messages[input.name][key] : '';
+      error.hidden = !key;
+      if (key) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      return !key;
+    };
+    let attempted = false;
+    fields.forEach((f) => {
+      f.input.addEventListener('blur', () => { if (attempted) check(f); });
+      f.input.addEventListener('input', () => { if (attempted && !f.error.hidden) check(f); });
+    });
+
+    const say = (...parts) => { status.replaceChildren(...parts); };
+    const copyable = () => {
+      const wrap = el('span', 'enquiry-address');
+      const link = el('a', '', address); link.href = `mailto:${address}`;
+      const copy = el('button', 'enquiry-copy', 'Copy address'); copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(address); copy.textContent = 'Copied'; }
+        catch { getSelection().selectAllChildren(link); copy.textContent = 'Selected: press Ctrl+C or ⌘C'; }
+      });
+      wrap.append(link, ' ', copy);
+      return wrap;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.getAttribute('aria-busy') === 'true') return;
+      if (mode === 'launch') {
+        say(el('span', '', 'Thanks for your interest. Online enquiries open at launch, so this form can’t send just yet. Anything you’ve typed is still here.'));
+        return;
+      }
+      attempted = true;
+      const results = fields.map(check);
+      const firstBad = fields[results.indexOf(false)];
+      // Trade / private is required too (noValidate switched off the browser's own check for it)
+      const typeRadios = [...form.querySelectorAll('input[name="type"]')];
+      const typeMissing = typeRadios.length && !typeRadios.some((r) => r.checked);
+      if (typeMissing) {
+        say(el('span', 'is-error', 'Please choose Trade or Private client.'));
+        typeRadios[0].focus();
+        return;
+      }
+      if (firstBad) { say(); firstBad.input.focus(); return; }
+
+      const data = new FormData(form);
+      const who = String(data.get('name')).trim();
+      const email = String(data.get('email')).trim();
+
+      if (mode === 'mailto') {
+        const subject = `${data.get('type')} enquiry — ${who}`;
+        const body = `${String(data.get('brief')).trim()}\n\n${who} · ${email}`;
+        say(el('span', '', 'Your email app should open with your enquiry filled in. Press send there to reach us. If nothing opens, email us at '), copyable());
+        location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+
+      // endpoint
+      form.setAttribute('aria-busy', 'true');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      say(el('span', '', 'Sending your enquiry…'));
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: ctrl.signal });
+        if (!res.ok) throw new Error(String(res.status));
+        say();
+        const done = el('div', 'enquiry-done');
+        done.tabIndex = -1;
+        done.setAttribute('aria-live', 'polite');
+        done.append(el('h3', '', 'Enquiry sent'), el('p', '', `Thanks, ${who}. We’ll reply to ${email} with next steps.`));
+        form.hidden = true;
+        form.after(done);
+        done.focus();
+      } catch (err) {
+        const msg = err.name === 'AbortError' ? 'Sending took too long, so we stopped.' : 'We couldn’t send your enquiry just now.';
+        say(el('span', 'is-error', `${msg} Your details are still here, so you can try again${realAddress ? ', or email us at ' : ' in a moment.'}`), ...(realAddress ? [copyable()] : []));
+      } finally {
+        clearTimeout(timer);
+        form.removeAttribute('aria-busy');
+        btn.disabled = false; btn.textContent = btnLabel;
+      }
+    });
+  }
+
+  // Enquiry audience: entry CTAs ([data-enquiry]) and #contact-trade / #contact-private pre-select the toggle;
+  // the brief placeholder follows the selection. Without JS the links simply land at #contact.
+  {
+    const radios = document.querySelectorAll('.enquiry-as input[name="type"]');
+    const brief = document.querySelector('.enquiry textarea[name="brief"]');
+    const pick = (who) => {
+      const r = radios[who === 'private' ? 1 : 0];
+      if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    };
+    radios.forEach((r) => r.addEventListener('change', () => { if (r.checked && brief) brief.placeholder = r.dataset.placeholder; }));
+    document.querySelectorAll('[data-enquiry]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.enquiry)));
+    const fromHash = () => {
+      const m = location.hash.match(/^#contact-(trade|private)$/);
+      if (!m) return;
+      pick(m[1]);
+      const c = document.getElementById('contact');
+      if (c) c.scrollIntoView();
+    };
+    fromHash(); addEventListener('hashchange', fromHash);
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 }

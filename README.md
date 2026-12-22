@@ -42,7 +42,7 @@ Search the code for `[` to find them all.
 | Proof strip | five `[Client logo]` slots |
 | Testimonials | `[Featured client quote…]`, `[Name]`, `[Role, Company]` (real quotes only, with permission) |
 | From the bench | `[@handle]` Instagram link (`href="#"`) |
-| Contact form | `data-mailto="hello@pangea-domain.com"`; see the HTML comment to switch to Formspree |
+| Contact form | `data-endpoint=""` and `data-mailto="hello@pangea-domain.com"` on the `<form>`. Fill in one setup, as the HTML comment above the form explains: a form service (`data-endpoint` + `action` = the Formspree URL; on-page confirmation) or email only (`data-mailto` + `action="mailto:…" enctype="text/plain"`). Then delete the `<noscript>` line. Until then the form shows "online enquiries open at launch" and sends nothing |
 
 ## Media slots (placeholder stock, replace with your own)
 
