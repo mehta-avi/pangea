@@ -50,7 +50,7 @@ All media lives in `assets/media/`. Everything there is **free stock used as a p
 
 | Slot | Files | Spec |
 |---|---|---|
-| Hero background film | `film-hero.mp4` (desktop) + `reel-setting.mp4` (phones) + `film-hero.webp` poster | 10–15s silent, dark, slow loop. Desktop 16:9 ~1280px, phones 9:16 ~600px. H.264, under 1.5MB. It sits under a dark overlay, so moody footage works best |
+| Hero film | `hero-process.mp4` + `hero-process.webp` (desktop), `hero-process-m.mp4` + `hero-process-m.webp` (phones) | 17s silent loop of the process: blaze, molten gold, diamond setting, sapphire polishing, blaze. Extreme close-up, slow, dark, one warm light. Opens and closes on its brightest frame; the `.webp` is that first frame. Desktop 16:9, 1920px, subjects right of centre. Phones 9:16, 810px, subjects in the upper half. H.264, about 2.5–4MB |
 | Recent work | `piece-*.webp` | 4–8 finished pieces, roughly square or 4:5, ~1100px, dark surface preferred |
 | From the bench | `reel-*.mp4` + `reel-*.webp` posters | 3 vertical 9:16 clips, 6–12s, silent, ~600px wide, under 600KB each (phone footage is fine) |
 | Service + client tiles | `studio-review`, `bench-*`, `stone-pink`, `piece-worn` `.webp` | 16:10 crop, ~1200px |

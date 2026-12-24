@@ -37,8 +37,8 @@
   }
 
   /* ---------------------------------------------------------------------
-     1. Hero — the headline stands alone and is never held back: no
-        entrance, legible from first paint. Only the film fades in (below).
+     1. Hero — picture and headline are there from first paint; nothing is
+        held back. The film opens on the still's own frame.
      ------------------------------------------------------------------- */
 
   /* ---------------------------------------------------------------------
@@ -126,14 +126,13 @@
   }
 
   /* ---------------------------------------------------------------------
-     5. Hero film — the bench fades up behind the headline, then drifts
-        (the copy lifts away; the film itself never zooms) as the hero scrolls off.
+     5. Hero film — the headline lifts away as the hero scrolls off; the
+        film itself never zooms.
         Scroll-linked, so it is always reversible.
      ------------------------------------------------------------------- */
   var hero = $('.hero');
   var heroBg = $('.hero-bg');
   if (heroBg) {
-    animate(heroBg, { opacity: [0, 1] }, { duration: 1.8, ease: EASE_OUT, delay: 0.2 });
     var offs = { target: hero, offset: ['start start', 'end start'] };
     scroll(animate($('.hero-inner'), { y: [0, -80], opacity: [1, 0.15] }, { ease: 'linear' }), offs);
   }
