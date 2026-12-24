@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap">
   <!-- Cache-busting: bump ?v= on the stylesheet and site scripts whenever they change, so browsers never pair new HTML with old CSS/JS. -->
-  <link rel="stylesheet" href="css/styles.css?v=20261224d">
+  <link rel="stylesheet" href="css/styles.css?v=20261224f">
   <script>
     (function () {
       var d = document.documentElement;
@@ -75,26 +75,32 @@
 
 <!-- ============================== HERO ============================== -->
 <section id="top" class="hero" data-film>
-  <!-- MEDIA SLOT · hero film: the headline, shown. 17s silent loop, all extreme close-up, slow, dark, one warm light:
-       finished stone at full blaze → molten gold poured → a diamond set into gold → a sapphire polished → the stone ignites again.
-       It opens on its brightest frame and the still is that same frame, so the first paint is the peak; the loop closes on it too.
-       Desktop: 16:9, 1920px, subjects right of centre (hero-process.mp4 / .webp). Phones: 9:16, 810px, subjects in the upper half (hero-process-m).
-       H.264, about 2.5–4MB. Placeholder: stock footage (Pexels 6262753, 6263746, 6262756, 6263491, all Tima Miroshnichenko), recut, regraded and slowed. -->
+  <!-- MEDIA SLOT · hero film: a silent loop of short shots joined by HARD CUTS, about 1.8s each. No dissolves, no zooms.
+       Jewelry is cut against the wider world (dune, sea, a drawing hand, a figure, a mountain): the subject and the scale
+       change on every cut, the light never does (near-black shadow, amber and gold; blue appears once, sapphire to mountain).
+       It opens on the diamond at full blaze and the still is that same frame; the last shot runs back into the first.
+       Desktop: 16:9, 1920px, subjects right of centre (hero-reel.mp4 / .webp). Phones: 9:16, 810px (hero-reel-m).
+       H.264. Placeholder: stock footage (Pexels; clip numbers are in the README), recut and regraded. -->
   <div class="hero-bg" aria-hidden="true">
     <div class="hero-film">
       <picture>
-        <source srcset="assets/media/hero-process-m.webp" media="(max-width: 700px) and (orientation: portrait)">
-        <img src="assets/media/hero-process.webp" alt="" width="1920" height="1080" fetchpriority="high">
+        <source srcset="assets/media/hero-reel-m.webp" media="(max-width: 700px) and (orientation: portrait)">
+        <img src="assets/media/hero-reel.webp" alt="" width="1920" height="1080" fetchpriority="high">
       </picture>
-      <video muted loop playsinline preload="auto">
-        <source src="assets/media/hero-process-m.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">
-        <source src="assets/media/hero-process.mp4" type="video/mp4">
+      <video muted loop playsinline preload="none">
+        <source src="assets/media/hero-reel-m.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">
+        <source src="assets/media/hero-reel.mp4" type="video/mp4">
       </video>
     </div>
   </div>
   <div class="hero-inner">
     <h1 class="hero-title">Every part of fine jewelry, <em>brought together.</em></h1>
   </div>
+  <button type="button" class="film-toggle" aria-label="Pause film">
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="ft-pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="ft-play" d="M5 3l7.5 5L5 13z"/>
+    </svg>
+  </button>
 </section>
 
 <!-- ============================== SERVICES: four calm columns ==============================
@@ -543,14 +549,27 @@
     document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
   }
 
-  // Films: play only while on screen; never autoplay with reduced motion (the poster stays instead)
+  // Films: play only while on screen. With reduced motion or Save-Data the still stays and the film is never downloaded
+  // (preload="none": play() starts the load). The button holds the visitor's choice: once paused, scrolling back never restarts it.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-film]').forEach((fig) => {
     const v = fig.querySelector('video');
-    const wanted = !still;
+    const btn = fig.querySelector('.film-toggle');
+    let wanted;
+    const want = (on) => {
+      wanted = on;
+      if (!btn) return;
+      btn.classList.toggle('is-paused', !on);
+      btn.setAttribute('aria-label', on ? 'Pause film' : 'Play film');
+    };
+    // If the browser refuses to autoplay (e.g. low-power mode), the button offers Play instead
+    const play = () => v.play().catch((err) => { if (err.name === 'NotAllowedError') want(false); });
+    want(!still && !(navigator.connection && navigator.connection.saveData));
+    if (btn) btn.addEventListener('click', () => { want(!wanted); if (wanted) play(); else v.pause(); });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && wanted) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause();
+      new IntersectionObserver((entries) => {
+        const e = entries[entries.length - 1];   // the latest crossing wins
+        if (e.isIntersecting && wanted) play(); else if (!e.isIntersecting) v.pause();
       }, { threshold: 0.35 }).observe(fig);
     }
   });

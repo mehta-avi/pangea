@@ -50,12 +50,12 @@ All media lives in `assets/media/`. Everything there is **free stock used as a p
 
 | Slot | Files | Spec |
 |---|---|---|
-| Hero film | `hero-process.mp4` + `hero-process.webp` (desktop), `hero-process-m.mp4` + `hero-process-m.webp` (phones) | 17s silent loop of the process: blaze, molten gold, diamond setting, sapphire polishing, blaze. Extreme close-up, slow, dark, one warm light. Opens and closes on its brightest frame; the `.webp` is that first frame. Desktop 16:9, 1920px, subjects right of centre. Phones 9:16, 810px, subjects in the upper half. H.264, about 2.5–4MB |
+| Hero film | `hero-reel.mp4` + `hero-reel.webp` (desktop), `hero-reel-m.mp4` + `hero-reel-m.webp` (phones) | 22s silent loop, twelve shots of about 1.8s joined by hard cuts (no dissolves, no zooms); 1920x1080 and 810x1440, H.264, 25fps. The still is the film's exact first frame. Pexels clips in order: 6262753 diamond, 26745835 dune, 9616096 pencil, 6263746 gold pour, 34016973 silhouette, 6262756 setting, 27444399 sea, 6469640 chains, 30106304 hand, 6263491 sapphire, 35574242 mountain, 6262753 diamond |
 | Recent work | `piece-*.webp` | 4–8 finished pieces, roughly square or 4:5, ~1100px, dark surface preferred |
 | From the bench | `reel-*.mp4` + `reel-*.webp` posters | 3 vertical 9:16 clips, 6–12s, silent, ~600px wide, under 600KB each (phone footage is fine) |
 | Service + client tiles | `studio-review`, `bench-*`, `stone-pink`, `piece-worn` `.webp` | 16:10 crop, ~1200px |
 
-Videos only play while on screen, never autoplay for visitors with reduced motion (they get the poster plus a play control), and load lazily (`preload="none"` below the fold).
+Videos only play while on screen, never autoplay for visitors with reduced motion or Save-Data (they get the still and a play button), and load only when played (`preload="none"`).
 
 Placeholder credits: Sabrianna, Cornelia Ng, Shoham Avisrur, Tahlia Doyle, Mario Gogh, GN Group, sameer Ali (Unsplash); Tima Miroshnichenko, Antoni Shkraba (Pexels).
 

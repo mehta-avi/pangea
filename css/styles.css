@@ -203,7 +203,7 @@ html.menu-open { overflow: hidden; }
 }
 
 /* ---------- Hero ----------
-   One stone, unveiled, edge to edge. The film carries the page; the headline sits low and left in its darkness. */
+   The film runs unveiled, edge to edge, and carries the page; the headline sits low and left in its darkness. */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100vh; min-height: 100svh;   /* the header floats over it */
@@ -228,6 +228,24 @@ html:not(.js) .hero-film video { display: none; }   /* without JS nothing plays 
   text-wrap: balance;
 }
 .hero-title em { display: block; font-style: italic; }
+/* Pause / play, bottom right: the same hairline as the header's Enquire. */
+.film-toggle {
+  position: absolute; right: var(--gutter); bottom: clamp(36px, 5.6vh, 64px);
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: transparent; color: var(--ivory); box-shadow: inset 0 0 0 1px rgba(245, 241, 232, 0.55);
+  transition: background-color 400ms ease, color 400ms ease;
+}
+.film-toggle:focus-visible { outline-color: var(--ivory); border-radius: 50%; }
+.film-toggle .ft-play, .film-toggle.is-paused .ft-pause { display: none; }
+.film-toggle.is-paused .ft-play { display: inline; }
+html:not(.js) .film-toggle { display: none; }
+@media (hover: hover) and (pointer: fine) { .film-toggle:hover { background: var(--ivory); color: var(--charcoal); } }
+/* Narrow phones: the headline nearly fills the width, so the button sits beneath it. */
+@media (max-width: 430px) {
+  .js .hero { padding-bottom: 80px; }
+  .film-toggle { bottom: 20px; }
+}
 
 /* Header over the film: ivory on dark until the page scrolls and it takes the ivory glass. */
 .js .nav-bar:not(.is-solid) .brand, .js .nav-bar:not(.is-solid) .menu-trigger { color: var(--ivory); }
