@@ -1,6 +1,6 @@
 /* ==========================================================================
    Pangea — site styles
-   Apple-style product page, ivory-and-bronze palette. Large centred type,
+   Apple-style product page, ivory-and-bronze palette. Large centered type,
    glass navigation, pill controls, generous space, one scroll story.
    Accent lives in one place: --accent (and --accent-hover).
    ========================================================================== */
@@ -44,7 +44,7 @@
   --nav-h: 64px;
   --max: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
-  --section-y: clamp(96px, 11vw, 160px);
+  --section-y: clamp(64px, 7vw, 104px);   /* top and bottom of each section; the gap between two is about twice this */
   --r-tile: 24px;
   --r-pill: 980px;
 
@@ -118,7 +118,7 @@ a { color: var(--accent); text-decoration: none; }
   .link-more:hover span { transform: translateX(3px); }
 }
 
-/* ---------- Header: menu left, wordmark centred, one action right ----------
+/* ---------- Header: menu left, wordmark centered, one action right ----------
    Fixed and clear over the hero; once the page scrolls it takes the ivory glass. */
 .nav-bar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -228,7 +228,7 @@ html:not(.js) .hero-film video { display: none; }   /* without JS nothing plays 
   text-wrap: balance;
 }
 .hero-title em { display: block; font-style: italic; }
-/* Pause / play, bottom right: the same hairline as the header's Enquire. */
+/* Pause / play, bottom right: the same hairline as the header's Inquire. */
 .film-toggle {
   position: absolute; right: var(--gutter); bottom: clamp(36px, 5.6vh, 64px);
   width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
@@ -492,7 +492,7 @@ html:not(.js) .film-toggle { display: none; }
   --sv-taupe-text: #6F6354;
   --sv-bronze: #A58C70;
   --sv-border: #DDD5CA;
-  padding: clamp(96px, 11vw, 168px) 0;
+  padding: var(--section-y) 0;
   background: var(--sv-linen);
   color: var(--sv-ink);
 }
@@ -530,7 +530,7 @@ html:not(.js) .film-toggle { display: none; }
 .sc-line { margin-top: 10px; max-width: 30ch; font-size: 15px; line-height: 1.55; color: var(--sv-ink); text-wrap: pretty; }
 .sc-caps { margin-top: 14px; max-width: 34ch; font-size: 13px; line-height: 1.7; color: var(--sv-taupe-text); text-wrap: pretty; }
 .sc-metals { margin-top: 8px; max-width: 34ch; font-size: 13px; line-height: 1.7; color: var(--sv-taupe-text); font-style: italic; }
-/* One enquiry for the whole section, centred beneath the four columns. */
+/* One inquiry for the whole section, centered beneath the four columns. */
 .sc-foot { display: flex; justify-content: center; margin-top: clamp(56px, 6vw, 96px); }
 
 
@@ -682,7 +682,7 @@ html:not(.js) .film-toggle { display: none; }
 
 /* ---------- Footer ---------- */
 .footer { padding: 56px 0 32px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
-.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
 .footer-brand .wordmark { height: 17px; color: var(--ink); }
 .footer-brand p { margin-top: 16px; max-width: 300px; line-height: 1.6; }
 .footer-col { display: flex; flex-direction: column; gap: 10px; }
@@ -693,7 +693,7 @@ html:not(.js) .film-toggle { display: none; }
 @media (max-width: 760px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
 
 /* ==========================================================================
-   Alive layer — film, work, enquiry.
+   Alive layer — film, work, inquiry.
    Media sits in quiet frames on the same tile surface; motion is calm.
    ========================================================================== */
 
@@ -741,8 +741,8 @@ html:not(.js) .film-toggle { display: none; }
   margin: 0 calc(-1 * clamp(32px, 4vw, 52px) + clamp(12px, 1.4vw, 16px)) clamp(28px, 3vw, 40px);
 }
 
-/* ---------- Enquiry form ---------- */
-.enquiry { width: 100%; max-width: 640px; margin-top: 18px; display: grid; gap: 14px; text-align: left; }
+/* ---------- Inquiry form ---------- */
+.inquiry { width: 100%; max-width: 640px; margin-top: 18px; display: grid; gap: 14px; text-align: left; }
 .seg { display: inline-grid; grid-auto-flow: column; justify-self: center; gap: 4px; margin: 0 0 6px; padding: 4px; border: 0; border-radius: var(--r-pill); background: rgba(56, 47, 41, 0.07); }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .seg span { display: block; padding: 8px 18px; border-radius: var(--r-pill); font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
@@ -758,11 +758,11 @@ html:not(.js) .film-toggle { display: none; }
 }
 .field textarea::placeholder { color: var(--faint); }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(130, 113, 93, 0.18); }
-.enquiry-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 8px; }
-@media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } .enquiry-foot { flex-direction: column; align-items: stretch; text-align: center; } }
+.inquiry-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 8px; }
+@media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } .inquiry-foot { flex-direction: column; align-items: stretch; text-align: center; } }
 
 /* Ivory sections that follow another ivory section share one gap instead of stacking two full paddings. */
-.work, .about, .clients { padding-top: clamp(48px, 6vw, 88px); }
+.work, .about, .clients { padding-top: clamp(40px, 4vw, 64px); }
 
 /* ---------- Motion hooks (assets/js/site-motion.js) ----------
    .m is only present when motion is allowed and Motion loaded. */
@@ -811,9 +811,9 @@ a, .eyebrow, .tile-label, .piece-tag { color: var(--accent-text); }
 .seg span::after { inset: -4px 0; }
 
 /* ===== clarify pass =====
-   Two equal entry paths (trade / private) and a visible audience legend on the enquiry form. */
-.enquiry-as { display: grid; justify-items: center; min-width: 0; margin: 0; padding: 0; border: 0; }
-.enquiry-as legend { margin: 0 auto 8px; padding: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
+   Two equal entry paths (trade / private) and a visible audience legend on the inquiry form. */
+.inquiry-as { display: grid; justify-items: center; min-width: 0; margin: 0; padding: 0; border: 0; }
+.inquiry-as legend { margin: 0 auto 8px; padding: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
 
 /* ===== typeset pass ===== */
 
@@ -840,30 +840,30 @@ h1, h2, h3, .stat dt { text-wrap: balance; }
 .lead, .tile-copy, .stat-note, .caption p { text-wrap: pretty; }
 
 /* ===== harden pass =====
-   Enquiry form states (validation, counter, status, success) and contact details that never wrap mid-number. */
+   Inquiry form states (validation, counter, status, success) and contact details that never wrap mid-number. */
 :root { --danger: #9A3B2E; }        /* brick, from the earth palette; 7:1 on --tile */
 .field > .field-error { font-size: 13px; font-weight: 500; color: var(--danger); }
 .field > .field-count { justify-self: end; margin-top: -2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .field > .field-count.is-near { color: var(--ink); }
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
 .field input[aria-invalid="true"]:focus, .field textarea[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(154, 59, 46, 0.16); }
-.enquiry .pill:disabled { cursor: progress; background: var(--soft); }
-.enquiry-status { font-size: 14px; line-height: 1.55; color: var(--soft); }
-.enquiry-status:empty { margin-top: -14px; }   /* takes no room until it has something to say */
-.enquiry-status .is-error { color: var(--danger); }
-.enquiry-address { white-space: nowrap; }
-.enquiry-address a, .contact-details a, .footer-col a.contact-item { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.enquiry-copy {
+.inquiry .pill:disabled { cursor: progress; background: var(--soft); }
+.inquiry-status { font-size: 14px; line-height: 1.55; color: var(--soft); }
+.inquiry-status:empty { margin-top: -14px; }   /* takes no room until it has something to say */
+.inquiry-status .is-error { color: var(--danger); }
+.inquiry-address { white-space: nowrap; }
+.inquiry-address a, .contact-details a, .footer-col a.contact-item { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.inquiry-copy {
   margin-left: 4px; padding: 2px 10px; border: 0; border-radius: var(--r-pill);
   background: rgba(56, 47, 41, 0.07); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 }
-.enquiry-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.enquiry-note { font-size: 14px; color: var(--soft); }
-.enquiry-done { width: 100%; max-width: 640px; margin-top: 18px; padding: 32px 28px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--tile-hi); text-align: center; }
-.enquiry-done:focus { outline: none; }   /* focused only so screen readers start here; not a control */
-.enquiry[hidden] { display: none; }
-.enquiry-done h3 { font-family: var(--serif); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
-.enquiry-done p { margin-top: 8px; color: var(--soft); overflow-wrap: anywhere; }
+.inquiry-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.inquiry-note { font-size: 14px; color: var(--soft); }
+.inquiry-done { width: 100%; max-width: 640px; margin-top: 18px; padding: 32px 28px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--tile-hi); text-align: center; }
+.inquiry-done:focus { outline: none; }   /* focused only so screen readers start here; not a control */
+.inquiry[hidden] { display: none; }
+.inquiry-done h3 { font-family: var(--serif); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.inquiry-done p { margin-top: 8px; color: var(--soft); overflow-wrap: anywhere; }
 .contact-item { white-space: nowrap; }
 @media (max-width: 600px) {
   .contact-details .contact-item { display: block; }
