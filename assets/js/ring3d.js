@@ -43,7 +43,7 @@ function start() {
   scene.environmentIntensity = 0;
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  // One camera distance for every stage: the ring keeps its size and its centre as the story scrolls.
+  // One camera distance for every stage: the ring keeps its size and its center as the story scrolls.
   // (Pulled back far enough to leave margins for the Sketch & CAD notes.)
   let CAM = 8.6;
   camera.position.set(0, 0, CAM);
@@ -55,7 +55,7 @@ function start() {
 
   /* ---------- the ring ---------- */
   // The ring's visual middle (band bottom -1.085 to stone top 1.58) sits on the pivot, and the pivot sits on
-  // the camera's axis, so the ring stays centred in its frame while it turns, tilts and the camera moves in.
+  // the camera's axis, so the ring stays centered in its frame while it turns, tilts and the camera moves in.
   const pivot = new THREE.Group();
   scene.add(pivot);
   const ring = new THREE.Group();
@@ -187,7 +187,7 @@ function start() {
   hint.textContent = 'Drag to turn the ring';
 
   /* ---------- sketch-stage annotations: a designer's pencil notes, pinned to the 3D ring ----------
-     Leader lines, dimensions and a centre line are recomputed every frame from points on the ring, so
+     Leader lines, dimensions and a center line are recomputed every frame from points on the ring, so
      the notes stay attached as it sways or is turned. Drawn with a slight wobble and a draw-in. */
   const NS = 'http://www.w3.org/2000/svg';
   const notes = document.createElementNS(NS, 'svg');
